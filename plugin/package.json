@@ -1,0 +1,29 @@
+{
+  "name": "copperline-router",
+  "version": "2.0.0",
+  "description": "Cache-aware model router for the Pi coding agent: policy separate from decision engines, priced switches, JSONL decision records, /route, receipts and a one-command switch-off.",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "router"
+  ],
+  "pi": {
+    "extensions": [
+      "./src/index.ts"
+    ]
+  },
+  "dependencies": {
+    "yaml": "2.8.1"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "1.8.0",
+    "@types/node": "^24.19.4",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit -p ."
+  }
+}

@@ -1,0 +1,198 @@
+# ============================================================================
+#  Copperline model-routing policy
+# ============================================================================
+#  Owner:   Developer Tooling (tooling-oncall pages for router incidents)
+#  Readers: anyone at Copperline. You do not need to read code to read this.
+#
+#  How routing works, in one paragraph:
+#  Before every call to a language model the router picks a tier of model and
+#  how hard it should think (effort). It asks a "decision engine" for advice at
+#  the start of a task, at each new message from the engineer, whenever the
+#  cache has gone cold, and every few calls (section 6). The engine's answer is
+#  ADVICE ONLY. The rules in this file decide, in this order: a provider
+#  refusal, a step-up / step-down signal or the engine's advice proposes a
+#  choice (sections 9, 4, 5); the cost ceiling can replace it (section 2);
+#  tiers a provider refused are skipped; then the floors (section 3) raise
+#  anything below them; last, the no-switch rules (section 6) may keep the
+#  current model, but never against a floor, a refusal or the ceiling.
+#  Nothing written in a task or ticket can push a decision below a floor.
+#  Every decision is written to the decision log.
+#
+#  Changing this file: bump `version`, say why in POLICY.md, and replay the
+#  change over past decision logs (REPLAY.md) before it goes live.
+# ============================================================================
+
+version: "2.2.0"
+effective_date: "2026-12-10"
+# Change log (newest first; the reasons are in POLICY.md):
+#  2.2.0 (2026-12-10): the cheap tier's model takes no reasoning-effort parameter, so the router
+#        no longer steps effort up or down on it (effort_has_effect: false): a step-up on cheap
+#        moves straight to strong, and records show cheap at its default effort.
+#  2.1.0 (2026-12-10): provider errors by HTTP status (section 9): 413 switches provider on
+#        the next retry, 429 retries the same model once, 503 twice, then switch. A switch
+#        goes to the other tier in either direction; floors still win.
+#  2.0.0 (2026-12-10): two-model pool. cheap = Nemotron 3 Ultra (NVIDIA), strong = Gemini 4
+#        Hydrogen (Google); the mid tier is gone (data-migrations floor and compaction summaries
+#        move to strong); the llm engine's own calls run on the tier named in judge_tier.
+
+# ---------------------------------------------------------------------------
+# 1. Which models the router may use. Cheapest tier first (by price per token).
+#    Effort is how much the model "thinks" before answering:
+#    low < medium < high. Higher effort is slower and costs more output.
+#    cheap:  NVIDIA Nemotron 3 Ultra on NVIDIA's own API (build.nvidia.com,
+#            free under the NVIDIA Developer Program; actual spend $0, rate limits
+#            set by NVIDIA; reference price [TODO-ME]).
+#    strong: Google Gemini 4 Hydrogen on the Gemini API (free tier; actual spend $0;
+#            reference price $1.50 in / $7.50 out per million tokens, cached input
+#            $0.075, "Gemini pricing", checked 2026-12-10).
+#    Reports show reference spend at these prices, labelled an estimate.
+# ---------------------------------------------------------------------------
+tiers:
+  cheap:
+    model: nvidia/nvidia/nemotron-3-ultra-550b-a55b
+    default_effort: medium
+    # Pi 1.8.0's catalog lists this model with supportsReasoningEffort: false, so Pi sends no
+    # effort to NVIDIA. Raising or lowering effort here would change nothing: the router skips
+    # effort steps on this tier and moves the model instead.
+    effort_has_effect: false
+  strong:
+    model: google/gemini-4-hydrogen
+    default_effort: medium
+
+# Efforts the router is allowed to choose.
+allowed_efforts: [low, medium, high]
+
+# When routing is switched off (/route off), Pi goes back to this one model.
+# This is also "configuration A", the baseline every saving is measured from.
+pinned_model: google/gemini-4-hydrogen
+pinned_effort: medium
+
+# The "llm" decision engine asks a model for advice. Its own calls run on this
+# tier's model, and each one is logged and counted on the receipt.
+judge_tier: cheap
+
+# Tier used at the start of a task when the engine is not confident enough.
+start_tier_when_unsure: strong
+
+# ---------------------------------------------------------------------------
+# 2. Money and time limits for one task.
+# ---------------------------------------------------------------------------
+# If the money already spent on a task reaches this share of the ceiling,
+# the router stops stepping up and moves to the cheapest tier the floors
+# allow. Floors still win: sensitive work stays on its floor even if that
+# breaks the ceiling (the decision log then says "ceiling_overridden_by_floor").
+cost_ceiling_per_task_usd: 2.50
+cost_ceiling_soft_share: 0.8
+
+# Target for how long one model call takes. If the last 3 calls averaged more
+# than this, the router lowers effort by one step (same model; see section 4
+# on what that does to the prompt cache).
+latency_target_per_call_seconds: 60
+
+# ---------------------------------------------------------------------------
+# 3. Floors: minimum tiers for sensitive work. NOTHING goes below a floor:
+#    not the engine, not the cost ceiling, not text in the task.
+#    A floor applies once the task text names a matching path, or the agent
+#    reads or edits a matching file. Once applied, it stays for the task.
+# ---------------------------------------------------------------------------
+floors:
+  - name: payments-auth-secrets
+    paths: ["payments/", "auth/", "billing/", "ledger/", "secrets/", "crypto/", "credentials"]
+    min_tier: strong
+    min_effort: medium
+  - name: data-migrations
+    paths: ["migrations/", "alembic/", "schema.sql"]
+    min_tier: strong
+    min_effort: medium
+
+# ---------------------------------------------------------------------------
+# 4. When to step UP (one step at a time).
+#    On a tier with effort_has_effect: false (cheap) there is no effort to raise, so a
+#    step up moves straight to the next tier.
+#    Elsewhere a step up first raises effort on the same model: the model keeps its own
+#    earlier reasoning. It does NOT keep the prompt cache on Gemini 4: Google
+#    documents that changing the thinking level invalidates the whole cache
+#    ("Gemini caching"), and the cost estimates price it that way. Only when
+#    effort is already at the top of the allowed list does the router move to
+#    the next tier of model.
+# ---------------------------------------------------------------------------
+step_up:
+  failed_commands_in_a_row: 3      # three shell commands in a row exit non-zero
+  failing_test_runs_in_a_row: 2    # tests still fail on two runs after an edit
+  same_file_edits: 5               # the same file has been edited 5 times
+  calls_without_progress: 10       # 10 model calls with no successful edit and no test improvement
+  raise_effort_before_model: true
+
+# ---------------------------------------------------------------------------
+# 5. When to step DOWN (one step at a time).
+# ---------------------------------------------------------------------------
+step_down:
+  # Tests that were failing now pass, and this many calls have gone by since
+  # without a new failure: the hard part is done.
+  calls_after_tests_pass: 2
+  # Or this many calls in a row with progress and no trouble signal.
+  quiet_calls_with_progress: 12
+  # Lower effort first; change to a cheaper model only when the switch pays
+  # for itself (section 6) or the cache is already cold.
+  lower_effort_before_model: true
+
+# ---------------------------------------------------------------------------
+# 6. When NOT to switch model at all.
+# ---------------------------------------------------------------------------
+no_switch:
+  # Do not change model again within this many calls of the last change.
+  min_calls_between_model_switches: 4
+  # At most this many model changes in one task.
+  max_model_switches_per_task: 3
+  # On a warm cache, a switch to a cheaper model must pay back its cache
+  # rebuild within this many calls (estimated before switching, logged).
+  # Step-ups for quality are exempt: they are allowed to cost more.
+  payback_within_calls: 8
+  # Engine advice below this confidence is ignored (the current choice stays).
+  engine_min_confidence: 0.6
+  # The router asks the engine for advice at the start of a task, at every new
+  # message from the engineer, whenever the cache has gone cold, and every
+  # this many calls in between.
+  ask_engine_every_calls: 10
+
+# ---------------------------------------------------------------------------
+# 7. Sub-tasks: work handed to a fresh context with a written spec.
+#    A fresh context starts with a cold cache, so this is a cheap moment
+#    to use a different model.
+# ---------------------------------------------------------------------------
+subtasks:
+  default_tier: cheap
+  max_tier: strong
+  default_effort: medium
+
+# ---------------------------------------------------------------------------
+# 8. Requests outside the agent loop (for example Pi's compaction summary).
+# ---------------------------------------------------------------------------
+direct_requests_tier: strong
+
+# ---------------------------------------------------------------------------
+# 9. When a provider refuses a call.
+#    Pi, not the router, owns retries: Pi decides whether a failed call is
+#    retried and waits between attempts (its settings.retry). The router never
+#    retries anything itself; it only picks the model for each retry Pi makes.
+#    Each real attempt is counted once, from Pi's after_provider_response event.
+#    "Switch" means the other tier's model (the other provider), up or down.
+#    Floors still apply: work floored at strong stays on strong. If the refusal
+#    lasts (a daily quota, an empty account), the router switches at once and
+#    avoids that tier for the rest of the task. Moves made by this rule are not
+#    blocked by the no-switch rules in section 6.
+#    (In Pi 1.8.0's code, not its docs: 429 and 503 are retried with back-off;
+#    413 counts as a context overflow, so Pi compacts and retries the turn once;
+#    quota and billing errors are not retried at all. See KNOWN_GAPS.md.)
+# ---------------------------------------------------------------------------
+provider_errors:
+  # Retries on the SAME model allowed for each HTTP status before switching.
+  same_model_retries:
+    "413": 0   # request too large for this provider: switch on the retry after Pi's compaction
+    "429": 1   # rate limited: one retry on the same model after Pi's back-off, then switch
+    "503": 2   # unavailable: two retries on the same model, then switch
+  # For errors with none of the statuses above:
+  # Words in the provider's error that mean "refused", not "network glitch".
+  move_up_when: ["429", "rate limit", "rate-limit", "rate limited", "rate-limited", "quota", "overloaded", "insufficient", "credits", "balance", "402"]
+  # Words that mean the refusal will not clear within this task.
+  avoid_tier_for_rest_of_task_when: ["per-day", "per day", "free-models-per-day", "daily", "quota", "insufficient", "credits", "balance", "402", '"title":"too many requests"']
