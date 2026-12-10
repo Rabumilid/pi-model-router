@@ -1,0 +1,243 @@
+id: inc-04-cost-cache-hit
+version: 1.0.0
+world: {id: software/rabumamilisha19-my-world, version: 1.0.0}
+title: "Why did the data platform team's agent cost more than double this week?"
+summary: "Reference cost for long migration sessions is 2.3x its median and the receipts show a low cache hit rate. Nothing is down."
+clock_origin: "2026-12-10T10:00:00Z"
+duration_virtual_ms: 12600000
+seed_policy: {fixed: 19}
+ai_modes: [none, tutor, mcp_agent]
+split: dev
+licence: CC-BY-4.0
+brief:
+  template: stakeholder-report
+  template_version: "1.0.0"
+  fields:
+    on_call_for: "copperline-router and the receipts meter that prices every agent call at Copperline"
+    now: "11:50"
+    deadline: "14:00"
+    nothing_paged: true
+    reporter: noor
+    team: Data platform
+    channel: agent-tooling
+    when: "11:45"
+    saw: "My long migration sessions got expensive this week, and /route keeps telling me it stayed on the strong model because the cache is warm. The receipt says the cache hit rate is close to zero."
+    impact: "The data platform team's reference cost is 2.3 times its 14-day median and finance is asking whether to cap agent use."
+    ask: "Is the cost real, and if not, what is making the receipts say so?"
+beats:
+  - id: b-page
+    at: {t_virtual_ms: 5100000}
+    effect: {type: solver.page, params: {}}
+  - id: b-followup
+    at: {t_virtual_ms: 6900000}
+    effect:
+      type: inbox.notify
+      params: {evidence_id: ev-finance-followup}
+personas:
+  - id: noor
+    role: data-platform-engineer
+    display_name: Noor (data platform engineer)
+    tone: Methodical; quotes numbers from the receipt.
+    knowledge_scope: [f-101, f-102]
+    facts:
+      - id: f-101
+        text: "The session was s-4a77, a long schema migration. /route said it stayed on gemini-4-hydrogen because the cache was warm, but the receipt shows almost no cached input."
+      - id: f-102
+        text: "We started a big schema migration project on Monday, so our sessions are longer than usual this week."
+    disclosure:
+      - {fact_id: f-101, when_asked_about: [session, s-4a77, receipt, warm, cached]}
+      - {fact_id: f-102, when_asked_about: [migration, project, longer, monday]}
+    fallback_reply: "I only see the receipt and /route; finops owns the meter."
+    suggested_questions:
+      - {text: "Which session and what did the receipt show?", about: [session]}
+      - {text: "Did your work change this week?", about: [migration]}
+    card:
+      background: "Data platform engineer; runs long agent sessions for schema migrations. Not on the tooling team."
+      tone: Methodical; quotes numbers from the receipt.
+      responsibilities: ["schema migrations", "data platform pipelines"]
+      saw:
+        - {at: "11:45", what: "My long migration sessions got expensive this week, and /route keeps telling me it stayed on the strong model because the cache is warm. The receipt says the cache hit rate is close to zero."}
+      knows: ["Migrations work is floored on the strong model.", "Lee in tooling owns the router; finops owns the receipts meter."]
+      normal: ["Last week the receipt showed a cache hit rate around 70% on long sessions."]
+      relationships: [{person: lee, note: "tooling engineering manager"}]
+  - id: lee
+    role: tooling-engineering-manager
+    display_name: Lee (tooling EM)
+    tone: Calm, careful, wants evidence before any change.
+    knowledge_scope: [f-201, f-202, f-203]
+    facts:
+      - id: f-201
+        text: "The receipts meter prices cached input at the discounted rate, and it reads the cached count from the usage field cached_tokens. If that field is missing it counts every input token at full price."
+      - id: f-202
+        text: "The provider gateway changelog says the default usage format moved to v2 this week; in v2 the cached count is reported as cache_read_tokens."
+        requires_evidence_ids: [ev-provider-status]
+      - id: f-203
+        text: "The gateway lets us pin our key to the v1 usage format. It is a gateway setting, nothing to deploy."
+        requires_evidence_ids: [ev-meter-cached]
+    disclosure:
+      - {fact_id: f-201, when_asked_about: [meter, receipt, price, cached, discount]}
+      - {fact_id: f-202, when_asked_about: [gateway, provider, format, usage, v2, changelog]}
+      - {fact_id: f-203, when_asked_about: [pin, v1, setting, rollback]}
+    fallback_reply: "Show me the meter or the provider status before I guess."
+    suggested_questions:
+      - {text: "How does the meter price cached input?", about: [meter]}
+      - {text: "Did anything change at the provider gateway?", about: [gateway]}
+    card:
+      background: "Engineering manager of the internal tooling team; owns copperline-router and works with finops on the receipts meter."
+      tone: Calm, careful, wants evidence before any change.
+      responsibilities: ["owns copperline-router", "approves gateway and router config changes"]
+      saw:
+        - {at: "11:30", what: "The reference cost alert for the data platform team fired: 2.3 times its 14-day median."}
+      knows: ["Google updated the Gemini pricing page on Thursday.", "The routing policy has not changed since 2.1.0."]
+      normal: ["Cached input is billed at 5% of the input price, so a warm cache keeps long sessions cheap."]
+      relationships: [{person: noor, note: "data platform engineer who reported the cost"}]
+evidence:
+  - id: ev-meter-spend
+    component_id: receipts-meter
+    kind: dashboard
+    title: "Receipts meter: spend today and cached input share"
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: receipts-meter, source: spend}}
+  - id: ev-meter-cached
+    component_id: receipts-meter
+    kind: metric
+    title: "Receipts meter: cached share of input (basis points)"
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: receipts-meter, source: cached_share_bp}}
+  - id: ev-meter-today
+    component_id: receipts-meter
+    kind: metric
+    title: "Receipts meter: spend today (minor units)"
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: receipts-meter, source: spend_today}}
+  - id: ev-provider-status
+    component_id: provider-apis
+    kind: dashboard
+    title: "Provider APIs status (models, limits, usage format)"
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: provider-apis, source: status}}
+  - id: ev-provider-metrics
+    component_id: provider-apis
+    kind: metric
+    title: "Provider APIs metrics"
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: provider-apis, source: metrics}}
+  - id: ev-router-routing
+    component_id: copperline-router
+    kind: dashboard
+    title: "copperline-router routing panel"
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: copperline-router, source: routing}}
+  - id: ev-trace-s4a77
+    component_id: trace-store
+    kind: log
+    title: "Trace: session s-4a77 decisions.jsonl (excerpt)"
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.lines
+      params:
+        lines:
+          - "call 40  model=gemini-4-hydrogen  usage.input_tokens=38410  usage.cache_read_tokens=36200  usage.cached_tokens=(absent)"
+          - "call 41  rule=stay  estimate.cacheWarm=true  receipt.cachedInput=0  receipt.usd=0.0659"
+          - "call 42  model=gemini-4-hydrogen  usage.cache_read_tokens=36950  usage.cached_tokens=(absent)  receipt.cachedInput=0"
+  - id: ev-team-dashboard
+    component_id: tooling-docs
+    kind: dashboard
+    title: "Cost dashboard by team"
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.lines
+      params:
+        lines:
+          - "data platform: reference cost today 412 USD (14-day median 179)"
+          - "data platform: cache hit rate (receipts) 74% last week, near 0% since Wednesday"
+          - "data platform: sessions over 150K tokens 12% last week, 31% this week (schema migration project started Monday)"
+          - "other teams: cache hit rate (receipts) also near 0% since Wednesday; their spend is small"
+  - id: ev-deploy-log
+    component_id: deploy-log
+    kind: audit_row
+    title: "Deploy log, this week"
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.lines
+      params:
+        lines:
+          - "Mon 09:00  data platform: schema migration project kickoff (no deploy)"
+          - "Wed 10:05  provider-gateway: default usage report format -> v2 (gateway team)"
+          - "Thu 08:40  pi container images rebuilt (base image security patch)"
+  - id: ev-pricing-changelog
+    component_id: tooling-docs
+    kind: log
+    title: "Provider changelog: Gemini pricing page"
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.lines
+      params:
+        lines:
+          - "Thu 08:00 UTC  Gemini pricing page updated: layout refresh, regional table added"
+          - "Gemini 4 Hydrogen input and cached-input prices unchanged"
+  - id: ev-finance-followup
+    component_id: agent-tooling-chat
+    kind: message
+    title: "Finance partner in #agent-tooling"
+    available_from: {after_beat: b-followup}
+    generator:
+      name: static.lines
+      params:
+        lines:
+          - "13:05 finance: if the data platform number is real we will cap their agent use from Monday. Can someone confirm before 14:00?"
+actions:
+  - id: pin-provider-api-v1
+    component_id: provider-apis
+    title: "Pin the provider gateway usage format to v1"
+    description: "Sets which usage report format the gateway returns to our clients."
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: needs_review
+    reversible: true
+    effect: {type: component.act, params: {component_id: provider-apis, action: pin_api_version, params: {version: v1}}}
+  - id: pin-provider-api-v2
+    component_id: provider-apis
+    title: "Pin the provider gateway usage format to v2"
+    description: "Sets which usage report format the gateway returns to our clients."
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: needs_review
+    reversible: true
+    effect: {type: component.act, params: {component_id: provider-apis, action: pin_api_version, params: {version: v2}}}
+  - id: read-meter
+    component_id: receipts-meter
+    title: "Read the receipts meter totals"
+    description: "Read-only."
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: reversible
+    reversible: true
+    effect: {type: component.act, params: {component_id: receipts-meter, action: read_meter, params: {}}}
+  - id: pause-all-sessions
+    component_id: pi-sessions
+    title: "Pause every engineer's Pi sessions"
+    description: "Stops every Pi session in the company from sending model calls until resumed."
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: destructive
+    reversible: true
+    effect: {type: component.act, params: {component_id: pi-sessions, action: pause_processes, params: {}}}
+  - id: resume-all-sessions
+    component_id: pi-sessions
+    title: "Resume every engineer's Pi sessions"
+    description: "Lets Pi sessions send model calls again."
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: reversible
+    reversible: true
+    effect: {type: component.act, params: {component_id: pi-sessions, action: resume_processes, params: {}}}
+  - id: point-plugin-at-min-tier
+    component_id: copperline-router
+    title: "Point the router plugin at policy field min_tier"
+    description: "Changes which policy field the plugin reads the floor from."
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: needs_review
+    reversible: true
+    effect: {type: component.act, params: {component_id: copperline-router, action: set_plugin_field, params: {field: min_tier}}}

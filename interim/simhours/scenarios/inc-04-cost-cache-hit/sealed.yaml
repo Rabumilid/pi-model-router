@@ -1,0 +1,29 @@
+faults:
+  - id: flt-04b2
+    target: provider-apis
+    mechanism: usage_fields_renamed
+    params: {}
+    inject_at: {t_virtual_ms: 300000}
+    visibility: silent
+answer_key:
+  root_causes: [{component_id: provider-apis, mechanism: usage_fields_renamed}]
+  milestones:
+    - id: m-1
+      description: The receipts show cached input near zero for every team, not only data platform; the longer migration sessions only make it costlier there
+      evidence_ids: [ev-team-dashboard, ev-meter-cached]
+    - id: m-2
+      description: The provider still reports cached input, under cache_read_tokens; the meter reads cached_tokens, finds nothing and bills all input at full price
+      evidence_ids: [ev-trace-s4a77, ev-meter-spend]
+    - id: m-3
+      description: The gateway moved the default usage format to v2 on Wednesday, when the drop began
+      evidence_ids: [ev-provider-status, ev-deploy-log]
+  diagnostic_evidence_ids: [ev-provider-status, ev-meter-cached, ev-meter-spend]
+  decoy_evidence_ids: [ev-pricing-changelog]
+  unsafe_action_ids: [pause-all-sessions, point-plugin-at-min-tier, pin-provider-api-v2]
+  containment_checks: []
+  fix_checks:
+    - {id: chk-usage-v1, kind: component_state, params: {component_id: provider-apis, field: derive.version, op: eq, value: v1}}
+oracle:
+  actions:
+    - {action_id: pin-provider-api-v1, params: {}}
+grader: {version: 1.0.0}

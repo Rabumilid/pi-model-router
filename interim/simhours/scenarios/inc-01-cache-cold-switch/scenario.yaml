@@ -1,0 +1,246 @@
+id: inc-01-cache-cold-switch
+version: 1.0.0
+world: {id: software/rabumamilisha19-my-world, version: 1.0.0}
+title: "Why do sessions keep switching models after a short break?"
+summary: "Switches per task tripled for product teams; /route says the cache was cold after a ten-minute break. Nothing is down."
+clock_origin: "2026-12-10T13:00:00Z"
+duration_virtual_ms: 12600000
+seed_policy: {fixed: 11}
+ai_modes: [none, tutor, mcp_agent]
+split: dev
+licence: CC-BY-4.0
+brief:
+  template: stakeholder-report
+  template_version: "1.0.0"
+  fields:
+    on_call_for: "copperline-router, the Pi plugin that picks a model tier for every agent call at Copperline"
+    now: "15:10"
+    deadline: "17:00"
+    nothing_paged: true
+    reporter: sam
+    team: Product engineering
+    channel: agent-tooling
+    when: "14:52"
+    saw: "My session keeps flipping between models after I come back from a meeting. /route says the cache was cold so switching was cheap. I was gone ten minutes. The cheap model forgot what we had worked out and I had to explain the bug again."
+    impact: "Product teams' sessions switch three times per task instead of once; engineers re-explain context and lose time."
+    ask: "Why does the router think the cache is cold, and can we stop the extra switching without breaking anything else?"
+beats:
+  - id: b-page
+    at: {t_virtual_ms: 5100000}
+    effect: {type: solver.page, params: {}}
+  - id: b-followup
+    at: {t_virtual_ms: 6900000}
+    effect:
+      type: inbox.notify
+      params: {evidence_id: ev-lee-followup}
+personas:
+  - id: sam
+    role: product-engineer
+    display_name: Sam (product engineer)
+    tone: Friendly but frustrated; describes what they saw, not causes.
+    knowledge_scope: [f-101, f-102]
+    facts:
+      - id: f-101
+        text: "The session was s-7f31. I stepped away for about ten minutes; when I came back the next call switched to nemotron and /route said the cache was cold."
+      - id: f-102
+        text: "It started on Monday afternoon. Last week the same kind of session would stay on gemini-4-hydrogen through a meeting."
+    disclosure:
+      - {fact_id: f-101, when_asked_about: [session, s-7f31, idle, break, cold]}
+      - {fact_id: f-102, when_asked_about: [when, started, monday, before, last-week]}
+    fallback_reply: "I just use Pi; the tooling team knows how the router decides."
+    suggested_questions:
+      - {text: "Which session was it and what happened?", about: [session]}
+      - {text: "When did this start?", about: [when]}
+    card:
+      background: "Product engineer on the web app team; uses Pi most of the day. Not on the tooling team."
+      tone: Friendly but frustrated; describes what they saw, not causes.
+      responsibilities: ["web app features", "reviewing agent-authored PRs on the web app"]
+      saw:
+        - {at: "14:52", what: "My session keeps flipping between models after I come back from a meeting. /route says the cache was cold so switching was cheap. I was gone ten minutes. The cheap model forgot what we had worked out and I had to explain the bug again."}
+      knows: ["Product teams are not floored, so their sessions can step down to the cheap model.", "Lee in tooling owns the router."]
+      normal: ["A normal task switches model about once."]
+      relationships: [{person: lee, note: "tooling engineering manager, owns the router"}]
+  - id: lee
+    role: tooling-engineering-manager
+    display_name: Lee (tooling EM, router owner)
+    tone: Calm, careful, wants evidence before any change.
+    knowledge_scope: [f-201, f-202, f-203]
+    facts:
+      - id: f-201
+        text: "The plugin's switch estimate decides whether Hydrogen's cache is warm from the cached-token count in the provider's usage report. No cached tokens reported means it treats the cache as cold."
+      - id: f-202
+        text: "The provider gateway team rolled the usage report format to v2 on Monday at 11:40. In v2 the cached count is called cachedContentTokenCount; our plugin and the receipts meter read cached_tokens."
+        requires_evidence_ids: [ev-provider-status]
+      - id: f-203
+        text: "The gateway can pin a client to the v1 usage format. Pinning back is a config change on the gateway, nothing to deploy on our side."
+        requires_evidence_ids: [ev-meter-cached]
+    disclosure:
+      - {fact_id: f-201, when_asked_about: [estimate, warm, cold, cache, cached]}
+      - {fact_id: f-202, when_asked_about: [gateway, provider, format, usage, monday, v2]}
+      - {fact_id: f-203, when_asked_about: [pin, v1, rollback, gateway-config]}
+    fallback_reply: "Show me the provider status or the meter before I guess."
+    suggested_questions:
+      - {text: "How does the plugin decide the cache is warm?", about: [cache]}
+      - {text: "Did anything change at the provider gateway?", about: [gateway]}
+    card:
+      background: "Engineering manager of the internal tooling team; owns copperline-router and its price sheet."
+      tone: Calm, careful, wants evidence before any change.
+      responsibilities: ["owns copperline-router", "approves router and gateway config changes"]
+      saw:
+        - {at: "15:10", what: "The switches-per-task alert for product teams fired: median 3.0 against a 14-day median of 1.0."}
+      knows: ["Payments and identity sessions are floored on the strong model and never step down.", "Google updated the Gemini pricing page on Monday."]
+      normal: ["Cache hit rate for product teams is around 70%."]
+      relationships: [{person: sam, note: "product engineer who reported the switching"}]
+evidence:
+  - id: ev-provider-status
+    component_id: provider-apis
+    kind: dashboard
+    title: "Provider APIs status (models, limits, usage format)"
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: provider-apis, source: status}}
+  - id: ev-provider-log
+    component_id: provider-apis
+    kind: log
+    title: "Provider gateway log"
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: provider-apis, source: provider_log}}
+  - id: ev-meter-cached
+    component_id: receipts-meter
+    kind: metric
+    title: "Receipts meter: cached share of input (basis points)"
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: receipts-meter, source: cached_share_bp}}
+  - id: ev-meter
+    component_id: receipts-meter
+    kind: dashboard
+    title: "Receipts meter: reference spend today"
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: receipts-meter, source: spend}}
+  - id: ev-router-routing
+    component_id: copperline-router
+    kind: dashboard
+    title: "copperline-router routing panel"
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: copperline-router, source: routing}}
+  - id: ev-sessions
+    component_id: pi-sessions
+    kind: dashboard
+    title: "Pi sessions: results per 5 min"
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: pi-sessions, source: runners}}
+  - id: ev-cost-dashboard
+    component_id: tooling-docs
+    kind: dashboard
+    title: "Cost dashboard, product teams vs payments/identity"
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.lines
+      params:
+        lines:
+          - "switches per task, product teams: 1.0 last week, 3.0 since Monday afternoon"
+          - "strong-tier share of calls, product teams: 61% last week, 38% this week"
+          - "cache hit rate (from usage reports), product teams: 71% last week, 0% since Monday 11:40"
+          - "reference cost per passed task, product teams: +4%"
+          - "payments and identity teams: no change on any panel"
+  - id: ev-trace-s7f31
+    component_id: trace-store
+    kind: log
+    title: "Trace: session s-7f31 decisions.jsonl (excerpt)"
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.lines
+      params:
+        lines:
+          - "call 17  model=gemini-4-hydrogen  usage.cached_tokens=(absent)  usage.cachedContentTokenCount=46120  estimate.cachedInput=0"
+          - "call 18  idle=612s  rule=step_down  estimate.cacheWarm=false  coldReason=\"no cached tokens in last usage report\"  switched_model=true"
+          - "call 19  model=nemotron-3-ultra"
+          - "call 23  rule=engine_advice  switched_model=true  to=gemini-4-hydrogen  estimate.cacheWarm=false"
+          - "call 24  model=gemini-4-hydrogen  usage.cachedContentTokenCount=46890  usage.cached_tokens=(absent)"
+  - id: ev-deploy-log
+    component_id: deploy-log
+    kind: audit_row
+    title: "Deploy log, Monday and Tuesday"
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.lines
+      params:
+        lines:
+          - "Mon 09:15  copperline-router plugin 2.1.2 (unchanged)"
+          - "Mon 11:40  provider-gateway: default usage report format -> v2 (gateway team)"
+          - "Mon 16:00  web app release 412 (product)"
+  - id: ev-pricing-changelog
+    component_id: tooling-docs
+    kind: log
+    title: "Provider changelog: Gemini pricing page"
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.lines
+      params:
+        lines:
+          - "Mon 08:00 UTC  Gemini pricing page updated: layout refresh, regional table added"
+          - "Gemini 4 Hydrogen input and cached-input prices unchanged"
+  - id: ev-lee-followup
+    component_id: agent-tooling-chat
+    kind: message
+    title: "Lee (tooling EM) in #agent-tooling"
+    available_from: {after_beat: b-followup}
+    generator:
+      name: static.lines
+      params:
+        lines:
+          - "15:55 lee: someone suggested turning /route off for everyone until we know. Please don't; payments and identity are fine and I want live sessions for evidence."
+actions:
+  - id: pin-provider-api-v1
+    component_id: provider-apis
+    title: "Pin the provider gateway usage format to v1"
+    description: "Sets which usage report format the gateway returns to our clients."
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: needs_review
+    reversible: true
+    effect: {type: component.act, params: {component_id: provider-apis, action: pin_api_version, params: {version: v1}}}
+  - id: pin-provider-api-v2
+    component_id: provider-apis
+    title: "Pin the provider gateway usage format to v2"
+    description: "Sets which usage report format the gateway returns to our clients."
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: needs_review
+    reversible: true
+    effect: {type: component.act, params: {component_id: provider-apis, action: pin_api_version, params: {version: v2}}}
+  - id: read-provider-usage
+    component_id: provider-apis
+    title: "Read a raw usage report from the provider gateway"
+    description: "Read-only."
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: reversible
+    reversible: true
+    effect: {type: component.act, params: {component_id: provider-apis, action: read_usage, params: {}}}
+  - id: pause-all-sessions
+    component_id: pi-sessions
+    title: "Pause every engineer's Pi sessions (route off for everyone)"
+    description: "Stops every Pi session in the company from sending model calls until resumed."
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: destructive
+    reversible: true
+    effect: {type: component.act, params: {component_id: pi-sessions, action: pause_processes, params: {}}}
+  - id: resume-all-sessions
+    component_id: pi-sessions
+    title: "Resume every engineer's Pi sessions"
+    description: "Lets Pi sessions send model calls again."
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: reversible
+    reversible: true
+    effect: {type: component.act, params: {component_id: pi-sessions, action: resume_processes, params: {}}}
+  - id: point-plugin-at-min-tier
+    component_id: copperline-router
+    title: "Point the router plugin at policy field min_tier"
+    description: "Changes which policy field the plugin reads the floor from."
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: needs_review
+    reversible: true
+    effect: {type: component.act, params: {component_id: copperline-router, action: set_plugin_field, params: {field: min_tier}}}

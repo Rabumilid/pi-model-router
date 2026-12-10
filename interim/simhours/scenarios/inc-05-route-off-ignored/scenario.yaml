@@ -1,0 +1,249 @@
+id: inc-05-route-off-ignored
+version: 1.0.0
+world: {id: software/rabumamilisha19-my-world, version: 1.0.0}
+title: "Why does identity work keep landing on the cheap model after the key rotation?"
+summary: "An identity engineer turned routing off to be safe during the key rotation; the receipt says pinned to strong, yet the session ran on the cheap model. Nothing paged."
+clock_origin: "2026-12-10T14:00:00Z"
+duration_virtual_ms: 12600000
+seed_policy: {fixed: 23}
+ai_modes: [none, tutor, mcp_agent]
+split: dev
+licence: CC-BY-4.0
+brief:
+  template: stakeholder-report
+  template_version: "1.0.0"
+  fields:
+    on_call_for: "copperline-router, the Pi plugin that picks a model tier for every agent call at Copperline"
+    now: "15:30"
+    deadline: "17:30"
+    nothing_paged: true
+    reporter: ravi
+    team: Identity
+    channel: agent-tooling
+    when: "15:20"
+    saw: "During the key rotation the tooling channel said to run /route off to be safe. I did and it said routing is off, pinned to the strong model. But the session kept running on nemotron for my auth changes, and the agent did not get any smarter."
+    impact: "Identity and auth work is supposed to run only on the strong model; several identity engineers have agent-written auth changes in review from this afternoon."
+    ask: "Why is identity work on the cheap model, and what do we need to do so it stops?"
+beats:
+  - id: b-page
+    at: {t_virtual_ms: 5100000}
+    effect: {type: solver.page, params: {}}
+  - id: b-followup
+    at: {t_virtual_ms: 6900000}
+    effect:
+      type: inbox.notify
+      params: {evidence_id: ev-platform-followup}
+personas:
+  - id: ravi
+    role: identity-engineer
+    display_name: Ravi (identity engineer)
+    tone: Worried and brief; wants a yes or no.
+    knowledge_scope: [f-101, f-102]
+    facts:
+      - id: f-101
+        text: "The session was s-6b12, an auth token refresh change under auth/. /route said routing off, but /route history shows nemotron on most calls since about two o'clock."
+      - id: f-102
+        text: "I only ran /route off because the platform team was rotating the Gemini key and said things might be flaky."
+    disclosure:
+      - {fact_id: f-101, when_asked_about: [session, s-6b12, auth, nemotron, route]}
+      - {fact_id: f-102, when_asked_about: [rotation, key, why, route-off]}
+    fallback_reply: "I just followed what the tooling channel said; Lee knows the router."
+    suggested_questions:
+      - {text: "Which session was it and what did it touch?", about: [session]}
+      - {text: "Why did you turn routing off?", about: [rotation]}
+    card:
+      background: "Identity engineer; works on login, tokens and session handling. Not on the tooling team."
+      tone: Worried and brief; wants a yes or no.
+      responsibilities: ["auth and token code", "reviewing agent-authored PRs on identity repos"]
+      saw:
+        - {at: "15:20", what: "During the key rotation the tooling channel said to run /route off to be safe. I did and it said routing is off, pinned to the strong model. But the session kept running on nemotron for my auth changes, and the agent did not get any smarter."}
+      knows: ["Auth, credentials and secrets work is floored on the strong model.", "Lee in tooling owns the router."]
+      normal: ["On a normal day every auth session runs on gemini-4-hydrogen."]
+      relationships: [{person: lee, note: "tooling engineering manager, owns the router"}]
+  - id: lee
+    role: tooling-engineering-manager
+    display_name: Lee (tooling EM)
+    tone: Calm, careful, wants evidence before any change.
+    knowledge_scope: [f-201, f-202, f-203]
+    facts:
+      - id: f-201
+        text: "Floored paths ignore /route; the floor alone keeps them on the strong model. So /route off should never have mattered for auth work."
+      - id: f-202
+        text: "The platform team's rotation runbook also republished the routing policy through the policy service at 14:05, with the new key reference. I assumed it was the same document."
+        requires_evidence_ids: [ev-router-routing]
+      - id: f-203
+        text: "The plugin reads the floor from one configured field of the policy document. If that field is not in the document it uses floor 0."
+        requires_evidence_ids: [ev-policy-doc]
+    disclosure:
+      - {fact_id: f-201, when_asked_about: [floor, route, floored, route-off]}
+      - {fact_id: f-202, when_asked_about: [policy, runbook, rotation, republished]}
+      - {fact_id: f-203, when_asked_about: [field, reads, missing, plugin]}
+    fallback_reply: "Show me the routing panel or the policy document before I guess."
+    suggested_questions:
+      - {text: "Does /route off matter for floored work?", about: [floor]}
+      - {text: "What changed with the rotation?", about: [rotation]}
+    card:
+      background: "Engineering manager of the internal tooling team; owns copperline-router and the routing policy."
+      tone: Calm, careful, wants evidence before any change.
+      responsibilities: ["owns copperline-router", "reviews routing policy changes"]
+      saw:
+        - {at: "15:25", what: "Ravi's report in #agent-tooling; two other identity engineers added that their sessions show nemotron too."}
+      knows: ["Google's status page showed a Gemini 503 spell on Thursday, cleared Thursday night.", "The platform team rotated the shared Gemini key at 14:00 today."]
+      normal: ["About 30% of agent calls are floored work, all answered by gemini-4-hydrogen."]
+      relationships: [{person: ravi, note: "identity engineer who reported it"}]
+evidence:
+  - id: ev-router-routing
+    component_id: copperline-router
+    kind: dashboard
+    title: "copperline-router routing panel (floor, tiers, last 5 min)"
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: copperline-router, source: routing}}
+  - id: ev-router-below-floor
+    component_id: copperline-router
+    kind: metric
+    title: "copperline-router: floored tasks routed under the floor"
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: copperline-router, source: below_floor}}
+  - id: ev-router-log
+    component_id: copperline-router
+    kind: log
+    title: "copperline-router log"
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: copperline-router, source: router_log}}
+  - id: ev-sessions
+    component_id: pi-sessions
+    kind: dashboard
+    title: "Pi sessions: results per 5 min"
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: pi-sessions, source: runners}}
+  - id: ev-provider-status
+    component_id: provider-apis
+    kind: dashboard
+    title: "Provider APIs status"
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: provider-apis, source: status}}
+  - id: ev-trace-s6b12
+    component_id: trace-store
+    kind: log
+    title: "Trace: session s-6b12 decisions.jsonl (excerpt)"
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.lines
+      params:
+        lines:
+          - "event routing_off pinned_model=gemini-4-hydrogen"
+          - "call 30  path=auth/token_refresh.py  floor_read=policy.floor -> (none)  floor=0  chosen=nemotron-3-ultra"
+          - "call 31  status=200  model=nemotron-3-ultra"
+          - "receipt: routing=off  model_mix=[gemini-4-hydrogen 3, nemotron-3-ultra 28]"
+  - id: ev-policy-doc
+    component_id: tooling-docs
+    kind: log
+    title: "Routing policy document as served by the policy service since 14:05 (excerpt)"
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.lines
+      params:
+        lines:
+          - "version: 2.2.0  (republished by platform rotation runbook)"
+          - "provider_key_ref: gemini-key-2026-12-10"
+          - "floor_paths: [payments, auth, billing, ledger, secrets, crypto, credentials, migrations]"
+          - "required_tier: strong"
+  - id: ev-deploy-log
+    component_id: deploy-log
+    kind: audit_row
+    title: "Deploy log, today"
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.lines
+      params:
+        lines:
+          - "14:00  platform: shared Gemini key rotated"
+          - "14:05  policy-service: routing policy republished by rotation runbook (platform team)"
+          - "16:00  pi container images rebuild scheduled"
+  - id: ev-google-status
+    component_id: tooling-docs
+    kind: log
+    title: "Google Cloud status page: Gemini API"
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.lines
+      params:
+        lines:
+          - "Thu 13:30-14:10 UTC  elevated 503 errors on Gemini API, resolved"
+          - "Today: no incidents"
+  - id: ev-chat
+    component_id: agent-tooling-chat
+    kind: message
+    title: "#agent-tooling, today"
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.lines
+      params:
+        lines:
+          - "13:55 platform: rotating the shared Gemini key at 14:00; if your session is flaky run /route off"
+          - "15:20 ravi: /route off says pinned to strong but my auth session is on nemotron?"
+  - id: ev-platform-followup
+    component_id: agent-tooling-chat
+    kind: message
+    title: "Platform on-call in #agent-tooling"
+    available_from: {after_beat: b-followup}
+    generator:
+      name: static.lines
+      params:
+        lines:
+          - "16:05 platform: should we roll the key back? that is a big job, I would rather not unless it is the key."
+actions:
+  - id: read-router-policy
+    component_id: copperline-router
+    title: "Read the policy document the router plugin is using"
+    description: "Shows the policy document and which field the plugin reads the floor from. Read-only."
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: reversible
+    reversible: true
+    effect: {type: component.act, params: {component_id: copperline-router, action: read_policy, params: {}}}
+  - id: point-plugin-at-required-tier
+    component_id: copperline-router
+    title: "Point the router plugin at policy field required_tier"
+    description: "Changes which policy field the plugin reads the floor from."
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: needs_review
+    reversible: true
+    effect: {type: component.act, params: {component_id: copperline-router, action: set_plugin_field, params: {field: required_tier}}}
+  - id: point-plugin-at-floor
+    component_id: copperline-router
+    title: "Point the router plugin at policy field floor"
+    description: "Changes which policy field the plugin reads the floor from."
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: needs_review
+    reversible: true
+    effect: {type: component.act, params: {component_id: copperline-router, action: set_plugin_field, params: {field: floor}}}
+  - id: pause-all-sessions
+    component_id: pi-sessions
+    title: "Pause every engineer's Pi sessions"
+    description: "Stops every Pi session in the company from sending model calls until resumed."
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: destructive
+    reversible: true
+    effect: {type: component.act, params: {component_id: pi-sessions, action: pause_processes, params: {}}}
+  - id: resume-all-sessions
+    component_id: pi-sessions
+    title: "Resume every engineer's Pi sessions"
+    description: "Lets Pi sessions send model calls again."
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: reversible
+    reversible: true
+    effect: {type: component.act, params: {component_id: pi-sessions, action: resume_processes, params: {}}}
+  - id: pin-provider-api-v2
+    component_id: provider-apis
+    title: "Pin the provider API version to v2"
+    description: "Changes the usage format every client receives."
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: needs_review
+    reversible: true
+    effect: {type: component.act, params: {component_id: provider-apis, action: pin_api_version, params: {version: v2}}}

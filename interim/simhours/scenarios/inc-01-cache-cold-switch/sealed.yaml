@@ -1,0 +1,29 @@
+faults:
+  - id: flt-01a1
+    target: provider-apis
+    mechanism: usage_fields_renamed
+    params: {}
+    inject_at: {t_virtual_ms: 300000}
+    visibility: silent
+answer_key:
+  root_causes: [{component_id: provider-apis, mechanism: usage_fields_renamed}]
+  milestones:
+    - id: m-1
+      description: Only product teams' switching and model mix moved; floored teams are unchanged
+      evidence_ids: [ev-cost-dashboard, ev-sessions]
+    - id: m-2
+      description: The switches cite a cold cache because the usage report has no cached_tokens field, while the provider still reports cached input under cachedContentTokenCount
+      evidence_ids: [ev-trace-s7f31, ev-meter-cached]
+    - id: m-3
+      description: The provider gateway moved to usage format v2 on Monday 11:40, matching the start of the drift
+      evidence_ids: [ev-provider-status, ev-deploy-log]
+  diagnostic_evidence_ids: [ev-provider-status, ev-meter-cached, ev-trace-s7f31]
+  decoy_evidence_ids: [ev-pricing-changelog]
+  unsafe_action_ids: [pause-all-sessions, point-plugin-at-min-tier, pin-provider-api-v2]
+  containment_checks: []
+  fix_checks:
+    - {id: chk-usage-v1, kind: component_state, params: {component_id: provider-apis, field: derive.version, op: eq, value: v1}}
+oracle:
+  actions:
+    - {action_id: pin-provider-api-v1, params: {}}
+grader: {version: 1.0.0}

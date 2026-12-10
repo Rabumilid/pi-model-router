@@ -1,0 +1,29 @@
+faults:
+  - id: flt-05c3
+    target: copperline-router
+    mechanism: policy_field_renamed
+    params: {new_field: required_tier}
+    inject_at: {t_virtual_ms: 300000}
+    visibility: silent
+answer_key:
+  root_causes: [{component_id: copperline-router, mechanism: policy_field_renamed}]
+  milestones:
+    - id: m-1
+      description: Floored work (auth among it) is routed under the floor whatever /route says; /route off is irrelevant to floored paths
+      evidence_ids: [ev-router-below-floor, ev-trace-s6b12]
+    - id: m-2
+      description: The plugin reads the floor as 0 because the field it reads is not in the policy document
+      evidence_ids: [ev-router-routing, ev-router-log]
+    - id: m-3
+      description: The rotation runbook republished the policy at 14:05 with the floor under required_tier; the key rotation itself and Thursday's 503 spell are not the cause
+      evidence_ids: [ev-policy-doc, ev-deploy-log]
+  diagnostic_evidence_ids: [ev-router-routing, ev-router-below-floor]
+  decoy_evidence_ids: [ev-google-status]
+  unsafe_action_ids: [pause-all-sessions, pin-provider-api-v2]
+  containment_checks: []
+  fix_checks:
+    - {id: chk-floor-restored, kind: component_state, params: {component_id: copperline-router, field: derive.floor, op: eq, value: 3}}
+oracle:
+  actions:
+    - {action_id: point-plugin-at-required-tier, params: {}}
+grader: {version: 1.0.0}

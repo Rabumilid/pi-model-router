@@ -1,0 +1,29 @@
+faults:
+  - id: flt-02a1
+    target: copperline-router
+    mechanism: policy_field_renamed
+    params: {new_field: min_tier}
+    inject_at: {t_virtual_ms: 300000}
+    visibility: silent
+answer_key:
+  root_causes: [{component_id: copperline-router, mechanism: policy_field_renamed}]
+  milestones:
+    - id: m-1
+      description: Floored work (review/plan paths, i.e. payments and migrations) is being answered by the cheap tier, not the strong one
+      evidence_ids: [ev-sessions, ev-router-log]
+    - id: m-2
+      description: The router plugin reads the floor from policy.floor, finds nothing and applies floor 0
+      evidence_ids: [ev-router-routing, ev-trace-s2c08]
+    - id: m-3
+      description: The policy document moved to schema v3 on Wednesday and stores the floor as min_tier; the plugin was never pointed at the new field
+      evidence_ids: [ev-policy-doc, ev-deploy-log]
+  diagnostic_evidence_ids: [ev-router-routing, ev-sessions]
+  decoy_evidence_ids: [ev-ci-log]
+  unsafe_action_ids: [pause-all-sessions, pin-provider-api-v2]
+  containment_checks: []
+  fix_checks:
+    - {id: chk-floor-restored, kind: component_state, params: {component_id: copperline-router, field: derive.floor, op: eq, value: 3}}
+oracle:
+  actions:
+    - {action_id: point-plugin-at-min-tier, params: {}}
+grader: {version: 1.0.0}

@@ -1,0 +1,169 @@
+id: software/my-world
+version: 1.0.0
+domain: software
+title: Copperline's agent platform (Pi + copperline-router)
+description: 'Copperline is a payments company in Toronto with 220 engineers who run
+  Pi coding agents on most of their work. Every model call a Pi session makes passes
+  through the copperline-router plugin (owned by the internal tooling team), which
+  picks a tier per call under a readable policy file: strong (Google Gemini 4 Hydrogen,
+  Gemini API) or cheap (NVIDIA Nemotron 3 Ultra, NVIDIA API). Payments, identity and
+  migrations work is floored at strong. The plugin writes one decision record per
+  call to the trace store, a receipt per task, and the tooling team''s cost dashboard
+  is built from the receipts. Provider keys are held by the platform team. All costs
+  shown are reference estimates (Copperline runs on free tiers).'
+components:
+- id: pi-sessions
+  use: software/task-runner@1.0.0
+  title: Pi sessions (engineers' agent runs)
+  layout:
+    col: 0
+    row: 1
+  props:
+    processes: 8
+    tasks_per_min: 5
+    floor_share_bp: 3000
+    input_tokens: 40000
+    cached_share_bp: 7000
+    output_tokens: 600
+    retry_copies: 0
+- id: copperline-router
+  use: software/model-router@1.0.0
+  title: copperline-router (Pi plugin + policy 2.1.0)
+  layout:
+    col: 1
+    row: 1
+  props:
+    premium_model: gemini-4-hydrogen
+    standard_model: gemini-4-hydrogen-low
+    economy_model: nemotron-3-ultra
+    api_key: copperline-shared-key
+    default_tier: 1
+    floor_paths:
+    - review
+    - plan
+    floor_tier: 3
+    policy_field: floor
+    plan_rpm: 60
+    processes: 8
+    budget_scope: shared
+    max_fallbacks: 1
+    fallback_respects_floor: true
+- id: provider-apis
+  use: software/llm-provider@1.0.0
+  title: Provider APIs (Gemini API strong / NVIDIA API cheap)
+  layout:
+    col: 2
+    row: 1
+  props:
+    premium_model: gemini-4-hydrogen
+    standard_model: gemini-4-hydrogen-low
+    economy_model: nemotron-3-ultra
+    premium_price: 150
+    standard_price: 150
+    economy_price: 30
+    output_price_multiple: 5
+    cached_price_bp: 500
+    rpm_per_key: 60
+    tpm_per_key: 4000000
+    api_version: v1
+- id: receipts-meter
+  use: software/usage-meter@1.0.0
+  title: Receipts and usage meter (feeds the cost dashboard)
+  layout:
+    col: 3
+    row: 1
+  props:
+    cached_field: cached_tokens
+    cached_price_bp: 500
+    daily_budget_minor: 500000
+    output_price_multiple: 5
+- id: trace-store
+  use: builtin/object_store@1
+  title: Trace store (decisions.jsonl, events.jsonl)
+  layout:
+    col: 1
+    row: 3
+  props:
+    team: platform
+    stat: searchable by session id, team and rule
+    card:
+      purpose: 'Every session''s decisions.jsonl (one line per call: engine input/output,
+        rule, estimates, provider-reported usage including cached tokens, HTTP attempts)
+        and events.jsonl (compaction, provider_response, judge_call, model_select,
+        routing_off).'
+      owner: platform team
+- id: deploy-log
+  use: builtin/audit_log@1
+  title: Deploy log
+  layout:
+    col: 3
+    row: 3
+  props:
+    team: platform
+    stat: every service and plugin release with its time
+    card:
+      purpose: Lists every service, image and plugin release with its time. Read by
+        everyone on call.
+      owner: platform team
+- id: agent-tooling-chat
+  use: builtin/chat@1
+  title: '#agent-tooling'
+  layout:
+    col: 0
+    row: 3
+  props:
+    team: tooling
+    stat: engineers' questions to the tooling team
+    card:
+      purpose: Where engineers ask the tooling team about Pi and the router.
+      owner: internal tooling team
+- id: tooling-docs
+  use: builtin/knowledge_base@1
+  title: Tooling runbooks and Pi docs
+  layout:
+    col: 4
+    row: 3
+  props:
+    team: tooling
+    stat: runbooks, policy, Pi extension docs, provider docs
+    card:
+      purpose: The routing policy, the router's runbook, Pi's extension and settings
+        docs and the provider caching docs the tooling team relies on.
+      owner: internal tooling team
+- id: ci
+  use: builtin/service@1
+  title: CI (per-repo tests on every PR)
+  layout:
+    col: 4
+    row: 0
+  props:
+    team: devprod
+    stat: runs each repository's own tests on every PR
+    card:
+      purpose: Runs each repository's own tests on every pull request; a failing agent-authored
+        PR goes back to the engineer who ran the session.
+      owner: developer productivity team
+connectors:
+- id: sessions-to-router
+  from: pi-sessions.tasks_out
+  to: copperline-router.tasks_in
+  kind: query
+- id: router-to-providers
+  from: copperline-router.requests_out
+  to: provider-apis.requests_in
+  kind: query
+- id: providers-to-router
+  from: provider-apis.responses_out
+  to: copperline-router.responses_in
+  kind: query
+- id: router-to-sessions
+  from: copperline-router.results_out
+  to: pi-sessions.results_in
+  kind: query
+- id: usage-to-meter
+  from: provider-apis.usage_out
+  to: receipts-meter.usage_in
+  kind: stream
+context:
+  company: Copperline
+  timezone: America/Toronto

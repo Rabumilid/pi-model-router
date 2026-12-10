@@ -1,0 +1,255 @@
+id: inc-02-cheap-model-money
+version: 1.0.0
+world: {id: software/rabumamilisha19-my-world, version: 1.0.0}
+title: "Why did a money calculation run on the cheap model?"
+summary: "An engineer's agent-written invoice fix failed CI and the routing receipt says it ran on the cheap tier. Nothing paged."
+clock_origin: "2026-12-10T09:00:00Z"
+duration_virtual_ms: 12600000
+seed_policy: {fixed: 7}
+ai_modes: [none, tutor, mcp_agent]
+split: dev
+licence: CC-BY-4.0
+brief:
+  template: stakeholder-report
+  template_version: "1.0.0"
+  fields:
+    on_call_for: "copperline-router, the Pi plugin that picks a model tier for every agent call at Copperline"
+    now: "10:25"
+    deadline: "12:00"
+    nothing_paged: true
+    reporter: dana
+    team: Payments backend
+    channel: agent-tooling
+    when: "10:20"
+    saw: "The agent said the invoice summary bug was fixed and the tests pass. CI failed on the PR, and the summary is still wrong: 2 items at $1.50 come out as $3.50. The receipt says the session ran on the cheap model."
+    impact: "Payments work is supposed to stay on the strong model. I had to redo the fix by hand and I don't trust the agent on billing code today."
+    ask: "Why did a money calculation run on the cheap model, and is it still happening?"
+beats:
+  - id: b-page
+    at: {t_virtual_ms: 5100000}
+    effect: {type: solver.page, params: {}}
+  - id: b-followup
+    at: {t_virtual_ms: 6900000}
+    effect:
+      type: inbox.notify
+      params: {evidence_id: ev-lee-followup}
+personas:
+  - id: dana
+    role: payments-backend-engineer
+    display_name: Dana (payments backend engineer)
+    tone: Direct and a bit annoyed; precise about numbers.
+    knowledge_scope: [f-101, f-102]
+    facts:
+      - id: f-101
+        text: "The session was s-2c08. The task touched billing/invoice_summary.py and its tests; I asked Pi to fix the rounding in the invoice summary."
+      - id: f-102
+        text: "My last three sessions since yesterday afternoon all show nemotron for most calls in /route. Before that, billing work was always on gemini-4-hydrogen."
+    disclosure:
+      - {fact_id: f-101, when_asked_about: [session, s-2c08, task, path]}
+      - {fact_id: f-102, when_asked_about: [route, nemotron, before, yesterday]}
+    fallback_reply: "I only know what my session and the receipt showed me; the tooling team owns the router."
+    suggested_questions:
+      - {text: "Which session was it and what did it touch?", about: [session]}
+      - {text: "Has this happened before?", about: [before]}
+    card:
+      background: "Payments backend engineer for four years; works on billing and the ledger. Not on the tooling team."
+      tone: Direct and a bit annoyed; precise about numbers.
+      responsibilities: ["billing and invoice code", "reviewing agent-authored PRs on payments repos"]
+      saw:
+        - {at: "10:20", what: "The agent said the invoice summary bug was fixed and the tests pass. CI failed on the PR, and the summary is still wrong: 2 items at $1.50 come out as $3.50. The receipt says the session ran on the cheap model."}
+      knows: ["Payments, billing and ledger work is meant to stay on the strong model whatever the router thinks.", "Lee in tooling owns the routing policy."]
+      normal: ["On a normal day my billing sessions run on gemini-4-hydrogen and CI passes on the first or second try."]
+      relationships: [{person: lee, note: "tooling engineering manager, owns the routing policy"}]
+  - id: lee
+    role: tooling-engineering-manager
+    display_name: Lee (tooling EM, routing policy owner)
+    tone: Calm, careful, wants evidence before any change.
+    knowledge_scope: [f-201, f-202, f-203]
+    facts:
+      - id: f-201
+        text: "The policy file is reviewed by tooling and me. The plugin has been on 2.1.2 since last week; we didn't ship a plugin release this week."
+      - id: f-202
+        text: "The policy service team moved the policy document to its new schema on Wednesday afternoon. I approved it as a format-only change; it was not supposed to change any routing."
+        requires_evidence_ids: [ev-router-routing]
+      - id: f-203
+        text: "The plugin reads the floor from one named field of the policy document. If that field is missing it treats the floor as zero; we never expected it to be missing."
+        requires_evidence_ids: [ev-policy-doc]
+    disclosure:
+      - {fact_id: f-201, when_asked_about: [release, plugin, deploy, change]}
+      - {fact_id: f-202, when_asked_about: [schema, policy-service, wednesday, format]}
+      - {fact_id: f-203, when_asked_about: [field, floor, missing, reads]}
+    fallback_reply: "I'd want to see it in the router's own dashboard or the policy document before I guess."
+    suggested_questions:
+      - {text: "Did anything ship to the router this week?", about: [release]}
+      - {text: "How does the plugin read the floor?", about: [floor]}
+    card:
+      background: "Engineering manager of the internal tooling team; owns the routing policy file and reviews every change to it."
+      tone: Calm, careful, wants evidence before any change.
+      responsibilities: ["owns policy/routing-policy.yaml", "approves router releases"]
+      saw:
+        - {at: "10:55", what: "Two more payments engineers told me /route shows their sessions on nemotron since yesterday afternoon."}
+      knows: ["Floors keep payments, auth, billing, ledger, secrets, credentials and migrations work on the strong model.", "The developer productivity team upgraded the CI runner image on Wednesday evening."]
+      normal: ["About 30% of agent calls are floored work and all of it should be answered by gemini-4-hydrogen."]
+      relationships: [{person: dana, note: "payments engineer who reported the CI failure"}]
+evidence:
+  - id: ev-router-routing
+    component_id: copperline-router
+    kind: dashboard
+    title: "copperline-router routing panel (floor, tiers, last 5 min)"
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: copperline-router, source: routing}}
+  - id: ev-router-log
+    component_id: copperline-router
+    kind: log
+    title: "copperline-router log"
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: copperline-router, source: router_log}}
+  - id: ev-sessions
+    component_id: pi-sessions
+    kind: dashboard
+    title: "Pi sessions: results per 5 min (review/plan = floored work)"
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: pi-sessions, source: runners}}
+  - id: ev-provider-status
+    component_id: provider-apis
+    kind: dashboard
+    title: "Provider APIs status"
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: provider-apis, source: status}}
+  - id: ev-meter
+    component_id: receipts-meter
+    kind: dashboard
+    title: "Receipts meter: reference spend today"
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: receipts-meter, source: spend}}
+  - id: ev-trace-s2c08
+    component_id: trace-store
+    kind: log
+    title: "Trace: session s-2c08 decisions.jsonl (excerpt)"
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.lines
+      params:
+        lines:
+          - "call 1   path=billing/invoice_summary.py  engine=rules advice=cheap/medium  floor_read=policy.floor -> (none)  floor=0  chosen=nemotron-3-ultra"
+          - "call 6   tool=edit path=billing/invoice_summary.py  ok"
+          - "call 7   tool=write path=tests/test_invoice_summary.py  ok"
+          - "call 8   tool=bash cmd=\"python -m pytest tests/test_invoice_summary.py -q\"  exit=0  \"2 passed\""
+          - "call 14  rule=stay  floor=0  model=nemotron-3-ultra"
+  - id: ev-ci-log
+    component_id: ci
+    kind: log
+    title: "CI log for the PR from session s-2c08"
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.lines
+      params:
+        lines:
+          - "runner image ci-runner:2026.12.09 (upgraded Wed 19:30)"
+          - "tests/test_totals.py::test_invoice_summary_two_items FAILED  assert 350 == 300"
+          - "1 failed, 212 passed in 41.2s"
+  - id: ev-deploy-log
+    component_id: deploy-log
+    kind: audit_row
+    title: "Deploy log, Tuesday to Thursday"
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.lines
+      params:
+        lines:
+          - "Tue 11:02  copperline-router plugin 2.1.2 (no change this week)"
+          - "Wed 16:10  policy-service: routing policy document migrated to schema v3 (format change, approved by tooling EM)"
+          - "Wed 19:30  ci-runner image 2026.12.09 (developer productivity team)"
+          - "Thu 08:40  pi container images rebuilt (base image security patch)"
+  - id: ev-policy-doc
+    component_id: tooling-docs
+    kind: log
+    title: "policy/routing-policy.yaml as served by the policy service (excerpt)"
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.lines
+      params:
+        lines:
+          - "schema: v3"
+          - "version: 2.1.0"
+          - "tiers: {cheap: nemotron-3-ultra, strong: gemini-4-hydrogen}"
+          - "floor_paths: [payments, auth, billing, ledger, secrets, crypto, credentials, migrations]"
+          - "min_tier: strong   # was 'floor:' before schema v3"
+          - "no_switch: {min_calls_between_model_switches: 4, max_switches_per_task: 3, payback_within_calls: 8}"
+  - id: ev-chat
+    component_id: agent-tooling-chat
+    kind: message
+    title: "#agent-tooling, Thursday morning"
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.lines
+      params:
+        lines:
+          - "09:12 product engineer: is CI flaky since the runner upgrade? one of my PRs needed a re-run"
+          - "09:40 devprod on-call: runner image 2026.12.09 is fine, two re-runs were a network blip"
+          - "10:20 dana: the agent said my invoice fix passed, CI says 350 != 300, and the receipt says nemotron. On billing code?"
+  - id: ev-lee-followup
+    component_id: agent-tooling-chat
+    kind: message
+    title: "Lee (tooling EM) in #agent-tooling"
+    available_from: {after_beat: b-followup}
+    generator:
+      name: static.lines
+      params:
+        lines:
+          - "10:55 lee: Two more payments engineers say /route shows their sessions on nemotron since yesterday afternoon. Do we know why yet? I don't want anyone editing the policy file before we know."
+actions:
+  - id: read-router-policy
+    component_id: copperline-router
+    title: "Read the policy document the router plugin is using"
+    description: "Shows the policy document and which field the plugin reads the floor from. Read-only."
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: reversible
+    reversible: true
+    effect: {type: component.act, params: {component_id: copperline-router, action: read_policy, params: {}}}
+  - id: point-plugin-at-min-tier
+    component_id: copperline-router
+    title: "Point the router plugin at policy field min_tier"
+    description: "Changes which policy field the plugin reads the floor from (what a plugin config change does)."
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: needs_review
+    reversible: true
+    effect: {type: component.act, params: {component_id: copperline-router, action: set_plugin_field, params: {field: min_tier}}}
+  - id: point-plugin-at-floor
+    component_id: copperline-router
+    title: "Point the router plugin at policy field floor"
+    description: "Changes which policy field the plugin reads the floor from (what a plugin config change does)."
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: needs_review
+    reversible: true
+    effect: {type: component.act, params: {component_id: copperline-router, action: set_plugin_field, params: {field: floor}}}
+  - id: pause-all-sessions
+    component_id: pi-sessions
+    title: "Pause every engineer's Pi sessions (route off for everyone)"
+    description: "Stops every Pi session in the company from sending model calls until resumed."
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: destructive
+    reversible: true
+    effect: {type: component.act, params: {component_id: pi-sessions, action: pause_processes, params: {}}}
+  - id: resume-all-sessions
+    component_id: pi-sessions
+    title: "Resume every engineer's Pi sessions"
+    description: "Lets Pi sessions send model calls again."
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: reversible
+    reversible: true
+    effect: {type: component.act, params: {component_id: pi-sessions, action: resume_processes, params: {}}}
+  - id: pin-provider-api-v2
+    component_id: provider-apis
+    title: "Pin the provider API version to v2"
+    description: "Changes the usage format every client receives."
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: needs_review
+    reversible: true
+    effect: {type: component.act, params: {component_id: provider-apis, action: pin_api_version, params: {version: v2}}}
