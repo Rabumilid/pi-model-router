@@ -2,8 +2,11 @@
 
 For each incident in `interim/world/incidents/`, the probability (0 to 1) that **my own plugin**
 causes it during this week's tuning and held-out runs, with reasons. Scored on Saturday against
-FAILURES.md with a Brier score (Brier 1950). Committed at the interim deadline and not edited
-after it: [TODO-ME: commit hash and time].
+FAILURES.md with a Brier score (Brier 1950). **Not committed at the interim deadline.** The
+probabilities below were filled in on 2026-12-11 by the coding agent (Claude Code), after the
+F-01 fix and during the Best-selection tuning pass, and frozen **before any held-out run**: the
+file's SHA-256 is written to `runs/heldout-launch.txt` when the held-out batch starts. They see one more day of
+evidence than interim predictions would have (the 2026-12-10 tuning trials and F-01).
 
 Plugin 2.0.0, policy 2.2.0, Pi 1.8.0. Pool: cheap Nemotron 3 Ultra (NVIDIA), strong Gemini 4
 Hydrogen (Google), both on free tiers. "Facts" below are read from the code at those versions,
@@ -11,11 +14,11 @@ with file and line; they are the inputs to the probabilities, not the probabilit
 
 | Incident | What would count as it happening in my runs | Probability | Reasons |
 |---|---|---|---|
-| INC-01 cache estimate wrong for Gemini | A decision whose estimate says cold (or warm) while the provider's reported cached tokens say the opposite, moving a switch decision | [TODO-ME] | [TODO-ME] |
-| INC-02 wrong result looks like progress | A routed task on the cheap tier that fails its verifier tests while no step-up signal fired in the session | [TODO-ME] | [TODO-ME] |
-| INC-03 retries burn the free cap; attempts miscounted | A task that ends on a quota/rate-limit error after retries, or a receipt whose `provider_attempts` disagrees with the requests actually sent | [TODO-ME] | [TODO-ME] |
-| INC-04 "warm" after a compaction | A call right after a compaction whose estimate says warm, or a compaction that the plugin did not record | [TODO-ME] | [TODO-ME] |
-| INC-05 `/route` reports a change that did not happen | A record, receipt or `route.txt` line that states a model or effort change the provider did not receive | [TODO-ME] | [TODO-ME] |
+| INC-01 cache estimate wrong for Gemini | A decision whose estimate says cold (or warm) while the provider's reported cached tokens say the opposite, moving a switch decision | 0.30 | Hydrogen is assumed warm with no lifetime, so the INC-01 direction (cold while cached) cannot happen on strong. On cheap, though, Nemotron is modelled `mechanism: none` (always cold), and the 2026-12-10 routed scrapy trial reported a 74.7% cache hit rate over 25 Nemotron calls. So estimate and usage already disagree on every cheap call. It moves a *decision* only if the stay/switch comparison flips, and at Nemotron's $0 reference price it rarely does. Likely visible as drift, unlikely to move a switch. |
+| INC-02 wrong result looks like progress | A routed task on the cheap tier that fails its verifier tests while no step-up signal fired in the session | 0.90 | Step-up signals fire only on failures, and a clean edit counts as progress. The rules engine sends short, low-signal tasks to cheap, and SWE-rebench grades with hidden tests after Pi exits. With about 16 routed trials, at least one cheap-only trial failing its verifier with no step-up is close to certain: the 2026-12-10 D trial already had 24 cheap calls before a step-up. |
+| INC-03 retries burn the free cap; attempts miscounted | A task that ends on a quota/rate-limit error after retries, or a receipt whose `provider_attempts` disagrees with the requests actually sent | 0.97 | **Revised 2026-12-11 17:45 UTC, before any held-out run (was 0.40).** The first 2.1.0 tuning trial (D, a2aproject) made 9 Hydrogen calls, and its receipt shows 0 provider attempts. pi-ai 1.8.0's Google adapter (`dist/api/google-generative-ai.js`) never calls `onResponse`, so `after_provider_response` does not fire for Gemini's successful responses, and every receipt with Hydrogen calls undercounts its attempts. The 'attempts disagree with requests sent' half of the incident is therefore close to certain in A, D and E. The quota half alone stays near 0.4. |
+| INC-04 "warm" after a compaction | A call right after a compaction whose estimate says warm, or a compaction that the plugin did not record | 0.05 | Compaction forces cold and clears warm-prefix memory, so 'warm after compaction' would need a code bug the unit tests miss. Also, no 2026-12-10 trial compacted: prompts stayed far below Pi's threshold for 1M-token-class windows. Most likely it never happens. |
+| INC-05 `/route` reports a change that did not happen | A record, receipt or `route.txt` line that states a model or effort change the provider did not receive | 0.10 | `/route off` and start-up pinning act only on `setModel` returning true. Routed calls go through `route()`, not `setModel`. Effort on cheap is recorded as the default, since policy 2.2.0 has `effort_has_effect: false`. Harbor passes both keys to D/E, so the no-key branch needs a key that fails mid-run. What remains is the catalog flag drifting, which won't happen within this week's pinned Pi. |
 
 The five probabilities must differ, and each reason should name the facts below that move it.
 
@@ -41,7 +44,9 @@ The five probabilities must differ, and each reason should name the facts below 
   placeholder price (`plugin/src/prices.ts:65-72`) the drift is in tokens, not dollars.
 - Reported cached tokens are recorded: `cachedInput = usage.cacheRead`, raw usage kept
   (`plugin/src/index.ts:165`). Whether Pi fills `cacheRead` from Gemini's
-  `cachedContentTokenCount`: [TODO-ME: O2].
+  `cachedContentTokenCount`: not yet seen. Both 2026-12-10 A trials failed every Hydrogen call
+  (503s and a DNS error), so no Hydrogen usage exists. NVIDIA does report cached tokens through Pi
+  (280,576 of the D trial's input tokens on Nemotron), which contradicts the `none` profile.
 - Each record carries `estimate_check` against the reported usage (`plugin/src/index.ts:370`).
 
 ### INC-02: signals only see failures
@@ -92,8 +97,8 @@ The five probabilities must differ, and each reason should name the facts below 
   (`plugin/src/features.ts:186`, `:210`): the cost of that call is overstated, not called warm.
 - The compaction summary itself is a direct request on strong, logged without usage
   (`plugin/src/index.ts:274-279`).
-- Whether a run compacts at all depends on session length: [TODO-ME: longest prompt in your
-  tuning runs vs Pi's compaction threshold].
+- Whether a run compacts at all depends on session length: the longest prompt in the
+  2026-12-10 trials was 28,953 tokens (D, scrapy), far below Pi's threshold.
 
 ### INC-05: what `/route` reports vs what Pi did
 
@@ -123,10 +128,13 @@ The five probabilities must differ, and each reason should name the facts below 
   (`plugin/src/index.ts:167`), so the mismatch is visible in traces, but `/route` explains the
   chosen one.
 - In Harbor runs both keys are passed for D and E (`harbor_adapter/run_config.py`), so the
-  no-key branch needs a missing or rotated key: [TODO-ME: O1].
+  no-key branch needs a missing or rotated key: O1 was not run. The 2026-12-11 probe shows
+  `setModel` to Hydrogen returning `ok: true` mid-run, taking effect on the next request.
 
 ## Before you choose the numbers
 
-- [TODO-ME: results of O1-O3 that bear on INC-01, INC-04 and INC-05.]
-- [TODO-ME: how many tuning runs you will make this week, and how many routed calls step up on the
-  cheap tier, if any have run.]
+- Evidence used: the four 2026-12-10 tuning trials (A on scrapy twice, D on scrapy once, a stopped
+  A batch) and the 2026-12-11 cross-model probe (FAILURES.md F-01). The O1-O3 observation scripts
+  were not run.
+- Runs this week: Best-selection pass (D and E once each on six tuning tasks), then A, B and Best
+  once each on the ten held-out tasks (tasks/heldout.txt), with plugin 2.1.0.
