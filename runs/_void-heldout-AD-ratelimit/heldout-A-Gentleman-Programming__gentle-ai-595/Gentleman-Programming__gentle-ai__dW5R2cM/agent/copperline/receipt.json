@@ -1,0 +1,45 @@
+{
+  "config": "A",
+  "task_id": "Gentleman-Programming__gentle-ai",
+  "policy_version": "2.4.0",
+  "engine": "rules",
+  "routing": "off",
+  "calls": 33,
+  "failed_calls": 23,
+  "subtasks": 0,
+  "judge_calls": 0,
+  "provider_attempts": {
+    "total": 33,
+    "by_status": {
+      "200": 10,
+      "429": 14,
+      "503": 9
+    }
+  },
+  "model_switches": 0,
+  "effort_changes": 0,
+  "model_mix": [
+    {
+      "model": "nvidia/moonshotai/kimi-k3.1-pro",
+      "calls": 33,
+      "prompt_tokens": 344058,
+      "output_tokens": 3633,
+      "cost_usd": 0
+    }
+  ],
+  "cost_usd": 0,
+  "cost_split_usd": {
+    "cached_input": 0.054707,
+    "uncached_input": 0.141044,
+    "output": 0.03633,
+    "engine": 0
+  },
+  "cache_hit_rate": 0.795,
+  "pinned_estimate": {
+    "model": "nvidia/moonshotai/kimi-k3.1-pro",
+    "cost_usd": 0.207922,
+    "label": "ESTIMATE - the same calls and token counts repriced on the pinned model with its cache warm between calls; a pinned run would have taken a different path."
+  },
+  "decide_ms_total": 72,
+  "wall_clock_s": 1351
+}

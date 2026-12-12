@@ -13,7 +13,7 @@ What it adds to harbor.agents.installed.pi.Pi (Harbor 0.28.0):
     COPPERLINE_ROUTER=off: a pinned observer that only writes records and receipts.
   * extra env: forwards GEMINI_API_KEY and NVIDIA_API_KEY when run_config.py lets them
     through (both explicitly, so a routed run does not depend on Harbor finding the key for
-    the virtual google/copperline-router model),
+    the virtual <pinned provider>/copperline-router model, nvidia/ from policy 2.4.0),
     the router settings, the trace directory (/logs/agent/copperline, which Harbor
     syncs to jobs/<job>/<trial>/agent/copperline) and the task id.
 Nothing else in Harbor's Pi adapter changes: same install, same `pi --print --mode json`.
@@ -44,7 +44,17 @@ INSTALL_ATTEMPTS = 3
 # requests per minute, so B trials ended on `429 Too Many Requests` before the limit reset
 # (FAILURES.md N-12). 6 retries from 5 s, capped at 60 s, wait out a minute. Same for every Pi
 # configuration; a routed run moves up a tier on the first retry anyway (policy section 9).
-PI_RETRY_SETTINGS = '{"retry": {"maxRetries": 6, "baseDelayMs": 5000, "maxAgentDelayMs": 60000}}'
+# 15 attempts, 5 s doubling to a 90 s cap: about 18 minutes before a session gives up on a
+# rate-limited account. Was 6 attempts / 60 s cap (about 3 minutes) until 2026-12-12, which
+# ended held-out sessions on NVIDIA 429 bursts when several trials shared the key (FAILURES.md F-07).
+PI_RETRY_SETTINGS = '{"retry": {"maxRetries": 15, "baseDelayMs": 5000, "maxAgentDelayMs": 90000}}'
+
+
+NVM_DIR_FIX = (
+    'if [ -n "${XDG_CONFIG_HOME:-}" ] && [ ! -e "$HOME/.nvm" ]; then '
+    'mkdir -p "$XDG_CONFIG_HOME/nvm" && ln -s "$XDG_CONFIG_HOME/nvm" "$HOME/.nvm" && '
+    'echo "copperline: ~/.nvm -> $XDG_CONFIG_HOME/nvm"; fi'
+)
 
 
 class RoutedPi(Pi):
@@ -76,6 +86,11 @@ class RoutedPi(Pi):
         # original author of this repository): a transient download failure. Harbor
         # reports it as NonZeroAgentExitCodeError, which --retry-include NetworkConnectionError
         # does not cover, so the install step itself is retried here (3 attempts).
+        # The held-out images (swerebenchv2, 07-2026 window) set XDG_CONFIG_HOME=/workspace/.config.
+        # nvm's installer then installs into $XDG_CONFIG_HOME/nvm, while Harbor 0.28.0's Pi agent
+        # sources ~/.nvm/nvm.sh everywhere, so every held-out trial failed before the agent ran
+        # (FAILURES.md F-04). Point ~/.nvm at nvm's chosen directory first. No-op without XDG_CONFIG_HOME.
+        await self.exec_as_agent(environment, command=NVM_DIR_FIX)
         for attempt in range(1, INSTALL_ATTEMPTS + 1):
             try:
                 await super().install(environment)

@@ -1,0 +1,46 @@
+{
+  "note": "REBUILT after the run by eval/rebuild_receipts.ts from decisions.jsonl (Harbor stopped Pi at its time limit before the live receipt was written). Prices: plugin 2.3.1.",
+  "config": "A",
+  "task_id": "kestra-io__kestra-16067",
+  "policy_version": "2.4.1",
+  "engine": "rules",
+  "routing": "off",
+  "calls": 42,
+  "failed_calls": 31,
+  "subtasks": 0,
+  "judge_calls": 0,
+  "provider_attempts": {
+    "total": 42,
+    "by_status": {
+      "200": 11,
+      "429": 10,
+      "503": 21
+    }
+  },
+  "model_switches": 0,
+  "effort_changes": 0,
+  "model_mix": [
+    {
+      "model": "nvidia/moonshotai/kimi-k3.1-pro",
+      "calls": 42,
+      "prompt_tokens": 367074,
+      "output_tokens": 9287,
+      "cost_usd": 0.285808
+    }
+  ],
+  "cost_usd": 0.285808,
+  "cost_split_usd": {
+    "cached_input": 0.060134,
+    "uncached_input": 0.132804,
+    "output": 0.09287,
+    "engine": 0
+  },
+  "cache_hit_rate": 0.8191,
+  "pinned_estimate": {
+    "model": "nvidia/moonshotai/kimi-k3.1-pro",
+    "cost_usd": 0.26574,
+    "label": "ESTIMATE - the same calls and token counts repriced on the pinned model with its cache warm between calls; a pinned run would have taken a different path."
+  },
+  "decide_ms_total": 82,
+  "wall_clock_s": 2950
+}

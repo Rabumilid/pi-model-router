@@ -1,0 +1,514 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "01a2660a-19cd-70c5-9caa-49c9b5ec9776",
+  "agent": {
+    "name": "pi",
+    "version": "1.8.0",
+    "model_name": "google/copperline-router"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-11T16:57:52.432Z",
+      "source": "user",
+      "message": "[Feat]: Add async context manager support to ClientTransport\n### Is your feature request related to a problem? Please describe.\n\n`ClientTransport` defines an abstract close() method, but doesn't implement` __aenter__/__aexit__`. This means transports can't be used with `async with`, which is the idiomatic Python pattern for managing async resources and preventing resource leaks.\n\nCurrently, if an exception occurs between creating a transport and calling `close()`, the underlying connection (e.g., gRPC channel) is never cleaned up:\n\n```python\ntransport = GrpcTransport(channel=channel, agent_card=agent_card)\nresult = await transport.send_message(params)  # if this raises, close() is never called\nawait transport.close()\n```\n\n### Describe the solution you'd like\n\nAdd `__aenter__` and `__aexit__` methods to ClientTransport in `src/a2a/client/transports/base.py`:\n\n```python\nasync def __aenter__(self) -> 'ClientTransport':\n    return self\n\nasync def __aexit__(self, exc_type, exc_val, exc_tb) -> None:\n    await self.close()\n```\n\nThis enables the standard async context manager pattern:\n\n```python\nasync with GrpcTransport(channel=channel, agent_card=agent_card) as transport:\n    result = await transport.send_message(params)\n    # close() called automatically, even on exceptions\n```\n\nThis is a non-breaking, additive change. Calling `close()` manually continues to work as before.\n\n### Describe alternatives you've considered\n\nRelying on `try/finally` blocks at each call site, which is what the integration tests currently do. However, this is error-prone and verbose compared to the context manager pattern that is standard across the Python async ecosystem (`httpx.AsyncClient`, `aiohttp.ClientSession`, `grpc.aio.Channel` all support it).\n\n### Additional context\n\nThe same pattern could also be applied to `BaseClient`, which wraps `ClientTransport` and also exposes a `close()` method. Happy to include that in the same PR if maintainers prefer.\n\n### Code of Conduct\n\n- [x] I agree to follow this project's Code of Conduct\nType: Class\nName: ClientTransport\nPath: src/a2a/client/transports/base.py\nPublic API: async def __aenter__(self) -> Self; async def __aexit__(self, exc_type: type[BaseException] | None, exc_val: BaseException | None, exc_tb: TracebackType | None) -> None\nDescription: Abstract base class for a client transport that now supports the async context manager protocol. Use `async with` to ensure `close()` is automatically called on exit, even if an exception occurs.",
+      "extra": {
+        "pi_event_id": "2280edb9",
+        "pi_parent_id": "95f3b63c"
+      }
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-11T17:00:23.533Z",
+      "source": "agent",
+      "model_name": "google/copperline-router",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_9176008002057909180",
+          "function_name": "read",
+          "arguments": {
+            "offset": 1,
+            "limit": 200,
+            "path": "src/a2a/client/transports/base.py"
+          }
+        },
+        {
+          "tool_call_id": "call_9176008002057908783",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 30,
+            "command": "find tests -name \"*transport*\" -o -name \"*client*\" | sort"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_9176008002057909180",
+            "content": "from abc import ABC, abstractmethod\nfrom collections.abc import AsyncGenerator, Callable\n\nfrom a2a.client.middleware import ClientCallContext\nfrom a2a.types import (\n    AgentCard,\n    GetTaskPushNotificationConfigParams,\n    Message,\n    MessageSendParams,\n    Task,\n    TaskArtifactUpdateEvent,\n    TaskIdParams,\n    TaskPushNotificationConfig,\n    TaskQueryParams,\n    TaskStatusUpdateEvent,\n)\n\n\nclass ClientTransport(ABC):\n    \"\"\"Abstract base class for a client transport.\"\"\"\n\n    @abstractmethod\n    async def send_message(\n        self,\n        request: MessageSendParams,\n        *,\n        context: ClientCallContext | None = None,\n        extensions: list[str] | None = None,\n    ) -> Task | Message:\n        \"\"\"Sends a non-streaming message request to the agent.\"\"\"\n\n    @abstractmethod\n    async def send_message_streaming(\n        self,\n        request: MessageSendParams,\n        *,\n        context: ClientCallContext | None = None,\n        extensions: list[str] | None = None,\n    ) -> AsyncGenerator[\n        Message | Task | TaskStatusUpdateEvent | TaskArtifactUpdateEvent\n    ]:\n        \"\"\"Sends a streaming message request to the agent and yields responses as they arrive.\"\"\"\n        return\n        yield\n\n    @abstractmethod\n    async def get_task(\n        self,\n        request: TaskQueryParams,\n        *,\n        context: ClientCallContext | None = None,\n        extensions: list[str] | None = None,\n    ) -> Task:\n        \"\"\"Retrieves the current state and history of a specific task.\"\"\"\n\n    @abstractmethod\n    async def cancel_task(\n        self,\n        request: TaskIdParams,\n        *,\n        context: ClientCallContext | None = None,\n        extensions: list[str] | None = None,\n    ) -> Task:\n        \"\"\"Requests the agent to cancel a specific task.\"\"\"\n\n    @abstractmethod\n    async def set_task_callback(\n        self,\n        request: TaskPushNotificationConfig,\n        *,\n        context: ClientCallContext | None = None,\n        extensions: list[str] | None = None,\n    ) -> TaskPushNotificationConfig:\n        \"\"\"Sets or updates the push notification configuration for a specific task.\"\"\"\n\n    @abstractmethod\n    async def get_task_callback(\n        self,\n        request: GetTaskPushNotificationConfigParams,\n        *,\n        context: ClientCallContext | None = None,\n        extensions: list[str] | None = None,\n    ) -> TaskPushNotificationConfig:\n        \"\"\"Retrieves the push notification configuration for a specific task.\"\"\"\n\n    @abstractmethod\n    async def resubscribe(\n        self,\n        request: TaskIdParams,\n        *,\n        context: ClientCallContext | None = None,\n        extensions: list[str] | None = None,\n    ) -> AsyncGenerator[\n        Task | Message | TaskStatusUpdateEvent | TaskArtifactUpdateEvent\n    ]:\n        \"\"\"Reconnects to get task updates.\"\"\"\n        return\n        yield\n\n    @abstractmethod\n    async def get_card(\n        self,\n        *,\n        context: ClientCallContext | None = None,\n        extensions: list[str] | None = None,\n        signature_verifier: Callable[[AgentCard], None] | None = None,\n    ) -> AgentCard:\n        \"\"\"Retrieves the AgentCard.\"\"\"\n\n    @abstractmethod\n    async def close(self) -> None:\n        \"\"\"Closes the transport.\"\"\"",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          },
+          {
+            "source_call_id": "call_9176008002057908783",
+            "content": "tests/client\ntests/client/test_base_client.py\ntests/client/test_client_factory.py\ntests/client/test_client_task_manager.py\ntests/client/test_legacy_client.py\ntests/client/transports\ntests/client/transports/test_grpc_client.py\ntests/client/transports/test_jsonrpc_client.py\ntests/client/transports/test_rest_client.py\ntests/integration/test_client_server_integration.py",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 2259,
+        "completion_tokens": 120,
+        "cached_tokens": 0,
+        "cost_usd": 0.0042885,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 44,
+          "pi_total_tokens": 2379
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "97432ebe",
+        "pi_parent_id": "04067fbd",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "kSsca_rQM9a1kdUP77KcyAk",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2026-12-11T17:00:49.131Z",
+      "source": "agent",
+      "model_name": "google/copperline-router",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_16811520413579669706",
+          "function_name": "read",
+          "arguments": {
+            "offset": 1,
+            "limit": 150,
+            "path": "pyproject.toml"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_16811520413579669706",
+            "content": "[project]\nname = \"a2a-sdk\"\ndynamic = [\"version\"]\ndescription = \"A2A Python SDK\"\nreadme = \"README.md\"\nlicense = \"Apache-2.0\"\nauthors = [{ name = \"Google LLC\", email = \"googleapis-packages@google.com\" }]\nrequires-python = \">=3.10\"\nkeywords = [\"A2A\", \"A2A SDK\", \"A2A Protocol\", \"Agent2Agent\", \"Agent 2 Agent\"]\ndependencies = [\n  \"httpx>=0.28.1\",\n  \"httpx-sse>=0.4.0\",\n  \"pydantic>=2.11.3\",\n  \"protobuf>=5.29.5\",\n  \"google-api-core>=1.26.0\",\n]\n\nclassifiers = [\n  \"Intended Audience :: Developers\",\n  \"Programming Language :: Python\",\n  \"Programming Language :: Python :: 3\",\n  \"Programming Language :: Python :: 3.10\",\n  \"Programming Language :: Python :: 3.11\",\n  \"Programming Language :: Python :: 3.12\",\n  \"Programming Language :: Python :: 3.13\",\n  \"Operating System :: OS Independent\",\n  \"Topic :: Software Development :: Libraries :: Python Modules\",\n  \"License :: OSI Approved :: Apache Software License\",\n]\n\n[project.optional-dependencies]\nhttp-server = [\"fastapi>=0.115.2\", \"sse-starlette\", \"starlette\"]\nencryption = [\"cryptography>=43.0.0\"]\ngrpc = [\"grpcio>=1.60\", \"grpcio-tools>=1.60\", \"grpcio_reflection>=1.7.0\"]\ntelemetry = [\"opentelemetry-api>=1.33.0\", \"opentelemetry-sdk>=1.33.0\"]\npostgresql = [\"sqlalchemy[asyncio,postgresql-asyncpg]>=2.0.0\"]\nmysql = [\"sqlalchemy[asyncio,aiomysql]>=2.0.0\"]\nsigning = [\"PyJWT>=2.0.0\"]\nsqlite = [\"sqlalchemy[asyncio,aiosqlite]>=2.0.0\"]\n\nsql = [\"a2a-sdk[postgresql,mysql,sqlite]\"]\n\nall = [\n  \"a2a-sdk[http-server]\",\n  \"a2a-sdk[sql]\",\n  \"a2a-sdk[encryption]\",\n  \"a2a-sdk[grpc]\",\n  \"a2a-sdk[telemetry]\",\n  \"a2a-sdk[signing]\",\n]\n\n[project.urls]\nhomepage = \"https://a2a-protocol.org/\"\nrepository = \"https://github.com/a2aproject/a2a-python\"\nchangelog = \"https://github.com/a2aproject/a2a-python/blob/main/CHANGELOG.md\"\ndocumentation = \"https://a2a-protocol.org/latest/sdk/python/\"\n\n[build-system]\nrequires = [\"hatchling\", \"uv-dynamic-versioning\"]\nbuild-backend = \"hatchling.build\"\n\n[tool.hatch.version]\nsource = \"uv-dynamic-versioning\"\n\n[tool.hatch.build.targets.wheel]\npackages = [\"src/a2a\"]\n\n[tool.hatch.build.targets.sdist]\nexclude = [\"tests/\"]\n\n[tool.pytest.ini_options]\ntestpaths = [\"tests\"]\npython_files = \"test_*.py\"\npython_functions = \"test_*\"\naddopts = \"-ra --strict-markers --dist loadgroup\"\nmarkers = [\n  \"asyncio: mark a test as a coroutine that should be run by pytest-asyncio\",\n  \"xdist_group: mark a test to run in a specific sequential group for isolation\",\n]\n\n[tool.pytest-asyncio]\nmode = \"strict\"\n\n[tool.uv-dynamic-versioning]\nvcs = \"git\"\nstyle = \"pep440\"\n\n[dependency-groups]\ndev = [\n  \"datamodel-code-generator>=0.30.0\",\n  \"mypy>=1.15.0\",\n  \"pytest>=8.3.5\",\n  \"pytest-asyncio>=0.26.0\",\n  \"pytest-cov>=6.1.1\",\n  \"pytest-mock>=3.14.0\",\n  \"pytest-xdist>=3.6.1\",\n  \"respx>=0.20.2\",\n  \"ruff>=0.12.8\",\n  \"uv-dynamic-versioning>=0.8.2\",\n  \"types-protobuf\",\n  \"types-requests\",\n  \"pre-commit\",\n  \"pyupgrade\",\n  \"autoflake\",\n  \"no_implicit_optional\",\n  \"trio\",\n  \"uvicorn>=0.35.0\",\n  \"a2a-sdk[all]\",\n]\n\n[[tool.uv.index]]\nname = \"testpypi\"\nurl = \"https://test.pypi.org/simple/\"\npublish-url = \"https://test.pypi.org/legacy/\"\nexplicit = true\n\n[tool.uv.sources]\na2a-sdk = { workspace = true }\n\n[tool.mypy]\nplugins = [\"pydantic.mypy\"]\nexclude = [\"src/a2a/grpc/\"]\ndisable_error_code = [\n  \"import-not-found\",\n  \"annotation-unchecked\",\n  \"import-untyped\",\n]\n\n[[tool.mypy.overrides]]\nmodule = \"examples.*\"\nfollow_imports = \"skip\"\n\n[tool.pyright]\ninclude = [\"src\"]\nexclude = [\n  \"**/__pycache__\",\n  \"**/dist\",\n  \"**/build\",\n  \"**/node_modules\",\n  \"**/venv\",\n  \"**/.venv\",\n  \"src/a2a/grpc/\",\n]\nreportMissingImports = \"none\"\nreportMissingModuleSource = \"none\"\n\n[tool.coverage.run]\nbranch = true\nomit = [\n    \"*/tests/*\",\n\n[175 more lines in file. Use offset=151 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 3327,
+        "completion_tokens": 55,
+        "cached_tokens": 0,
+        "cost_usd": 0.005403,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 26,
+          "pi_total_tokens": 3382
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "c79d4d99",
+        "pi_parent_id": "90db03f7",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "KCwca9b7FYftxs0PyZjT2QE",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 4,
+      "timestamp": "2026-12-11T17:00:56.257Z",
+      "source": "agent",
+      "model_name": "google/copperline-router",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_4343406485037702901",
+          "function_name": "bash",
+          "arguments": {
+            "command": "python3 --version && rg \"Self\" src/a2a/",
+            "timeout": 30
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_4343406485037702901",
+            "content": "Python 3.12.4\n/bin/bash: line 1: rg: command not found\n\n\nCommand exited with code 127",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 4794,
+        "completion_tokens": 103,
+        "cached_tokens": 1278,
+        "cost_usd": 0.0061423499999999995,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 67,
+          "pi_total_tokens": 4897
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "40c7b7d3",
+        "pi_parent_id": "cfde6914",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "QSwca63xNf6jvdIPxJaqsQ0",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 5,
+      "timestamp": "2026-12-11T17:01:00.535Z",
+      "source": "agent",
+      "model_name": "google/copperline-router",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_15286556467516630329",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 30,
+            "command": "grep -rn \"Self\" src/a2a/"
+          }
+        },
+        {
+          "tool_call_id": "call_15286556467516632936",
+          "function_name": "bash",
+          "arguments": {
+            "command": "pytest tests/client/transports/",
+            "timeout": 60
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_15286556467516630329",
+            "content": "src/a2a/utils/telemetry.py:75:from typing_extensions import Self\nsrc/a2a/utils/telemetry.py:124:        def __enter__(self) -> Self:",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          },
+          {
+            "source_call_id": "call_15286556467516632936",
+            "content": "============================= test session starts ==============================\nplatform linux -- Python 3.12.13, pytest-9.0.3, pluggy-1.6.0\nrootdir: /testbed\nconfigfile: pyproject.toml\nplugins: cov-7.1.0, anyio-4.13.0, mock-3.15.1, xdist-3.8.0, asyncio-1.3.0, respx-0.23.1, timeout-2.4.0\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\ncollected 57 items\n\ntests/client/transports/test_grpc_client.py ................             [ 28%]\ntests/client/transports/test_jsonrpc_client.py ......................... [ 71%]\n..........                                                               [ 89%]\ntests/client/transports/test_rest_client.py ......                       [100%]\n\n=============================== warnings summary ===============================\ntests/client/transports/test_grpc_client.py: 16 warnings\n  /testbed/tests/client/transports/test_grpc_client.py:76: RuntimeWarning: coroutine 'AsyncMockMixin._execute_mock_call' was never awaited\n    transport.stub = mock_grpc_stub\n  Enable tracemalloc to get traceback where the object was allocated.\n  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.\n\ntests/client/transports/test_jsonrpc_client.py::TestJsonRpcTransport::test_send_message_error_response\n  /testbed/src/a2a/client/transports/jsonrpc.py:209: RuntimeWarning: coroutine 'AsyncMockMixin._execute_mock_call' was never awaited\n    response.raise_for_status()\n  Enable tracemalloc to get traceback where the object was allocated.\n  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.\n\ntests/client/transports/test_jsonrpc_client.py::TestJsonRpcTransport::test_send_message_streaming_success\n  /opt/conda/envs/testbed/lib/python3.12/unittest/mock.py:2217: RuntimeWarning: coroutine 'AsyncMockMixin._execute_mock_call' was never awaited\n    def __init__(self, name, parent):\n  Enable tracemalloc to get traceback where the object was allocated.\n  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n======================= 57 passed, 18 warnings in 2.13s ========================",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 4947,
+        "completion_tokens": 100,
+        "cached_tokens": 0,
+        "cost_usd": 0.0081705,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 39,
+          "pi_total_tokens": 5047
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "d9c1daac",
+        "pi_parent_id": "825a450b",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "SCwca-iiPNCEkdUPq_WT6AU",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 6,
+      "timestamp": "2026-12-11T17:01:35.927Z",
+      "source": "agent",
+      "model_name": "google/copperline-router",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_3851919376746319893",
+          "function_name": "bash",
+          "arguments": {
+            "command": "mypy src/a2a/client/transports/base.py && ruff check src/a2a/client/transports/base.py",
+            "timeout": 60
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_3851919376746319893",
+            "content": "/bin/bash: line 1: mypy: command not found\n\n\nCommand exited with code 127",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 5803,
+        "completion_tokens": 223,
+        "cached_tokens": 0,
+        "cost_usd": 0.010377,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 170,
+          "pi_total_tokens": 6026
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "6a54bd0f",
+        "pi_parent_id": "edc23354",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "Uiwca-vlMJfs7M8P7YHF0Qs",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 7,
+      "timestamp": "2026-12-11T17:01:41.354Z",
+      "source": "agent",
+      "model_name": "google/copperline-router",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_9847156401783074013",
+          "function_name": "edit",
+          "arguments": {
+            "edits": [
+              {
+                "oldText": "from abc import ABC, abstractmethod\nfrom collections.abc import AsyncGenerator, Callable\n\nfrom a2a.client.middleware import ClientCallContext",
+                "newText": "from abc import ABC, abstractmethod\nfrom collections.abc import AsyncGenerator, Callable\nfrom types import TracebackType\n\nfrom typing_extensions import Self\n\nfrom a2a.client.middleware import ClientCallContext"
+              },
+              {
+                "newText": "    @abstractmethod\n    async def close(self) -> None:\n        \"\"\"Closes the transport.\"\"\"\n\n    async def __aenter__(self) -> Self:\n        \"\"\"Enters the async context manager.\"\"\"\n        return self\n\n    async def __aexit__(\n        self,\n        exc_type: type[BaseException] | None,\n        exc_val: BaseException | None,\n        exc_tb: TracebackType | None,\n    ) -> None:\n        \"\"\"Exits the async context manager and closes the transport.\"\"\"\n        await self.close()",
+                "oldText": "    @abstractmethod\n    async def close(self) -> None:\n        \"\"\"Closes the transport.\"\"\""
+              }
+            ],
+            "path": "src/a2a/client/transports/base.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_9847156401783074013",
+            "content": "Successfully replaced 2 block(s) in src/a2a/client/transports/base.py.",
+            "extra": {
+              "tool_name": "edit",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 6067,
+        "completion_tokens": 333,
+        "cached_tokens": 3754,
+        "cost_usd": 0.00624855,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 59,
+          "pi_total_tokens": 6400
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "f78be8cb",
+        "pi_parent_id": "21da7cbb",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "cCwca97ALu-ivdIPlZS9mQE",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 8,
+      "timestamp": "2026-12-11T17:01:50.369Z",
+      "source": "agent",
+      "model_name": "google/copperline-router",
+      "message": "",
+      "reasoning_content": "**Designing Client Transport Tests**\n\nI am now drafting comprehensive unit tests to verify the asynchronous context manager functionality within `ClientTransport`, setting up the test structure in `tests/client/transports/test_base_transport.py` to ensure robust behavior.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_17648928090499191471",
+          "function_name": "write",
+          "arguments": {
+            "path": "tests/client/transports/test_base_transport.py",
+            "content": "from unittest.mock import AsyncMock\n\nimport pytest\n\nfrom a2a.client.transports.base import ClientTransport\n\n\nclass ConcreteTransport(ClientTransport):\n    \"\"\"Minimal concrete ClientTransport for testing.\"\"\"\n\n    async def send_message(self, request, *, context=None, extensions=None):\n        raise NotImplementedError\n\n    async def send_message_streaming(\n        self, request, *, context=None, extensions=None\n    ):\n        raise NotImplementedError\n        yield\n\n    async def get_task(self, request, *, context=None, extensions=None):\n        raise NotImplementedError\n\n    async def cancel_task(self, request, *, context=None, extensions=None):\n        raise NotImplementedError\n\n    async def set_task_callback(\n        self, request, *, context=None, extensions=None\n    ):\n        raise NotImplementedError\n\n    async def get_task_callback(\n        self, request, *, context=None, extensions=None\n    ):\n        raise NotImplementedError\n\n    async def resubscribe(self, request, *, context=None, extensions=None):\n        raise NotImplementedError\n        yield\n\n    async def get_card(\n        self, *, context=None, extensions=None, signature_verifier=None\n    ):\n        raise NotImplementedError\n\n    async def close(self) -> None:\n        pass\n\n\n@pytest.mark.asyncio\nasync def test_client_transport_async_context_manager_success() -> None:\n    transport = ConcreteTransport()\n    transport.close = AsyncMock()  # type: ignore[method-assign]\n\n    async with transport as entered:\n        assert entered is transport\n        transport.close.assert_not_awaited()\n\n    transport.close.assert_awaited_once()\n\n\n@pytest.mark.asyncio\nasync def test_client_transport_async_context_manager_on_exception() -> None:\n    transport = ConcreteTransport()\n    transport.close = AsyncMock()  # type: ignore[method-assign]\n\n    with pytest.raises(RuntimeError, match='boom'):\n        async with transport:\n            raise RuntimeError('boom')\n\n    transport.close.assert_awaited_once()\n"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_17648928090499191471",
+            "content": "Successfully wrote to tests/client/transports/test_base_transport.py",
+            "extra": {
+              "tool_name": "write",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 6442,
+        "completion_tokens": 706,
+        "cached_tokens": 4018,
+        "cost_usd": 0.00923235,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 180,
+          "pi_total_tokens": 7148
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "46543320",
+        "pi_parent_id": "33302d17",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "diwca_mQEISE7M8P4NqVgA4",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 9,
+      "timestamp": "2026-12-11T17:01:52.518Z",
+      "source": "agent",
+      "model_name": "google/copperline-router",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_17426348802475389710",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 60,
+            "command": "pytest tests/client/transports/"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_17426348802475389710",
+            "content": "============================= test session starts ==============================\nplatform linux -- Python 3.12.13, pytest-9.0.3, pluggy-1.6.0\nrootdir: /testbed\nconfigfile: pyproject.toml\nplugins: cov-7.1.0, anyio-4.13.0, mock-3.15.1, xdist-3.8.0, asyncio-1.3.0, respx-0.23.1, timeout-2.4.0\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\ncollected 59 items\n\ntests/client/transports/test_base_transport.py ..                        [  3%]\ntests/client/transports/test_grpc_client.py ................             [ 30%]\ntests/client/transports/test_jsonrpc_client.py ......................... [ 72%]\n..........                                                               [ 89%]\ntests/client/transports/test_rest_client.py ......                       [100%]\n\n=============================== warnings summary ===============================\ntests/client/transports/test_grpc_client.py: 16 warnings\n  /testbed/tests/client/transports/test_grpc_client.py:76: RuntimeWarning: coroutine 'AsyncMockMixin._execute_mock_call' was never awaited\n    transport.stub = mock_grpc_stub\n  Enable tracemalloc to get traceback where the object was allocated.\n  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.\n\ntests/client/transports/test_jsonrpc_client.py::TestJsonRpcTransport::test_send_message_error_response\n  /testbed/src/a2a/client/transports/jsonrpc.py:209: RuntimeWarning: coroutine 'AsyncMockMixin._execute_mock_call' was never awaited\n    response.raise_for_status()\n  Enable tracemalloc to get traceback where the object was allocated.\n  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.\n\ntests/client/transports/test_jsonrpc_client.py::TestJsonRpcTransport::test_send_message_streaming_success\n  /opt/conda/envs/testbed/lib/python3.12/inspect.py:2743: RuntimeWarning: coroutine 'AsyncMockMixin._execute_mock_call' was never awaited\n    def __init__(self, name, kind, *, default=_empty, annotation=_empty):\n  Enable tracemalloc to get traceback where the object was allocated.\n  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n======================= 59 passed, 18 warnings in 1.77s ========================",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 7183,
+        "completion_tokens": 43,
+        "cached_tokens": 4569,
+        "cost_usd": 0.004586175,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 14,
+          "pi_total_tokens": 7226
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "e91e8c21",
+        "pi_parent_id": "b39c09ad",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "fywca_KhCKjKkdUPueDD-Ag",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 10,
+      "timestamp": "2026-12-11T17:02:02.173Z",
+      "source": "agent",
+      "model_name": "google/copperline-router",
+      "message": "Added async context manager support (`__aenter__` and `__aexit__`) to `ClientTransport` in `src/a2a/client/transports/base.py`:\n\n- `__aenter__(self) -> Self`: returns `self`.\n- `__aexit__(self, exc_type: type[BaseException] | None, exc_val: BaseException | None, exc_tb: TracebackType | None) -> None`: awaits `self.close()`.\n\nAdded unit tests in `tests/client/transports/test_base_transport.py` covering normal exit and exception propagation. Ran `pytest tests/client/transports/` (59 passed).",
+      "metrics": {
+        "prompt_tokens": 7946,
+        "completion_tokens": 178,
+        "cached_tokens": 5134,
+        "cost_usd": 0.00593805,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 33,
+          "pi_total_tokens": 8124
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "6bf07ee2",
+        "pi_parent_id": "3baabe6a",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "hSwca4cBmqKR1Q-bnYPYDA",
+        "response_model": null,
+        "stop_reason": "stop",
+        "raw_stop_reason": "STOP"
+      }
+    }
+  ],
+  "final_metrics": {
+    "total_prompt_tokens": 48768,
+    "total_completion_tokens": 1861,
+    "total_cached_tokens": 18753,
+    "total_cost_usd": 0.060386474999999995,
+    "total_steps": 10,
+    "extra": {
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 632,
+      "pi_total_tokens": 50629
+    }
+  }
+}

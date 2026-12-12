@@ -1,0 +1,80 @@
+Updated 0 paths from be9ac7e6
+   Compiling clap_builder v4.6.0
+   Compiling plotters-svg v0.3.7
+   Compiling oxc_parser v0.126.0
+   Compiling ciborium-ll v0.2.2
+   Compiling addr2line v0.25.1
+   Compiling fallow-config v2.85.0 (/fallow/crates/config)
+   Compiling lock_api v0.4.14
+   Compiling alloca v0.4.0
+   Compiling oxc_semantic v0.126.0
+   Compiling fallow-cov-protocol v0.8.0
+   Compiling portable-atomic v1.13.1
+   Compiling parking_lot_core v0.9.12
+   Compiling object v0.37.3
+   Compiling ppv-lite86 v0.2.21
+   Compiling itertools v0.13.0
+   Compiling console v0.16.3
+   Compiling wait-timeout v0.2.1
+   Compiling rustc-demangle v0.1.27
+   Compiling fixedbitset v0.5.7
+   Compiling bit-vec v0.8.0
+   Compiling fnv v1.0.7
+   Compiling quick-error v1.2.3
+   Compiling unit-prefix v0.5.2
+   Compiling cast v0.3.0
+   Compiling criterion-plot v0.8.2
+   Compiling indicatif v0.18.4
+   Compiling rusty-fork v0.3.1
+   Compiling bit-set v0.8.0
+   Compiling fallow-graph v2.85.0 (/fallow/crates/graph)
+   Compiling backtrace v0.3.76
+   Compiling rand_chacha v0.9.0
+   Compiling parking_lot v0.12.5
+   Compiling fallow-extract v2.85.0 (/fallow/crates/extract)
+   Compiling ciborium v0.2.2
+   Compiling plotters v0.3.7
+   Compiling clap v4.6.1
+   Compiling sharded-slab v0.1.7
+   Compiling ignore v0.4.25
+   Compiling rand_xorshift v0.4.0
+   Compiling rand v0.9.2
+   Compiling tracing-log v0.2.0
+   Compiling matchers v0.2.0
+   Compiling tinytemplate v1.2.1
+   Compiling page_size v0.6.0
+   Compiling thread_local v1.1.9
+   Compiling mintex v0.1.4
+   Compiling nu-ansi-term v0.50.3
+   Compiling rustc-hash v1.1.0
+   Compiling thousands v0.2.0
+   Compiling unarray v0.1.4
+   Compiling anes v0.1.6
+   Compiling oorandom v11.1.5
+   Compiling criterion v0.8.2
+   Compiling proptest v1.11.0
+   Compiling dhat v0.3.3
+   Compiling tracing-subscriber v0.3.23
+   Compiling fallow-core v2.85.0 (/fallow/crates/core)
+error: no rules expected `script_enablers`
+   --> crates/core/src/plugins/vercel.rs:26:5
+    |
+ 26 |     script_enablers: SCRIPT_ENABLERS,
+    |     ^^^^^^^^^^^^^^^ no rules expected this token in macro call
+    |
+   ::: crates/core/src/plugins/mod.rs:936:1
+    |
+936 | macro_rules! define_plugin {
+    | -------------------------- when calling this macro
+    |
+note: while trying to match `entry_patterns`
+   --> crates/core/src/plugins/mod.rs:942:13
+    |
+942 |         $(, entry_patterns: $entry:expr)?
+    |             ^^^^^^^^^^^^^^
+
+error: could not compile `fallow-core` (lib) due to 1 previous error
+Updated 1 path from be9ac7e6
+SWE-rebench parser: parse_log_cargo
+SWE-rebench results:
+FAILED

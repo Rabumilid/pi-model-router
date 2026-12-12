@@ -1,0 +1,3 @@
+{"ts":"2026-12-11T19:08:44.369Z","type":"plugin_loaded","plugin":"copperline-router","plugin_version":"2.1.0","engine_requested":"rules","pi_version":"1.8.0","node":"v22.24.0","policy_version":"2.2.0","policy_sha256_16":"750834a4b09d3209","policy_path":"/opt/copperline-router/policy/routing-policy.yaml","engine":"rules","routing":"on","selected_model":"google/copperline-router","config":"D","task_id":"scrapy__scrapy-7255","harbor":"harbor-0.28.0/routed-pi","session_reason":"startup","cwd":"/testbed"}
+{"ts":"2026-12-11T19:13:32.956Z","type":"signature_patch","turns":10,"signature":"skip_thought_signature_validator"}
+{"ts":"2026-12-11T19:13:34.848Z","type":"provider_response","attempt":12,"status":429}

@@ -1,0 +1,128 @@
+Updated 1 path from b285edddb
+/tmp/test_patch.diff:160: trailing whitespace.
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔↑ 
+/tmp/test_patch.diff:194: trailing whitespace.
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔↑ 
+/tmp/test_patch.diff:229: trailing whitespace.
+    ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔↑ 
+/tmp/test_patch.diff:269: trailing whitespace.
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔↑ 
+/tmp/test_patch.diff:304: trailing whitespace.
+    ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔↑ 
+warning: squelched 2 whitespace errors
+warning: 7 lines add whitespace errors.
+   Compiling gleam-language-server v1.17.0 (/gleam/language-server)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 05s
+     Running unittests src/lib.rs (target/debug/deps/gleam_language_server-5e5844654c212195)
+
+running 7 tests
+test tests::action::extract_function_all_statements_inside_of_use ... ok
+test tests::action::extract_function_first_few_statements_inside_of_use ... stored new snapshot /gleam/language-server/src/tests/snapshots/gleam_language_server__tests__action__extract_function_first_few_statements_inside_of_use.snap.new
+FAILED
+test tests::action::extract_function_first_statement_inside_of_use ... stored new snapshot /gleam/language-server/src/tests/snapshots/gleam_language_server__tests__action__extract_function_first_statement_inside_of_use.snap.new
+FAILED
+test tests::action::extract_function_last_few_statements_inside_of_use ... ok
+test tests::action::extract_function_last_statement_inside_of_use ... ok
+test tests::action::extract_function_middle_few_statements_inside_of_use ... ok
+test tests::action::extract_function_second_statement_inside_of_use ... ok
+
+failures:
+
+---- tests::action::extract_function_first_few_statements_inside_of_use stdout ----
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Snapshot Summary ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Snapshot file: language-server/src/tests/snapshots/gleam_language_server__tests__action__extract_function_first_few_statements_inside_of_use.snap
+Snapshot: extract_function_first_few_statements_inside_of_use
+Source: language-server/src/tests/action.rs:12280
+────────────────────────────────────────────────────────────────────────────────
+Expression: 
+pub fn wibble() {
+    use wobble <- result.map(todo)
+    echo wobble as "1"
+    echo wobble as "2"
+    echo wobble as "3"
+    echo wobble as "4"
+}
+
+────────────────────────────────────────────────────────────────────────────────
+-old snapshot
++new results
+────────────┬───────────────────────────────────────────────────────────────────
+   15    15 │ 
+   16    16 │ pub fn wibble() {
+   17    17 │     use wobble <- result.map(todo)
+   18    18 │     function(wobble)
+   19       │-    echo wobble as "3"
+   20       │-    echo wobble as "4"
+   21    19 │ }
+   22    20 │ 
+   23       │-fn function(wobble: a) -> Nil {
+         21 │+fn function(wobble: a) -> a {
+   24    22 │   echo wobble as "1"
+   25    23 │     echo wobble as "2"
+   26       │-  Nil
+         24 │+    echo wobble as "3"
+         25 │+    echo wobble as "4"
+   27    26 │ }
+────────────┴───────────────────────────────────────────────────────────────────
+To update snapshots run `cargo insta review`
+Stopped on the first failure. Run `cargo insta test` to run all snapshots.
+
+thread 'tests::action::extract_function_first_few_statements_inside_of_use' (7962) panicked at /workspace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/insta-1.47.2/src/runtime.rs:719:13:
+snapshot assertion for 'extract_function_first_few_statements_inside_of_use' failed in line 12280
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- tests::action::extract_function_first_statement_inside_of_use stdout ----
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Snapshot Summary ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Snapshot file: language-server/src/tests/snapshots/gleam_language_server__tests__action__extract_function_first_statement_inside_of_use.snap
+Snapshot: extract_function_first_statement_inside_of_use
+Source: language-server/src/tests/action.rs:12225
+────────────────────────────────────────────────────────────────────────────────
+Expression: 
+pub fn wibble() {
+    use wobble <- result.map(todo)
+    echo wobble as "1"
+    echo wobble as "2"
+    echo wobble as "3"
+    echo wobble as "4"
+}
+
+────────────────────────────────────────────────────────────────────────────────
+-old snapshot
++new results
+────────────┬───────────────────────────────────────────────────────────────────
+   14    14 │ 
+   15    15 │ pub fn wibble() {
+   16    16 │     use wobble <- result.map(todo)
+   17    17 │     function(wobble)
+   18       │-    echo wobble as "2"
+   19       │-    echo wobble as "3"
+   20       │-    echo wobble as "4"
+   21    18 │ }
+   22    19 │ 
+   23       │-fn function(wobble: a) -> Nil {
+         20 │+fn function(wobble: a) -> a {
+   24    21 │   echo wobble as "1"
+   25       │-  Nil
+         22 │+    echo wobble as "2"
+         23 │+    echo wobble as "3"
+         24 │+    echo wobble as "4"
+   26    25 │ }
+────────────┴───────────────────────────────────────────────────────────────────
+To update snapshots run `cargo insta review`
+Stopped on the first failure. Run `cargo insta test` to run all snapshots.
+
+thread 'tests::action::extract_function_first_statement_inside_of_use' (7965) panicked at /workspace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/insta-1.47.2/src/runtime.rs:719:13:
+snapshot assertion for 'extract_function_first_statement_inside_of_use' failed in line 12225
+
+
+failures:
+    tests::action::extract_function_first_few_statements_inside_of_use
+    tests::action::extract_function_first_statement_inside_of_use
+
+test result: FAILED. 5 passed; 2 failed; 0 ignored; 0 measured; 1537 filtered out; finished in 0.32s
+
+error: test failed, to rerun pass `-p gleam-language-server --lib`
+Updated 1 path from b285edddb
+SWE-rebench parser: parse_log_cargo
+SWE-rebench results:
+FAILED

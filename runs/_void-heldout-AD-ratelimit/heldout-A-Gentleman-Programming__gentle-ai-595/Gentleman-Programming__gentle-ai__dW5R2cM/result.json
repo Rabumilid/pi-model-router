@@ -1,0 +1,143 @@
+{
+    "schema_version": 1,
+    "id": "930a2b6d-8a75-45a8-be53-60e614119419",
+    "task_name": "ibragim-badertdinov/Gentleman-Programming__gentle-ai-595",
+    "trial_name": "Gentleman-Programming__gentle-ai__dW5R2cM",
+    "trial_uri": "file:///home/rabuma/Projects/pi-model-router/jobs/heldout-A-Gentleman-Programming__gentle-ai-595/Gentleman-Programming__gentle-ai__dW5R2cM",
+    "task_id": {
+        "org": "ibragim-badertdinov",
+        "name": "Gentleman-Programming__gentle-ai-595",
+        "ref": "sha256:8acc326b57974f72930f7f0e9471a39397b70149922e982ed2eca6cedb0a2dcd"
+    },
+    "source": "ibragim-badertdinov/swe-rebench-07-2026",
+    "task_checksum": "79c20aa790ab1a89701943a3e201e0114b4593ac92c745eb9f20ad87e74b0179",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": null,
+            "git_url": null,
+            "git_commit_id": null,
+            "name": "ibragim-badertdinov/Gentleman-Programming__gentle-ai-595",
+            "ref": "sha256:8acc326b57974f72930f7f0e9471a39397b70149922e982ed2eca6cedb0a2dcd",
+            "overwrite": false,
+            "download_dir": null,
+            "source": "ibragim-badertdinov/swe-rebench-07-2026"
+        },
+        "trial_name": "Gentleman-Programming__gentle-ai__dW5R2cM",
+        "trials_dir": "/home/rabuma/Projects/pi-model-router/jobs/heldout-A-Gentleman-Programming__gentle-ai-595",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": 5.0,
+        "environment_build_timeout_multiplier": 2.0,
+        "agent": {
+            "name": "harbor_adapter.routed_pi:RoutedPi",
+            "import_path": null,
+            "model_name": "nvidia/moonshotai/kimi-k3.1-pro",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "1.8.0"
+            },
+            "env": {
+                "COPPERLINE_ROUTER": "off",
+                "COPPERLINE_CONFIG": "A"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "16318d07-4947-49b0-90ba-443d6e9a9aa3",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "pi",
+        "version": "1.8.0",
+        "model_info": {
+            "name": "nvidia/moonshotai/kimi-k3.1-pro",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 344058,
+        "n_cache_tokens": 273536,
+        "n_output_tokens": 3633,
+        "cost_usd": null,
+        "model_usage": {
+            "nvidia/moonshotai/kimi-k3.1-pro": {
+                "n_input_tokens": 344058,
+                "n_cache_tokens": 273536,
+                "n_output_tokens": 3633,
+                "cost_usd": null
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-12T07:16:46.098152Z",
+    "finished_at": "2026-12-12T07:42:01.253370Z",
+    "environment_setup": {
+        "started_at": "2026-12-12T07:16:46.174398Z",
+        "finished_at": "2026-12-12T07:16:54.437590Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-12T07:16:54.437738Z",
+        "finished_at": "2026-12-12T07:18:53.509565Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-12T07:18:53.510267Z",
+        "finished_at": "2026-12-12T07:41:31.538096Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-12T07:41:32.640591Z",
+        "finished_at": "2026-12-12T07:41:48.432978Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

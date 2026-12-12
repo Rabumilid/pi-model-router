@@ -1,0 +1,153 @@
+{
+    "schema_version": 1,
+    "id": "8a3f4feb-4070-43c1-a9e9-955ddcdf7ad2",
+    "task_name": "ibragim-badertdinov/marimo-team__marimo-9754",
+    "trial_name": "marimo-team__marimo-9754__o7VdPGV",
+    "trial_uri": "file:///home/rabuma/Projects/pi-model-router/jobs/heldout-D-marimo-team__marimo-9754/marimo-team__marimo-9754__o7VdPGV",
+    "task_id": {
+        "org": "ibragim-badertdinov",
+        "name": "marimo-team__marimo-9754",
+        "ref": "sha256:c7333aa35f61476c5231ef499d1d765232eccfaf37fb847e885ddb0a244a88fa"
+    },
+    "source": "ibragim-badertdinov/swe-rebench-07-2026",
+    "task_checksum": "0cc477a3c0d222baa692aa78897bdb9153d579cb65fd17652e08806dc6468faa",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": null,
+            "git_url": null,
+            "git_commit_id": null,
+            "name": "ibragim-badertdinov/marimo-team__marimo-9754",
+            "ref": "sha256:c7333aa35f61476c5231ef499d1d765232eccfaf37fb847e885ddb0a244a88fa",
+            "overwrite": false,
+            "download_dir": null,
+            "source": "ibragim-badertdinov/swe-rebench-07-2026"
+        },
+        "trial_name": "marimo-team__marimo-9754__o7VdPGV",
+        "trials_dir": "/home/rabuma/Projects/pi-model-router/jobs/heldout-D-marimo-team__marimo-9754",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": 5.0,
+        "environment_build_timeout_multiplier": 2.0,
+        "agent": {
+            "name": "harbor_adapter.routed_pi:RoutedPi",
+            "import_path": null,
+            "model_name": "nvidia/copperline-router",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "1.8.0"
+            },
+            "env": {
+                "COPPERLINE_ENGINE": "rules",
+                "COPPERLINE_CONFIG": "D"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "f9ea2d6f-6a56-49fa-be2b-e544b31c0512",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "pi",
+        "version": "1.8.0",
+        "model_info": {
+            "name": "nvidia/copperline-router",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 1465989,
+        "n_cache_tokens": 1304256,
+        "n_output_tokens": 15269,
+        "cost_usd": null,
+        "model_usage": {
+            "nvidia/copperline-router": {
+                "n_input_tokens": 1465989,
+                "n_cache_tokens": 1304256,
+                "n_output_tokens": 15269,
+                "cost_usd": null
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": {
+        "exception_type": "AgentTimeoutError",
+        "exception_message": "Agent execution timed out after 3000.0 seconds",
+        "exception_traceback": "Traceback (most recent call last):\n  File \"/home/rabuma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/trial/deadline.py\", line 56, in wait_for_real_time\n    result = await aw\n             ^^^^^^^^\n  File \"/home/rabuma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/agents/installed/base.py\", line 202, in wrapper\n    return await fn(self, instruction, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/rabuma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/agents/installed/pi.py\", line 558, in run\n    await self.exec_as_agent(\n  File \"/home/rabuma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/agents/installed/base.py\", line 1126, in exec_as_agent\n    return await self._exec(\n           ^^^^^^^^^^^^^^^^^\n  File \"/home/rabuma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/agents/installed/base.py\", line 1077, in _exec\n    result = await environment.exec(\n             ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/rabuma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker.py\", line 1407, in exec\n    return await self._compose_exec(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/rabuma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker.py\", line 1484, in _compose_exec\n    return await self._run_docker_compose_command(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/rabuma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker.py\", line 801, in _run_docker_compose_command\n    result = await self._collect_buffered_output(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/rabuma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker.py\", line 831, in _collect_buffered_output\n    stdout_bytes, stderr_bytes = await process.communicate(input=stdin_data)\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/rabuma/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/asyncio/subprocess.py\", line 201, in communicate\n    stdin, stdout, stderr = await tasks.gather(stdin, stdout, stderr)\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/rabuma/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/asyncio/subprocess.py\", line 181, in _read_stream\n    output = await stream.read()\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/home/rabuma/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/asyncio/streams.py\", line 706, in read\n    block = await self.read(self._limit)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/rabuma/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/asyncio/streams.py\", line 713, in read\n    await self._wait_for_data('read')\n  File \"/home/rabuma/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/asyncio/streams.py\", line 545, in _wait_for_data\n    await self._waiter\nasyncio.exceptions.CancelledError\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/rabuma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/trial/trial.py\", line 800, in _run_agent_phase\n    await wait_for_real_time(\n  File \"/home/rabuma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/trial/deadline.py\", line 43, in wait_for_real_time\n    async with asyncio.timeout(timeout) as cm:\n               ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/rabuma/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/asyncio/timeouts.py\", line 115, in __aexit__\n    raise TimeoutError from exc_val\nTimeoutError\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/rabuma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/trial/single_step.py\", line 77, in _run_agent\n    await self._run_agent_phase(\n  File \"/home/rabuma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/trial/trial.py\", line 809, in _run_agent_phase\n    raise AgentTimeoutError(\nharbor.trial.errors.AgentTimeoutError: Agent execution timed out after 3000.0 seconds\n",
+        "occurred_at": "2026-12-12T08:45:28.364538Z",
+        "policy": {
+            "should_retry": false,
+            "should_grade": true,
+            "has_valid_reward": true
+        }
+    },
+    "started_at": "2026-12-12T07:52:44.285890Z",
+    "finished_at": "2026-12-12T08:46:03.387743Z",
+    "environment_setup": {
+        "started_at": "2026-12-12T07:52:44.340314Z",
+        "finished_at": "2026-12-12T07:52:50.419589Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-12T07:52:50.419743Z",
+        "finished_at": "2026-12-12T07:55:28.339770Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-12T07:55:28.340460Z",
+        "finished_at": "2026-12-12T08:45:28.352027Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-12T08:45:29.499217Z",
+        "finished_at": "2026-12-12T08:45:50.224378Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

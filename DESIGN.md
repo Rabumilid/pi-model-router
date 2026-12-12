@@ -1,93 +1,122 @@
 # Design
 
-copperline-router 2.0.0, policy 2.2.0, Pi 1.8.0. Code paths without a folder are in `plugin/src/`.
-Functions are named instead of line numbers.
+copperline-router 2.3.1 (the held-out trials ran 2.3.0), policy 2.4.1, Pi 1.8.0. Code paths without a
+folder are in `plugin/src/`.
 
 ## 1. Engines and the policy
 
-An engine suggests; the policy decides. Every engine implements `DecisionEngine.suggest(EngineInput) → EngineAdvice` (`types.ts`): from the task text, session features, current choice and request reason it returns a tier (cheap or strong), an effort, a confidence (0–1) and a rationale.
+An engine suggests; the policy decides. Both engines implement `DecisionEngine.suggest(EngineInput) →
+EngineAdvice` (`types.ts`): from the task text, session features, current choice and request reason, a
+tier (cheap or strong), an effort, a confidence (0–1) and a rationale. Advice names a tier, never a model.
 
-- **rules** uses no LLM. It scores the task text: a score of 1 or less advises cheap at confidence 0.65, otherwise strong at 0.7 (0.75 from a score of 3). Trouble signals advise strong. Mid-session without new evidence it answers at 0.5, below the policy's threshold, which means "no opinion" (`engines/rules.ts` `rulesTier`, `RulesEngine`).
-- **llm-judge** asks the policy's `judge_tier` model (the cheap tier, Nemotron) for JSON naming `cheap` or `strong` (`engines/llm.ts` `JUDGE_SYSTEM`, `parseJudge`). Any other answer, or an error, returns confidence 0: no advice, never a lower tier. Each judge call writes a `judge_call` event and is counted on the receipt.
+- **rules** (no LLM, `engines/rules.ts`) scores the task text: a score of 1 or less advises cheap at
+  confidence 0.65, otherwise strong at 0.7 (0.75 from a score of 3). Trouble signals advise strong.
+  Mid-session without new evidence it answers at 0.5, below the policy's threshold: no opinion.
+- **llm-judge** (`engines/llm.ts`) asks the `judge_tier` model (Nemotron) for JSON naming `cheap` or
+  `strong`. Any other answer or an error returns confidence 0: no advice, never a lower tier.
 
-`COPPERLINE_ENGINE` picks the engine at start-up; D sets `rules`, E `llm` (`harbor_adapter/run_config.py`). An unknown name runs, and is recorded as, `rules`. The policy file is the same for both; `plugin_loaded` records its hash and the engine.
+`COPPERLINE_ENGINE` picks the engine at start-up (D `rules`, E `llm`); the policy file is the same for
+both, and `plugin_loaded` records its hash and the engine. `decide()` (`policy.ts`) proposes, then
+constrains, in this order:
 
-`decide()` (`policy.ts`) proposes, then constrains, in this order:
-
-1. Proposal: on a retry, the provider-error rule (section 6 below); else a step-up or step-down signal; else advice that is error-free at confidence 0.6 or more; else stay, at lower effort if calls average over 60 s. The first call takes the advice, else strong.
-2. Cost ceiling: past 80% of $2.50 in reference cost, counting judge and sub-task spend, the cheap tier.
+1. **Proposal:** on a retry, the provider-error rule (§6); else a step-up signal (3 failed commands in a
+   row, 2 failing test runs, 5 edits to one file, 10 calls without progress) or step-down signal (2 calls
+   after tests pass, 12 quiet calls); else advice at confidence ≥ 0.6; else stay, at lower effort if the
+   last 3 calls averaged over 60 s. The first call takes the advice, else strong.
+2. **Cost ceiling:** past 80% of $2.50 in reference cost (judge and sub-task spend included), cheap.
 3. Tiers a provider refused for the rest of the task are skipped.
-4. Floors: once a floor path appears in the task text or a tool call, tier and effort stay at or above the floor.
-5. No-switch rules: at most 3 model changes, 4 calls apart; a warm down-switch must pay back within 8 calls. Floor, provider-error and ceiling moves are exempt.
+4. **Floors:** once a floor path (payments/, auth/, migrations …) appears in the task text or a tool
+   call, tier and effort stay at or above the floor. Nothing earlier can lower them.
+5. **No-switch rules:** at most 3 model changes, 4 calls apart; a warm down-switch must pay back within
+   8 calls. Floor, provider-error and ceiling moves are exempt; step-ups are exempt from payback.
 
-Advice names a tier, never a model. The engine is asked on the first call, on each user message, when the cache is cold and every 10 calls. `eval/injection_test.ts` checks whether text added to a task moves either engine, and whether floors hold against it.
+The engine is asked on the first call, on each user message, when the cache is cold and every 10 calls.
+`eval/injection_test.ts` checks that text added to a task cannot push either engine below a floor.
 
 ## 2. Levels of routing
 
 | Level | What the model receives | Cost |
 |---|---|---|
-| Between calls: `route()`, before each request (`index.ts`) | Pi's own prompt, tools and history; the plugin sets only the model and effort | Engine: rules $0, llm-judge one cheap-tier call. A model change, and on Gemini 4 an effort change, rebuilds the cache |
-| Sub-task: the `delegate` tool (`index.ts`, `subtask.ts`) | A written spec plus Pi's own prompt and tools; no parent history. The child runs with `--no-extensions`, so without the router | A cold cache. Engine advice on the spec, else cheap; the parent's floor holds. One record |
-| Direct, e.g. a compaction summary | Whatever Pi sends | One strong-tier call, logged without usage |
+| Between calls: `route()` before each request (`index.ts`) | Pi's own prompt, tools and history, unchanged; the plugin sets only model and effort | rules $0, llm-judge one cheap call; a model change rebuilds the cache |
+| Sub-task: the `delegate` tool (`subtask.ts`) | A written spec (goal, files, constraints, what the parent learned, done-when) plus Pi's prompt and tools; no parent history. The child runs `--no-extensions` | A cold cache; engine advice on the spec, else cheap; the parent's floor holds. One record |
+| Direct (e.g. a compaction summary) | Whatever Pi sends | One strong call, logged without usage |
 
-[TODO-ME: a live sub-task run with this pool; `tests/subtask/run_subtask_demo.sh`.]
+The plugin assembles context only for a sub-task's spec. A live sub-task run on the 2.4.1 pool
+(`tests/subtask/run_subtask_demo.sh`, evidence in `docs/evidence/subtask-demo-2026-12-12/`) passed its
+tests with one delegation. Best did not delegate on any held-out task.
 
 ## 3. The switch-cost model
 
-Before each routed call, `estimateSwitch()` (`switchcost.ts`) prices it at reference prices (`prices.ts`). P is the prompt size the provider reported last call, N the tokens added since (last output plus new messages at characters ÷ 4), O the mean output of the last five calls (`features.ts`).
+Before each routed call `estimateSwitch()` (`switchcost.ts`) prices staying and switching at reference
+prices (`prices.ts`). P is the prompt the provider reported last call; N the tokens added since
+(characters ÷ 4); O the mean output of the last five calls. Each model has a cache profile
+(`CacheProfile`): mechanism, minimum prefix, read discount, write premium, lifetime, and whether an
+effort change keeps the cache.
 
-Each model has a **cache profile** (`types.ts` `CacheProfile`, values in `prices.ts`):
-
-| | Gemini 4 Hydrogen | Nemotron 3 Ultra |
-|---|---|---|
-| Mechanism | implicit (on by default, no guarantee) | none assumed: no caching documentation among our sources |
-| Minimum prefix | 4,096 tokens | - |
-| Cached-input discount | 95% | - |
-| Write surcharge | none | - |
-| Lifetime | not published (best effort, up to 24 h): `null` | - |
-| Effort change keeps the cache | no ("changing thinking_level invalidates 100% of your cache") | - |
-| Always billed at the input rate | at least the last 2,050 tokens of a request | - |
-
-The formulas (`switchcost.ts` header):
-
-- C(m), what model m can serve from cache on a warm prefix: 0 if m caches nothing or P is under its minimum; else P less any shortfall of N against the uncached tail (Hydrogen: C = min(P, P + N − 2,050)).
+- C(m), what m serves from cache on a warm prefix: 0 if m caches nothing or P is under its minimum, else
+  P less any uncached tail.
 - stay, warm: C × read + (P + N − C) × write + O × output; cold: (P + N) × write + O × output.
-- switch to n: K′ × read + (P + N − K′) × write + O × output, at n's prices. K is the prompt of n's own last successful call in this task, cleared by a compaction; K′ applies n's cache rules to it.
-- payback: switch premium ÷ saving per later warm call.
-- write = the cache-write price where a provider bills one, else the input price. Where a write premium is not published, the best case uses input and the worst case 1.25 × input.
+- switch to n: K′ × read + (P + N − K′) × write + O × output at n's prices, where K′ is what n still holds
+  from its own last call in this task (cleared by a compaction).
+- payback = switch premium ÷ saving per later warm call. write = the cache-write price where one is
+  billed, else input; where a premium is unpublished, the worst case uses 1.25 × input.
 
-The cache is **certainly cold** on the first call, after a compaction, after an effort change on a model whose cache does not survive one, when the model caches nothing, when the prefix is under the minimum, or when the idle gap exceeds a published lifetime. Gemini publishes no lifetime, so when none of these holds the estimate **assumes warm**, writes the assumption into the record, and logs the cold case as `worst`. Assuming warm is conservative against switching away from a cache that may still be there. Each record logs the estimate, the other tier's cost and the check against the provider's reported tokens (`cachedInput` is Gemini's `cachedContentTokenCount`, as Pi reports it in `usage.cacheRead`).
+The cache is **certainly cold** on the first call, after a compaction, after an effort change on a model
+whose cache does not survive one, below the minimum prefix, or past a published lifetime. Kimi and
+Gemini publish no lifetime, so otherwise the estimate **assumes warm**, says so in the record, and logs
+the cold case as `worst`. After the call the record's `estimate_check` compares estimated and reported
+cached and uncached tokens.
 
-Worked example on Hydrogen, at $1.50 input, $0.075 cached input and $7.50 output per million tokens, computed with the formulas above:
+**When a switch pays, on this pool** (Kimi $2.00 / $0.20 cached / $10.00 out; Nemotron $0.50 / $0.10 /
+$2.20 per 1M; P = 60,000, N = 1,000, O = 500; computed with `estimateSwitch`):
 
-| P / N / O | Cache | Stay |
-|---|---|---|
-| 60,000 / 1,000 / 500 | warm: C = 58,950, 2,050 tokens at input | $0.0112 |
-| 60,000 / 1,000 / 500 | cold (first call, compaction or an effort change) | $0.0953 |
-| 120,000 / 1,000 / 500 | warm: C = 118,950 | $0.0157 |
-| 120,000 / 1,000 / 500 | cold | $0.1853 |
-| 3,000 / 500 / 500 | under the 4,096 minimum: always cold | $0.0090 |
+| Case | Stay on Kimi | Switch to Nemotron | Pays back |
+|---|---|---|---|
+| Kimi warm, Nemotron cold | $0.0190 | $0.0316 (+$0.0126) | after 2 calls ($0.0114 saved per call) |
+| Kimi warm, Nemotron still holds 50,000 | $0.0190 | $0.0116 | at once |
+| Kimi actually cold (`worst`) | $0.1575 | $0.0392 | at once |
 
-So on Hydrogen an effort change at 60,000 tokens costs about $0.084 more on the next call than staying at the same effort, and the policy still steps effort before the model on Hydrogen, because a model switch loses the cache too and also the model's own thinking; on the cheap tier there is no effort step at all, since Nemotron takes no effort setting in Pi (policy 2.2.0, `effort_has_effect: false`). A switch from Hydrogen to Nemotron is priced at Nemotron's reference price, which is $0 until it is set ([TODO-ME]): at the placeholder every switch down pays back at once, so the payback rule cannot block it yet. Recompute this section once the price is set. A move up never pays back in money; step-ups are exempt from the payback rule.
+At this 4× price ratio a warm step-down pays back in about 2 calls, so the 8-call payback rule blocks it
+only near the end of a task. A step-up never pays back in money. During the held-out runs (plugin 2.3.0)
+Nemotron was priced at $0 and modelled as never caching, so every step-down paid back at once (F-08,
+F-09); `eval/estimate_error.py` measures estimate against reported usage.
 
 ## 4. What a switch loses
 
-- **Thinking.** Pi drops thinking blocks made by another model, keeps its answers as text, strips thought signatures and renames tool-call IDs (`@earendil-works/pi-ai` 1.8.0, `dist/api/transform-messages.js`). The check is per message, so a return to a model restores its thinking.
-- **The cache**, less any K′ the new model still holds (section 3).
-- **Format and tokens.** Hydrogen gets Google's Gemini API, Nemotron OpenAI-style chat completions; they tokenize differently, and the estimate prices the same token count on both sides (KNOWN_GAPS.md).
+- **Thinking.** Pi drops thinking blocks made by another model, keeps their answers as text and renames
+  tool-call IDs (`pi-ai` 1.8.0 `transform-messages.js`). The check is per message, so returning to a
+  model restores its thinking.
+- **Thought signatures.** Gemini refuses a history whose function calls lack a signature, so a
+  Nemotron-written history could not be sent to Hydrogen (F-01). `crossmodel.ts`, in
+  `before_provider_request`, sets Google's documented `skip_thought_signature_validator` on the first
+  function call of each unsigned model turn and logs `signature_patch`; nothing else in the payload
+  changes. Kimi and Nemotron both use OpenAI chat completions and need no repair.
+- **The cache**, less any K′ the new model still holds (§3).
+- **Format and tokens.** Providers tokenize differently; the estimate prices one token count on both
+  sides (KNOWN_GAPS.md).
 
 ## 5. Compaction
 
-A compaction rewrites the prefix, so the next call misses every model's cache. The plugin leaves compaction to Pi, logs a `compaction` event (`treated_as: "cache reset"`) and clears K (`session_compact` handler in `index.ts`). The next estimate is cold, so the engine is asked and the payback rule cannot block a down-switch. With routing on, the summary is a direct request on the strong tier (policy section 8). Limit: P stays the pre-compaction size.
+A compaction rewrites the prefix, so the next call misses every model's cache. The plugin leaves
+compaction to Pi, logs a `compaction` event (`treated_as: "cache reset"`) and clears K. The next estimate
+is cold, so the engine is asked and the payback rule cannot block a down-switch. No held-out session
+compacted. Limit: P stays the pre-compaction size until the next reported prompt.
 
 ## 6. Provider errors and retries
 
-Pi owns retries. In Pi 1.8.0's code (not its docs), 429 and 503 and similar errors are retried with back-off; quota and billing errors are not retried at all; a 413 or `request_too_large` counts as a context overflow, so Pi compacts and retries the turn once. Harbor runs set `retry.maxRetries` 6 (`harbor_adapter/routed_pi.py`).
+Pi owns retries: in Pi 1.8.0's code (not its docs) 429/503 are retried with back-off, quota and billing
+errors are not, and a 413 compacts and retries once. Harbor runs set `retry.maxRetries` 15 with up to
+90 s between attempts (`harbor_adapter/routed_pi.py`; 6 and 60 s in the voided first batch, F-07). On
+each retry Pi calls `route()` with `reason: retry`; `decide()` uses the last HTTP status and policy §9's
+`same_model_retries` (413: 0, 429: 20, 503: 2) before switching tier. A floor blocks a switch down. The
+receipt counts every HTTP attempt by status.
 
-On each retry Pi calls `route()` again with `reason: retry`. The plugin passes the HTTP status it last saw (`after_provider_response`) to `decide()`, which prefers it over status numbers found in the error text. Section 9 of the policy then allows `same_model_retries` on the same model (413: 0, 429: 1, 503: 2), counted as a streak per tier and status; past the budget it switches to the other tier, which is also the other provider. A floor blocks a switch down. Error text that says the refusal lasts switches at once and avoids the tier for the rest of the task. Any other decision ends the streak.
+## 7. Does a model change take effect at the next call?
 
-`after_provider_response` fires once per HTTP attempt, including Pi's internal retries, so the receipt's `provider_attempts` (total and by status) counts what was actually sent; statuses of 400 and above also write a `provider_response` event. The decision record lists the statuses behind its call (`attempts`).
-
-## 7. Mid-run model change
-
-`pi.setModel()` called while the agent loop runs should take effect at the next LLM call of the same run. A probe extension (`tests/midrun/midrun-probe.ts`, run in the sandbox container by `tests/midrun/run_probe.sh`, from Hydrogen to Nemotron by default) calls it from `tool_execution_end` and logs the model of every payload and answer. [TODO-ME: run the probe with this pool and record the result.]
+Yes. `tests/midrun/run_crossmodel_probe.sh` (sandbox, Pi 1.8.0, 2026-12-11) calls `pi.setModel()` from
+`tool_execution_end` while the agent loop runs: the next `before_provider_request` payload named the new
+model, and that call and the next were answered by it (`model_select` then `signature_patch` in the
+events). Evidence: `docs/evidence/crossmodel-probe-2026-12-11/`. Repeated on the 2.4.0 pool (Nemotron to
+Kimi, 2026-12-12): the next request named `moonshotai/kimi-k3.1-pro` and Kimi answered
+(`docs/evidence/kimi-probe-2026-12-12/`). Routed calls do not need `setModel`: `route()` picks the model
+per request, so a switch is the request itself. `/route off` uses `setModel` and takes effect the same way.

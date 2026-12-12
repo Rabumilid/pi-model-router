@@ -56,16 +56,20 @@ export function buildReceipt(
 		const p = a.input + a.cacheRead + a.cacheWrite;
 		const key = `${a.provider}/${a.model}`;
 		const m = mix.get(key) ?? { calls: 0, prompt: 0, out: 0, cost: 0 };
-		m.calls += 1; m.prompt += p; m.out += a.output; m.cost += a.costUsd;
-		mix.set(key, m);
-		cost += a.costUsd;
 		read += a.cacheRead; prompt += p;
+		// Reference cost at prices.ts, the same figure as the split below (plugin 2.3.1). Pi's own
+		// a.costUsd is its catalog price, $0 for free-tier models, and is used only for a model with
+		// no reference price (FAILURES.md F-08).
 		const price = opts.prices(`${a.provider}/${a.model}`);
+		let callUsd = a.costUsd;
 		if (price) {
-			cachedUsd += (a.cacheRead * price.cacheRead) / 1e6;
-			uncachedUsd += (a.input * price.input + a.cacheWrite * price.cacheWrite) / 1e6;
-			outUsd += (a.output * price.output) / 1e6;
+			const c = (a.cacheRead * price.cacheRead) / 1e6, u = (a.input * price.input + a.cacheWrite * (price.cacheWrite || price.input)) / 1e6, o = (a.output * price.output) / 1e6;
+			cachedUsd += c; uncachedUsd += u; outUsd += o;
+			callUsd = c + u + o;
 		}
+		m.calls += 1; m.prompt += p; m.out += a.output; m.cost += callUsd;
+		mix.set(key, m);
+		cost += callUsd;
 		// ESTIMATE: the same calls repriced on the pinned model with its cache warm between calls.
 		const end = Date.parse(r.ts) + (a.durationMs ?? 0);
 		const warm = r.level === "session" && prevEnd !== null && (Date.parse(r.ts) - prevEnd) / 1000 <= ttl && r.estimate?.coldReason !== "compaction since last call";

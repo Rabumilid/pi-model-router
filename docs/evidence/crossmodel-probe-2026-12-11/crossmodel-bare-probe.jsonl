@@ -1,0 +1,9 @@
+{"ts":"2026-12-11T16:50:30.674Z","ev":"agent_start","selected":"nvidia/nvidia/nemotron-3-ultra-550b-a55b"}
+{"ts":"2026-12-11T16:50:30.675Z","ev":"turn_start","turn":0,"selected":"nvidia/nvidia/nemotron-3-ultra-550b-a55b"}
+{"ts":"2026-12-11T16:50:30.775Z","ev":"request","payload_model":"nvidia/nemotron-3-ultra-550b-a55b","selected":"nvidia/nvidia/nemotron-3-ultra-550b-a55b"}
+{"ts":"2026-12-11T16:50:36.364Z","ev":"assistant","answered_by":"nvidia/nvidia/nemotron-3-ultra-550b-a55b","stop":"toolUse","usage":{"input":1570,"cacheRead":0,"cacheWrite":0}}
+{"ts":"2026-12-11T16:50:36.411Z","ev":"setModel","hook":"tool_execution_end","tool":"bash","ok":true,"to":"google/gemini-4-hydrogen","agent_idle":false}
+{"ts":"2026-12-11T16:50:36.418Z","ev":"turn_start","turn":1,"selected":"google/gemini-4-hydrogen"}
+{"ts":"2026-12-11T16:50:36.555Z","ev":"request","payload_model":"gemini-4-hydrogen","selected":"google/gemini-4-hydrogen"}
+{"ts":"2026-12-11T16:50:37.605Z","ev":"assistant","answered_by":"google/gemini-4-hydrogen","stop":"error","usage":{"input":0,"cacheRead":0,"cacheWrite":0}}
+{"ts":"2026-12-11T16:50:37.606Z","ev":"agent_end"}

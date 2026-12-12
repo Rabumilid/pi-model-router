@@ -5,6 +5,7 @@
  *   node eval/replay.ts --policy policy/routing-policy.yaml                    # fidelity check
  *   node eval/replay.ts --policy <candidate.yaml> --out eval/replay/<name>     # a change
  *       [--split tuning] [--configs D,E] [--verbose]
+ *       [--price <provider/model>=<input>,<cachedInput>,<output>]   # reprice one model ($/1M), repeatable
  *
  * For every counted trial of a routed configuration in runs/ the tool rebuilds, from Pi's own
  * saved session (agent/pi/sessions/*.jsonl), the message list the router saw before each model
@@ -48,6 +49,19 @@ const split = arg("split", "tuning")!;
 const configs = new Set(arg("configs", "D,E")!.split(","));
 const outDir = arg("out");
 const verbose = argv.includes("--verbose");
+// --price overrides a reference price for the whole replay (decisions and costs), e.g. to see what
+// the policy would have decided had Nemotron not been priced at $0 during the runs (KNOWN_GAPS).
+const priceOverrides: string[] = [];
+argv.forEach((v, i) => { if (v === "--price" && argv[i + 1]) priceOverrides.push(argv[i + 1]); });
+for (const o of priceOverrides) {
+	const [model, nums] = o.split("=");
+	const [input, cacheRead, output] = (nums ?? "").split(",").map(Number);
+	if (!POOL_PRICES[model] || [input, cacheRead, output].some((n) => !Number.isFinite(n))) {
+		console.error(`bad --price ${o}: want <pool model>=<input>,<cachedInput>,<output>`); process.exit(2);
+	}
+	POOL_PRICES[model] = { ...POOL_PRICES[model], input, cacheRead, output, source: `replay override ${o}` };
+	console.error(`price override: ${model} in $${input} cached $${cacheRead} out $${output} per 1M`);
+}
 const pol: Policy = loadPolicy(resolve(policyPath));
 
 // ------------------------------------------------------------------ helpers
@@ -278,7 +292,9 @@ async function main() {
 			if (!existsSync(dec)) continue;
 			const recs = readFileSync(dec, "utf8").split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l));
 			const last = recs[recs.length - 1];
-			if (last?.actual?.stopReason === "error") continue; // ended on an error: not counted
+			// Tuning: a trial that ended on an error is not counted. Held-out: every trial counts as it
+			// ended (a throttled trial often hits Harbor's time limit in the middle of Pi's retries).
+			if (split === "tuning" && last?.actual?.stopReason === "error") continue;
 			const reward = res.verifier_result?.rewards?.reward ?? null;
 			results.push(await replayTrial(m[2]!, m[3]!, tdir, reward));
 		}

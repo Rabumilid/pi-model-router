@@ -1,0 +1,51 @@
+{
+  "config": "E",
+  "task_id": "a2aproject__a2a-python-682_inter",
+  "policy_version": "2.2.0",
+  "engine": "llm",
+  "routing": "on",
+  "calls": 47,
+  "failed_calls": 8,
+  "subtasks": 0,
+  "judge_calls": 37,
+  "provider_attempts": {
+    "total": 37,
+    "by_status": {
+      "200": 34,
+      "503": 3
+    }
+  },
+  "model_switches": 2,
+  "effort_changes": 1,
+  "model_mix": [
+    {
+      "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+      "calls": 36,
+      "prompt_tokens": 438693,
+      "output_tokens": 5038,
+      "cost_usd": 0
+    },
+    {
+      "model": "google/gemini-4-hydrogen",
+      "calls": 11,
+      "prompt_tokens": 82925,
+      "output_tokens": 1277,
+      "cost_usd": 0.108962
+    }
+  ],
+  "cost_usd": 0.108962,
+  "cost_split_usd": {
+    "cached_input": 0.001316,
+    "uncached_input": 0.098069,
+    "output": 0.009578,
+    "engine": 0
+  },
+  "cache_hit_rate": 0.6892,
+  "pinned_estimate": {
+    "model": "google/gemini-4-hydrogen",
+    "cost_usd": 0.124282,
+    "label": "ESTIMATE - the same calls and token counts repriced on the pinned model with its cache warm between calls; a pinned run would have taken a different path."
+  },
+  "decide_ms_total": 356967,
+  "wall_clock_s": 1898
+}

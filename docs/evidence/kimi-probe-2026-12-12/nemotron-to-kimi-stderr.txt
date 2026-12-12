@@ -1,0 +1,13 @@
+Extension error (/opt/copperline-router/plugin/src/index.ts): No reference price for nvidia/moonshotai/kimi-k3.1-pro: add it to POOL_PRICES in plugin/src/prices.ts
+Extension error (/opt/copperline-router/plugin/src/index.ts): No reference price for nvidia/moonshotai/kimi-k3.1-pro: add it to POOL_PRICES in plugin/src/prices.ts
+Extension error (/opt/copperline-router/plugin/src/index.ts): No reference price for nvidia/moonshotai/kimi-k3.1-pro: add it to POOL_PRICES in plugin/src/prices.ts
+Copperline router receipt
+  routing off | engine rules | policy v2.3.0
+  1 model calls, 0 sub-tasks, 0 decision-model calls, 4 provider attempts (200: 3, 503: 1), 0 model switches, 0 effort changes
+  model mix:
+    nvidia/nvidia/nemotron-3-ultra-550b-a55b    1 calls  $0.0000
+  reference cost (ESTIMATE at reference prices; actual spend on free tiers is $0): $0.0000  (cached input $0.0000, uncached input $0.0000, output $0.0000, decision engine $0.0000)
+  cache hit rate: 0.0%
+  pinned to google/gemini-4-hydrogen: ~$0.0027  [ESTIMATE - the same calls and token counts repriced on the pinned model with its cache warm between calls; a pinned run would have taken a different path.]
+  router decision time: 9 ms | task wall clock 38 s
+  turn routing off: /route off

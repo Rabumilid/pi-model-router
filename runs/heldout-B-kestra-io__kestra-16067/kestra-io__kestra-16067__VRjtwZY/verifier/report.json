@@ -1,0 +1,31 @@
+{
+  "log_parser": "parse_java_mvn",
+  "parsed_counts": {
+    "PASSED": 15,
+    "FAILED": 2,
+    "SKIPPED": 0,
+    "ERROR": 0
+  },
+  "fail_to_pass": {
+    "io.kestra.core.utils.LogsTest emittedEventsCarryMDC_andMDCGetsCleared()": "PASSED",
+    "io.kestra.core.utils.LogsTest flowEventCarriesMDC()": "PASSED",
+    "io.kestra.core.utils.LogsTest mdcScopePreservesUnrelatedKeys()": "PASSED",
+    "io.kestra.core.utils.LogsTest nullTenantIdDoesNotThrowNorLeakNullMDC()": "PASSED"
+  },
+  "pass_to_pass": {
+    "io.kestra.core.runners.RunContextLoggerTest emitLog_sendsToBothQueues()": "PASSED",
+    "io.kestra.core.runners.RunContextLoggerTest emitLogs_sendsToBothQueues()": "NOT_FOUND",
+    "io.kestra.core.runners.RunContextLoggerTest emptyLogMessage()": "PASSED",
+    "io.kestra.core.runners.RunContextLoggerTest logs()": "PASSED",
+    "io.kestra.core.runners.RunContextLoggerTest resetMDCClearsThePerRunAdapter()": "PASSED",
+    "io.kestra.core.runners.RunContextLoggerTest secrets()": "PASSED",
+    "io.kestra.core.runners.RunContextLoggerTest transformPreservesMDC()": "PASSED",
+    "io.kestra.core.utils.LogsTest logExecution()": "PASSED",
+    "io.kestra.core.utils.LogsTest logFlow()": "PASSED",
+    "io.kestra.core.utils.LogsTest logTaskRun()": "PASSED",
+    "io.kestra.core.utils.LogsTest logTrigger()": "PASSED"
+  },
+  "fail_to_pass_ok": true,
+  "pass_to_pass_ok": false,
+  "resolved": false
+}

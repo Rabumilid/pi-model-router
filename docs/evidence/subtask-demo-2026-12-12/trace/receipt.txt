@@ -1,0 +1,10 @@
+Copperline router receipt - subtask-demo-billing
+  routing on | engine rules | policy v2.4.1
+  10 model calls (5 failed), 1 sub-tasks, 0 decision-model calls, 9 provider attempts (200: 4, 429: 3, 503: 2), 0 model switches, 0 effort changes
+  model mix:
+    nvidia/moonshotai/kimi-k3.1-pro      10 calls  $0.0000
+  reference cost (ESTIMATE at reference prices; actual spend on free tiers is $0): $0.0000  (cached input $0.0000, uncached input $0.0406, output $0.0181, decision engine $0.0000)
+  cache hit rate: 0.0%
+  pinned to nvidia/moonshotai/kimi-k3.1-pro: ~$0.0468  [ESTIMATE - the same calls and token counts repriced on the pinned model with its cache warm between calls; a pinned run would have taken a different path.]
+  router decision time: 34 ms | task wall clock 290 s
+  turn routing off: /route off

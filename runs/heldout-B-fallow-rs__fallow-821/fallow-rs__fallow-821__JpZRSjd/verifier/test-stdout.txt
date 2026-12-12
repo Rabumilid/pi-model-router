@@ -1,0 +1,22 @@
+Updated 1 path from be9ac7e6
+    Blocking waiting for file lock on artifact directory
+   Compiling fallow-core v2.85.0 (/fallow/crates/core)
+    Finished `test` profile [unoptimized] target(s) in 16.40s
+     Running tests/integration_test.rs (target/debug/deps/integration_test-a3475170931792e8)
+
+running 8 tests
+test issue_820_vercel_ts_config::all_five_vercel_config_extensions_are_used ... ok
+test issue_820_vercel_ts_config::helper_imported_only_from_vercel_config_is_credited ... ok
+test issue_820_vercel_ts_config::unsupported_vercel_filenames_remain_unused ... ok
+test issue_820_vercel_ts_config::vercel_config_dep_alone_activates_config_suppression ... ok
+test issue_820_vercel_ts_config::vercel_dep_alone_activates_config_suppression ... ok
+test issue_820_vercel_ts_config::vercel_ts_config_is_not_reported_as_unused ... ok
+test issue_820_vercel_ts_config::vercel_ts_is_unused_without_vercel_dependency ... ok
+test issue_820_vercel_ts_config::workspace_vercel_ts_boundary ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 541 filtered out; finished in 3.04s
+
+Updated 1 path from be9ac7e6
+SWE-rebench parser: parse_log_cargo
+SWE-rebench results:
+PASSED

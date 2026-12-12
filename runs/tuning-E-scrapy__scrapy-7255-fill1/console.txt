@@ -1,0 +1,29 @@
+LiteLLM could not resolve model 'google/copperline-router'; passing it unchanged to the agent. For an OpenAI-compatible endpoint, use openai/<model-id> with OPENAI_API_KEY and OPENAI_BASE_URL. Use --api-format if supported, or --api-key-name and --base-url to override the connection.
+LiteLLM could not resolve model 'google/copperline-router'; passing it unchanged to the agent. For an OpenAI-compatible endpoint, use openai/<model-id> with OPENAI_API_KEY and OPENAI_BASE_URL. Use --api-format if supported, or --api-key-name and --base-url to override the connection.
+22:20:59 - LiteLLM:WARNING: fetch.rs:115 - LiteLLM: model cost map fetch attempt 1/3 failed (error fetching https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: upstream request timed out: deadline has elapsed); retrying in 3.5s
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:03:22 0:00:00
+swe-rebench/swe-rebench-leaderboard • pi • google/copperline-router
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 3m 22s
+Results written to 
+/home/rabuma/Projects/pi-model-router/jobs/tuning-E-scrapy__scrapy-7255-fill1/re
+sult.json
+Inspect results by running `harbor view 
+/home/rabuma/Projects/pi-model-router/jobs`
+Share results by running `harbor upload 
+/home/rabuma/Projects/pi-model-router/jobs/tuning-E-scrapy__scrapy-7255-fill1`
+
+job: tuning-E-scrapy__scrapy-7255-fill1
+/home/rabuma/.local/bin/harbor run -d swe-rebench/swe-rebench-leaderboard -a harbor_adapter.routed_pi:RoutedPi -m google/copperline-router -k 1 -n 1 -o /home/rabuma/Projects/pi-model-router/jobs --job-name tuning-E-scrapy__scrapy-7255-fill1 -y --max-retries 1 --retry-include NetworkConnectionError --agent-setup-timeout-multiplier 5 --environment-build-timeout-multiplier 2 -i *scrapy__scrapy-7255 --ak version=1.8.0 --ae COPPERLINE_ENGINE=llm --ae COPPERLINE_CONFIG=E

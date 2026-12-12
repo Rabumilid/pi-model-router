@@ -1,0 +1,43 @@
+{"ts":"2026-12-12T07:23:45.875Z","type":"plugin_loaded","plugin":"copperline-router","plugin_version":"2.3.0","engine_requested":"rules","pi_version":"1.8.0","node":"v22.24.0","policy_version":"2.4.0","policy_sha256_16":"563be97ad0ec8c51","policy_path":"/opt/copperline-router/policy/routing-policy.yaml","engine":"rules","routing":"on","selected_model":"nvidia/copperline-router","config":"D","task_id":"ArcadeData__arcadedb-4411","harbor":"harbor-0.28.0/routed-pi","session_reason":"startup","cwd":"/arcadedb"}
+{"ts":"2026-12-12T07:23:54.626Z","type":"provider_response","attempt":1,"status":503}
+{"ts":"2026-12-12T07:24:00.340Z","type":"provider_response","attempt":2,"status":429}
+{"ts":"2026-12-12T07:24:15.144Z","type":"provider_response","attempt":4,"status":429}
+{"ts":"2026-12-12T07:24:21.083Z","type":"provider_response","attempt":5,"status":429}
+{"ts":"2026-12-12T07:24:32.069Z","type":"provider_response","attempt":6,"status":429}
+{"ts":"2026-12-12T07:24:52.821Z","type":"provider_response","attempt":7,"status":429}
+{"ts":"2026-12-12T07:25:39.694Z","type":"provider_response","attempt":10,"status":429}
+{"ts":"2026-12-12T07:25:45.772Z","type":"provider_response","attempt":11,"status":429}
+{"ts":"2026-12-12T07:26:05.479Z","type":"provider_response","attempt":15,"status":429}
+{"ts":"2026-12-12T07:26:11.480Z","type":"provider_response","attempt":16,"status":429}
+{"ts":"2026-12-12T07:26:22.328Z","type":"provider_response","attempt":17,"status":429}
+{"ts":"2026-12-12T07:26:43.570Z","type":"provider_response","attempt":18,"status":429}
+{"ts":"2026-12-12T07:27:24.785Z","type":"provider_response","attempt":19,"status":429}
+{"ts":"2026-12-12T07:28:25.836Z","type":"provider_response","attempt":20,"status":429}
+{"ts":"2026-12-12T07:29:27.258Z","type":"provider_response","attempt":21,"status":429}
+{"ts":"2026-12-12T07:29:27.265Z","type":"failover_continue","refused_tier":"cheap","model":"nvidia/nvidia/nemotron-3-ultra-550b-a55b","phrase":"\"title\":\"too many requests\"","resumed":true,"resume":1,"of":2}
+{"ts":"2026-12-12T07:29:28.177Z","type":"provider_response","attempt":22,"status":429}
+{"ts":"2026-12-12T07:29:34.499Z","type":"provider_response","attempt":23,"status":429}
+{"ts":"2026-12-12T07:29:48.504Z","type":"provider_response","attempt":25,"status":429}
+{"ts":"2026-12-12T07:29:57.872Z","type":"provider_response","attempt":27,"status":429}
+{"ts":"2026-12-12T07:30:04.277Z","type":"provider_response","attempt":28,"status":429}
+{"ts":"2026-12-12T07:30:18.519Z","type":"provider_response","attempt":30,"status":429}
+{"ts":"2026-12-12T07:30:24.700Z","type":"provider_response","attempt":31,"status":429}
+{"ts":"2026-12-12T07:30:35.713Z","type":"provider_response","attempt":32,"status":429}
+{"ts":"2026-12-12T07:30:56.906Z","type":"provider_response","attempt":33,"status":429}
+{"ts":"2026-12-12T07:31:37.849Z","type":"provider_response","attempt":34,"status":429}
+{"ts":"2026-12-12T07:32:38.885Z","type":"provider_response","attempt":35,"status":429}
+{"ts":"2026-12-12T07:33:40.541Z","type":"provider_response","attempt":36,"status":429}
+{"ts":"2026-12-12T07:33:40.546Z","type":"failover_continue","refused_tier":"cheap","model":"nvidia/nvidia/nemotron-3-ultra-550b-a55b","phrase":"\"title\":\"too many requests\"","resumed":true,"resume":2,"of":2}
+{"ts":"2026-12-12T07:34:03.287Z","type":"provider_response","attempt":41,"status":429}
+{"ts":"2026-12-12T07:34:15.356Z","type":"provider_response","attempt":44,"status":429}
+{"ts":"2026-12-12T07:34:25.753Z","type":"provider_response","attempt":46,"status":429}
+{"ts":"2026-12-12T07:34:31.944Z","type":"provider_response","attempt":47,"status":429}
+{"ts":"2026-12-12T07:34:54.973Z","type":"provider_response","attempt":49,"status":429}
+{"ts":"2026-12-12T07:35:04.521Z","type":"provider_response","attempt":51,"status":429}
+{"ts":"2026-12-12T07:35:10.458Z","type":"provider_response","attempt":52,"status":429}
+{"ts":"2026-12-12T07:35:22.450Z","type":"provider_response","attempt":53,"status":429}
+{"ts":"2026-12-12T07:35:44.074Z","type":"provider_response","attempt":54,"status":429}
+{"ts":"2026-12-12T07:36:25.124Z","type":"provider_response","attempt":55,"status":429}
+{"ts":"2026-12-12T07:37:36.881Z","type":"provider_response","attempt":56,"status":429}
+{"ts":"2026-12-12T07:38:37.886Z","type":"provider_response","attempt":57,"status":429}
+{"ts":"2026-12-12T07:38:37.889Z","type":"failover_continue","refused_tier":"cheap","model":"nvidia/nvidia/nemotron-3-ultra-550b-a55b","phrase":"\"title\":\"too many requests\"","resumed":false,"why":"limit 2 reached"}

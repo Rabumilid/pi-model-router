@@ -1,0 +1,17 @@
+{"ts":"2026-12-12T07:10:42.470Z","ev":"agent_start","selected":"nvidia/nvidia/nemotron-3-ultra-550b-a55b"}
+{"ts":"2026-12-12T07:10:42.472Z","ev":"turn_start","turn":0,"selected":"nvidia/nvidia/nemotron-3-ultra-550b-a55b"}
+{"ts":"2026-12-12T07:10:42.578Z","ev":"request","payload_model":"nvidia/nemotron-3-ultra-550b-a55b","selected":"nvidia/nvidia/nemotron-3-ultra-550b-a55b"}
+{"ts":"2026-12-12T07:10:45.150Z","ev":"assistant","answered_by":"nvidia/nvidia/nemotron-3-ultra-550b-a55b","stop":"toolUse","usage":{"input":1568,"cacheRead":0,"cacheWrite":0}}
+{"ts":"2026-12-12T07:10:45.202Z","ev":"setModel","hook":"tool_execution_end","tool":"bash","ok":true,"to":"nvidia/moonshotai/kimi-k3.1-pro","agent_idle":false}
+{"ts":"2026-12-12T07:10:45.209Z","ev":"turn_start","turn":1,"selected":"nvidia/moonshotai/kimi-k3.1-pro"}
+{"ts":"2026-12-12T07:10:45.220Z","ev":"request","payload_model":"moonshotai/kimi-k3.1-pro","selected":"nvidia/moonshotai/kimi-k3.1-pro"}
+{"ts":"2026-12-12T07:10:53.346Z","ev":"assistant","answered_by":"nvidia/moonshotai/kimi-k3.1-pro","stop":"toolUse","usage":{"input":1353,"cacheRead":0,"cacheWrite":0}}
+{"ts":"2026-12-12T07:10:53.363Z","ev":"turn_start","turn":2,"selected":"nvidia/moonshotai/kimi-k3.1-pro"}
+{"ts":"2026-12-12T07:10:53.369Z","ev":"request","payload_model":"moonshotai/kimi-k3.1-pro","selected":"nvidia/moonshotai/kimi-k3.1-pro"}
+{"ts":"2026-12-12T07:11:09.381Z","ev":"assistant","answered_by":"nvidia/moonshotai/kimi-k3.1-pro","stop":"error","usage":{"input":0,"cacheRead":0,"cacheWrite":0}}
+{"ts":"2026-12-12T07:11:09.382Z","ev":"agent_end"}
+{"ts":"2026-12-12T07:11:11.404Z","ev":"agent_start","selected":"nvidia/moonshotai/kimi-k3.1-pro"}
+{"ts":"2026-12-12T07:11:11.404Z","ev":"turn_start","turn":0,"selected":"nvidia/moonshotai/kimi-k3.1-pro"}
+{"ts":"2026-12-12T07:11:11.414Z","ev":"request","payload_model":"moonshotai/kimi-k3.1-pro","selected":"nvidia/moonshotai/kimi-k3.1-pro"}
+{"ts":"2026-12-12T07:11:20.147Z","ev":"assistant","answered_by":"nvidia/moonshotai/kimi-k3.1-pro","stop":"stop","usage":{"input":1433,"cacheRead":0,"cacheWrite":0}}
+{"ts":"2026-12-12T07:11:20.148Z","ev":"agent_end"}

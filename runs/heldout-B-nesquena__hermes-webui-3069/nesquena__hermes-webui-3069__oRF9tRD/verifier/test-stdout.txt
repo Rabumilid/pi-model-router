@@ -1,0 +1,278 @@
+Updated 0 paths from 0f68252e
+============================= test session starts ==============================
+platform linux -- Python 3.13.14, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /hermes-webui
+configfile: pytest.ini
+plugins: shard-0.1.2, timeout-2.4.0, anyio-4.14.1, asyncio-1.4.0
+timeout: 60.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 11 items
+Running 11 items in this shard: tests/test_issue3019_cron_project_sessions.py::test_all_sessions_returns_project_cron_rows_but_not_default_background_rows[index-backed], tests/test_issue3019_cron_project_sessions.py::test_all_sessions_returns_project_cron_rows_but_not_default_background_rows[full-scan], tests/test_issue3019_cron_project_sessions.py::test_frontend_filters_actual_api_rows_for_all_project_views, tests/test_sidebar_first_turn_visibility.py::TestSidebarFirstTurnVisibility::test_messages_send_optimistically_upserts_active_sidebar_row, tests/test_sidebar_first_turn_visibility.py::TestSidebarFirstTurnVisibility::test_messages_send_renders_pending_assistant_placeholder_before_chat_start, tests/test_sidebar_first_turn_visibility.py::TestSidebarFirstTurnVisibility::test_sessions_js_has_local_turn_upsert_helper, tests/test_sidebar_first_turn_visibility.py::TestSidebarFirstTurnVisibility::test_messages_comments_document_why_each_optimistic_upsert_stays_separate, tests/test_sidebar_first_turn_visibility.py::TestSidebarFirstTurnVisibility::test_chat_start_failure_clears_optimistic_streaming_state, tests/test_sidebar_first_turn_visibility.py::TestSidebarFirstTurnVisibility::test_backend_compact_counts_pending_first_turn_as_visible, tests/test_sidebar_first_turn_visibility.py::TestSidebarFirstTurnVisibility::test_backend_index_filter_keeps_pending_first_turn_sessions, tests/test_sidebar_first_turn_visibility.py::TestSidebarFirstTurnVisibility::test_session_refresh_preserves_optimistic_first_turn_rows_when_server_lags
+
+tests/test_issue3019_cron_project_sessions.py::test_all_sessions_returns_project_cron_rows_but_not_default_background_rows[index-backed] FAILED [  9%]
+tests/test_issue3019_cron_project_sessions.py::test_all_sessions_returns_project_cron_rows_but_not_default_background_rows[full-scan] FAILED [ 18%]
+tests/test_issue3019_cron_project_sessions.py::test_frontend_filters_actual_api_rows_for_all_project_views SKIPPED [ 27%]
+tests/test_sidebar_first_turn_visibility.py::TestSidebarFirstTurnVisibility::test_messages_send_optimistically_upserts_active_sidebar_row PASSED [ 36%]
+tests/test_sidebar_first_turn_visibility.py::TestSidebarFirstTurnVisibility::test_messages_send_renders_pending_assistant_placeholder_before_chat_start PASSED [ 45%]
+tests/test_sidebar_first_turn_visibility.py::TestSidebarFirstTurnVisibility::test_sessions_js_has_local_turn_upsert_helper PASSED [ 54%]
+tests/test_sidebar_first_turn_visibility.py::TestSidebarFirstTurnVisibility::test_messages_comments_document_why_each_optimistic_upsert_stays_separate PASSED [ 63%]
+tests/test_sidebar_first_turn_visibility.py::TestSidebarFirstTurnVisibility::test_chat_start_failure_clears_optimistic_streaming_state PASSED [ 72%]
+tests/test_sidebar_first_turn_visibility.py::TestSidebarFirstTurnVisibility::test_backend_compact_counts_pending_first_turn_as_visible PASSED [ 81%]
+tests/test_sidebar_first_turn_visibility.py::TestSidebarFirstTurnVisibility::test_backend_index_filter_keeps_pending_first_turn_sessions PASSED [ 90%]
+tests/test_sidebar_first_turn_visibility.py::TestSidebarFirstTurnVisibility::test_session_refresh_preserves_optimistic_first_turn_rows_when_server_lags PASSED [100%]
+
+=================================== FAILURES ===================================
+_ test_all_sessions_returns_project_cron_rows_but_not_default_background_rows[index-backed] _
+
+isolated_sessions = PosixPath('/tmp/pytest-of-root/pytest-13/test_all_sessions_returns_proj0/sessions')
+indexed = True
+
+    @pytest.mark.parametrize("indexed", [True, False], ids=["index-backed", "full-scan"])
+    def test_all_sessions_returns_project_cron_rows_but_not_default_background_rows(
+        isolated_sessions, indexed
+    ):
+        """The API payload retains only useful project-assigned background rows."""
+        normal_project = _session("ordinary-project", project_id="project-p")
+        ordinary_unassigned = _session("ordinary-unassigned")
+        tagged = _session("tagged-background", project_id="project-p", source_tag="cron")
+        prefixed = _session("cron_prefixed", project_id="project-p")
+        unassigned = _session("cron_unassigned", source_tag="cron")
+        empty_tagged = _session(
+            "empty-tagged", project_id="project-p", source_tag="cron", messages=False
+        )
+        empty_prefixed = _session("cron_empty_prefixed", project_id="project-q", messages=False)
+        # This is a normal compression snapshot, not a background session.  It
+        # must retain the existing snapshot discoverability behavior and must not
+        # be mistaken for a cron row merely because it is otherwise sidebar-hidden.
+        snapshot = _session(
+            "normal-snapshot",
+            project_id="project-p",
+            pre_compression_snapshot=True,
+        )
+        stored = [
+            normal_project,
+            ordinary_unassigned,
+            tagged,
+            prefixed,
+            unassigned,
+            empty_tagged,
+            empty_prefixed,
+            snapshot,
+        ]
+        _persist(stored)
+    
+        original_session_state = {
+            row.session_id: (row.source_tag, row.project_id, list(row.messages))
+            for row in stored
+        }
+        index_payload = [row.compact() for row in stored]
+        if indexed:
+            # A stale duplicate and malformed entry exercise the index boundary;
+            # neither should create a duplicate row or a synthetic session.
+            index_payload.extend([dict(index_payload[2]), {"title": "missing id"}])
+            isolated_sessions.joinpath("_index.json").write_text(
+                json.dumps(index_payload), encoding="utf-8"
+            )
+            index_before = isolated_sessions.joinpath("_index.json").read_text()
+    
+        rows = all_sessions()
+        by_id = {row["session_id"]: row for row in rows}
+    
+        assert {"ordinary-project", "ordinary-unassigned", "tagged-background", "cron_prefixed", "normal-snapshot"} <= set(by_id)
+        assert "cron_unassigned" not in by_id
+>       assert "empty-tagged" not in by_id
+E       AssertionError: assert 'empty-tagged' not in {'cron_empty_prefixed': {'session_id': 'cron_empty_prefixed', 'title': 'Title cron_empty_prefixed', 'workspace': '/root/.hermes/webui-test-0a6b0797/test-workspace', 'model': '', ...}, 'empty-tagged': {'session_id': 'empty-tagged', 'title': 'Title empty-tagged', 'workspace': '/root/.hermes/webui-test-0a6b0797/test-workspace', 'model': '', ...}, 'cron_prefixed': {'session_id': 'cron_prefixed', 'title': 'Title cron_prefixed', 'workspace': '/root/.hermes/webui-test-0a6b0797/test-workspace', 'model': '', ...}, 'tagged-background': {'session_id': 'tagged-background', 'title': 'Title tagged-background', 'workspace': '/root/.hermes/webui-test-0a6b0797/test-workspace', 'model': '', ...}, ...}
+
+tests/test_issue3019_cron_project_sessions.py:107: AssertionError
+_ test_all_sessions_returns_project_cron_rows_but_not_default_background_rows[full-scan] _
+
+isolated_sessions = PosixPath('/tmp/pytest-of-root/pytest-13/test_all_sessions_returns_proj1/sessions')
+indexed = False
+
+    @pytest.mark.parametrize("indexed", [True, False], ids=["index-backed", "full-scan"])
+    def test_all_sessions_returns_project_cron_rows_but_not_default_background_rows(
+        isolated_sessions, indexed
+    ):
+        """The API payload retains only useful project-assigned background rows."""
+        normal_project = _session("ordinary-project", project_id="project-p")
+        ordinary_unassigned = _session("ordinary-unassigned")
+        tagged = _session("tagged-background", project_id="project-p", source_tag="cron")
+        prefixed = _session("cron_prefixed", project_id="project-p")
+        unassigned = _session("cron_unassigned", source_tag="cron")
+        empty_tagged = _session(
+            "empty-tagged", project_id="project-p", source_tag="cron", messages=False
+        )
+        empty_prefixed = _session("cron_empty_prefixed", project_id="project-q", messages=False)
+        # This is a normal compression snapshot, not a background session.  It
+        # must retain the existing snapshot discoverability behavior and must not
+        # be mistaken for a cron row merely because it is otherwise sidebar-hidden.
+        snapshot = _session(
+            "normal-snapshot",
+            project_id="project-p",
+            pre_compression_snapshot=True,
+        )
+        stored = [
+            normal_project,
+            ordinary_unassigned,
+            tagged,
+            prefixed,
+            unassigned,
+            empty_tagged,
+            empty_prefixed,
+            snapshot,
+        ]
+        _persist(stored)
+    
+        original_session_state = {
+            row.session_id: (row.source_tag, row.project_id, list(row.messages))
+            for row in stored
+        }
+        index_payload = [row.compact() for row in stored]
+        if indexed:
+            # A stale duplicate and malformed entry exercise the index boundary;
+            # neither should create a duplicate row or a synthetic session.
+            index_payload.extend([dict(index_payload[2]), {"title": "missing id"}])
+            isolated_sessions.joinpath("_index.json").write_text(
+                json.dumps(index_payload), encoding="utf-8"
+            )
+            index_before = isolated_sessions.joinpath("_index.json").read_text()
+    
+        rows = all_sessions()
+        by_id = {row["session_id"]: row for row in rows}
+    
+        assert {"ordinary-project", "ordinary-unassigned", "tagged-background", "cron_prefixed", "normal-snapshot"} <= set(by_id)
+        assert "cron_unassigned" not in by_id
+>       assert "empty-tagged" not in by_id
+E       AssertionError: assert 'empty-tagged' not in {'cron_empty_prefixed': {'session_id': 'cron_empty_prefixed', 'title': 'Title cron_empty_prefixed', 'workspace': '/root/.hermes/webui-test-0a6b0797/test-workspace', 'model': '', ...}, 'empty-tagged': {'session_id': 'empty-tagged', 'title': 'Title empty-tagged', 'workspace': '/root/.hermes/webui-test-0a6b0797/test-workspace', 'model': '', ...}, 'cron_prefixed': {'session_id': 'cron_prefixed', 'title': 'Title cron_prefixed', 'workspace': '/root/.hermes/webui-test-0a6b0797/test-workspace', 'model': '', ...}, 'tagged-background': {'session_id': 'tagged-background', 'title': 'Title tagged-background', 'workspace': '/root/.hermes/webui-test-0a6b0797/test-workspace', 'model': '', ...}, ...}
+
+tests/test_issue3019_cron_project_sessions.py:107: AssertionError
+-------------- generated xml file: /tmp/rebench-test-results.xml ---------------
+=========================== short test summary info ============================
+FAILED tests/test_issue3019_cron_project_sessions.py::test_all_sessions_returns_project_cron_rows_but_not_default_background_rows[index-backed]
+FAILED tests/test_issue3019_cron_project_sessions.py::test_all_sessions_returns_project_cron_rows_but_not_default_background_rows[full-scan]
+==================== 2 failed, 8 passed, 1 skipped in 2.85s ====================
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="1" tests="11" time="2.826" timestamp="2026-12-12T02:08:39.584524+00:00" hostname="b6d36c35dece"><testcase classname="tests.test_issue3019_cron_project_sessions" name="test_all_sessions_returns_project_cron_rows_but_not_default_background_rows[index-backed]" time="1.689"><failure message="AssertionError: assert 'empty-tagged' not in {'cron_empty_prefixed': {'session_id': 'cron_empty_prefixed', 'title': 'Title cron_empty_prefixed', 'workspace': '/root/.hermes/webui-test-0a6b0797/test-workspace', 'model': '', ...}, 'empty-tagged': {'session_id': 'empty-tagged', 'title': 'Title empty-tagged', 'workspace': '/root/.hermes/webui-test-0a6b0797/test-workspace', 'model': '', ...}, 'cron_prefixed': {'session_id': 'cron_prefixed', 'title': 'Title cron_prefixed', 'workspace': '/root/.hermes/webui-test-0a6b0797/test-workspace', 'model': '', ...}, 'tagged-background': {'session_id': 'tagged-background', 'title': 'Title tagged-background', 'workspace': '/root/.hermes/webui-test-0a6b0797/test-workspace', 'model': '', ...}, ...}">isolated_sessions = PosixPath('/tmp/pytest-of-root/pytest-13/test_all_sessions_returns_proj0/sessions')
+indexed = True
+
+    @pytest.mark.parametrize("indexed", [True, False], ids=["index-backed", "full-scan"])
+    def test_all_sessions_returns_project_cron_rows_but_not_default_background_rows(
+        isolated_sessions, indexed
+    ):
+        """The API payload retains only useful project-assigned background rows."""
+        normal_project = _session("ordinary-project", project_id="project-p")
+        ordinary_unassigned = _session("ordinary-unassigned")
+        tagged = _session("tagged-background", project_id="project-p", source_tag="cron")
+        prefixed = _session("cron_prefixed", project_id="project-p")
+        unassigned = _session("cron_unassigned", source_tag="cron")
+        empty_tagged = _session(
+            "empty-tagged", project_id="project-p", source_tag="cron", messages=False
+        )
+        empty_prefixed = _session("cron_empty_prefixed", project_id="project-q", messages=False)
+        # This is a normal compression snapshot, not a background session.  It
+        # must retain the existing snapshot discoverability behavior and must not
+        # be mistaken for a cron row merely because it is otherwise sidebar-hidden.
+        snapshot = _session(
+            "normal-snapshot",
+            project_id="project-p",
+            pre_compression_snapshot=True,
+        )
+        stored = [
+            normal_project,
+            ordinary_unassigned,
+            tagged,
+            prefixed,
+            unassigned,
+            empty_tagged,
+            empty_prefixed,
+            snapshot,
+        ]
+        _persist(stored)
+    
+        original_session_state = {
+            row.session_id: (row.source_tag, row.project_id, list(row.messages))
+            for row in stored
+        }
+        index_payload = [row.compact() for row in stored]
+        if indexed:
+            # A stale duplicate and malformed entry exercise the index boundary;
+            # neither should create a duplicate row or a synthetic session.
+            index_payload.extend([dict(index_payload[2]), {"title": "missing id"}])
+            isolated_sessions.joinpath("_index.json").write_text(
+                json.dumps(index_payload), encoding="utf-8"
+            )
+            index_before = isolated_sessions.joinpath("_index.json").read_text()
+    
+        rows = all_sessions()
+        by_id = {row["session_id"]: row for row in rows}
+    
+        assert {"ordinary-project", "ordinary-unassigned", "tagged-background", "cron_prefixed", "normal-snapshot"} &lt;= set(by_id)
+        assert "cron_unassigned" not in by_id
+&gt;       assert "empty-tagged" not in by_id
+E       AssertionError: assert 'empty-tagged' not in {'cron_empty_prefixed': {'session_id': 'cron_empty_prefixed', 'title': 'Title cron_empty_prefixed', 'workspace': '/root/.hermes/webui-test-0a6b0797/test-workspace', 'model': '', ...}, 'empty-tagged': {'session_id': 'empty-tagged', 'title': 'Title empty-tagged', 'workspace': '/root/.hermes/webui-test-0a6b0797/test-workspace', 'model': '', ...}, 'cron_prefixed': {'session_id': 'cron_prefixed', 'title': 'Title cron_prefixed', 'workspace': '/root/.hermes/webui-test-0a6b0797/test-workspace', 'model': '', ...}, 'tagged-background': {'session_id': 'tagged-background', 'title': 'Title tagged-background', 'workspace': '/root/.hermes/webui-test-0a6b0797/test-workspace', 'model': '', ...}, ...}
+
+tests/test_issue3019_cron_project_sessions.py:107: AssertionError</failure></testcase><testcase classname="tests.test_issue3019_cron_project_sessions" name="test_all_sessions_returns_project_cron_rows_but_not_default_background_rows[full-scan]" time="0.045"><failure message="AssertionError: assert 'empty-tagged' not in {'cron_empty_prefixed': {'session_id': 'cron_empty_prefixed', 'title': 'Title cron_empty_prefixed', 'workspace': '/root/.hermes/webui-test-0a6b0797/test-workspace', 'model': '', ...}, 'empty-tagged': {'session_id': 'empty-tagged', 'title': 'Title empty-tagged', 'workspace': '/root/.hermes/webui-test-0a6b0797/test-workspace', 'model': '', ...}, 'cron_prefixed': {'session_id': 'cron_prefixed', 'title': 'Title cron_prefixed', 'workspace': '/root/.hermes/webui-test-0a6b0797/test-workspace', 'model': '', ...}, 'tagged-background': {'session_id': 'tagged-background', 'title': 'Title tagged-background', 'workspace': '/root/.hermes/webui-test-0a6b0797/test-workspace', 'model': '', ...}, ...}">isolated_sessions = PosixPath('/tmp/pytest-of-root/pytest-13/test_all_sessions_returns_proj1/sessions')
+indexed = False
+
+    @pytest.mark.parametrize("indexed", [True, False], ids=["index-backed", "full-scan"])
+    def test_all_sessions_returns_project_cron_rows_but_not_default_background_rows(
+        isolated_sessions, indexed
+    ):
+        """The API payload retains only useful project-assigned background rows."""
+        normal_project = _session("ordinary-project", project_id="project-p")
+        ordinary_unassigned = _session("ordinary-unassigned")
+        tagged = _session("tagged-background", project_id="project-p", source_tag="cron")
+        prefixed = _session("cron_prefixed", project_id="project-p")
+        unassigned = _session("cron_unassigned", source_tag="cron")
+        empty_tagged = _session(
+            "empty-tagged", project_id="project-p", source_tag="cron", messages=False
+        )
+        empty_prefixed = _session("cron_empty_prefixed", project_id="project-q", messages=False)
+        # This is a normal compression snapshot, not a background session.  It
+        # must retain the existing snapshot discoverability behavior and must not
+        # be mistaken for a cron row merely because it is otherwise sidebar-hidden.
+        snapshot = _session(
+            "normal-snapshot",
+            project_id="project-p",
+            pre_compression_snapshot=True,
+        )
+        stored = [
+            normal_project,
+            ordinary_unassigned,
+            tagged,
+            prefixed,
+            unassigned,
+            empty_tagged,
+            empty_prefixed,
+            snapshot,
+        ]
+        _persist(stored)
+    
+        original_session_state = {
+            row.session_id: (row.source_tag, row.project_id, list(row.messages))
+            for row in stored
+        }
+        index_payload = [row.compact() for row in stored]
+        if indexed:
+            # A stale duplicate and malformed entry exercise the index boundary;
+            # neither should create a duplicate row or a synthetic session.
+            index_payload.extend([dict(index_payload[2]), {"title": "missing id"}])
+            isolated_sessions.joinpath("_index.json").write_text(
+                json.dumps(index_payload), encoding="utf-8"
+            )
+            index_before = isolated_sessions.joinpath("_index.json").read_text()
+    
+        rows = all_sessions()
+        by_id = {row["session_id"]: row for row in rows}
+    
+        assert {"ordinary-project", "ordinary-unassigned", "tagged-background", "cron_prefixed", "normal-snapshot"} &lt;= set(by_id)
+        assert "cron_unassigned" not in by_id
+&gt;       assert "empty-tagged" not in by_id
+E       AssertionError: assert 'empty-tagged' not in {'cron_empty_prefixed': {'session_id': 'cron_empty_prefixed', 'title': 'Title cron_empty_prefixed', 'workspace': '/root/.hermes/webui-test-0a6b0797/test-workspace', 'model': '', ...}, 'empty-tagged': {'session_id': 'empty-tagged', 'title': 'Title empty-tagged', 'workspace': '/root/.hermes/webui-test-0a6b0797/test-workspace', 'model': '', ...}, 'cron_prefixed': {'session_id': 'cron_prefixed', 'title': 'Title cron_prefixed', 'workspace': '/root/.hermes/webui-test-0a6b0797/test-workspace', 'model': '', ...}, 'tagged-background': {'session_id': 'tagged-background', 'title': 'Title tagged-background', 'workspace': '/root/.hermes/webui-test-0a6b0797/test-workspace', 'model': '', ...}, ...}
+
+tests/test_issue3019_cron_project_sessions.py:107: AssertionError</failure></testcase><testcase classname="tests.test_issue3019_cron_project_sessions" name="test_frontend_filters_actual_api_rows_for_all_project_views" time="0.001"><skipped type="pytest.skip" message="node not on PATH">/hermes-webui/tests/test_issue3019_cron_project_sessions.py:190: node not on PATH</skipped></testcase><testcase classname="tests.test_sidebar_first_turn_visibility.TestSidebarFirstTurnVisibility" name="test_messages_send_optimistically_upserts_active_sidebar_row" time="0.007" /><testcase classname="tests.test_sidebar_first_turn_visibility.TestSidebarFirstTurnVisibility" name="test_messages_send_renders_pending_assistant_placeholder_before_chat_start" time="0.016" /><testcase classname="tests.test_sidebar_first_turn_visibility.TestSidebarFirstTurnVisibility" name="test_sessions_js_has_local_turn_upsert_helper" time="0.007" /><testcase classname="tests.test_sidebar_first_turn_visibility.TestSidebarFirstTurnVisibility" name="test_messages_comments_document_why_each_optimistic_upsert_stays_separate" time="0.007" /><testcase classname="tests.test_sidebar_first_turn_visibility.TestSidebarFirstTurnVisibility" name="test_chat_start_failure_clears_optimistic_streaming_state" time="0.008" /><testcase classname="tests.test_sidebar_first_turn_visibility.TestSidebarFirstTurnVisibility" name="test_backend_compact_counts_pending_first_turn_as_visible" time="0.018" /><testcase classname="tests.test_sidebar_first_turn_visibility.TestSidebarFirstTurnVisibility" name="test_backend_index_filter_keeps_pending_first_turn_sessions" time="0.017" /><testcase classname="tests.test_sidebar_first_turn_visibility.TestSidebarFirstTurnVisibility" name="test_session_refresh_preserves_optimistic_first_turn_rows_when_server_lags" time="0.016" /></testsuite></testsuites>Updated 1 path from 0f68252e
+SWE-rebench parser: parse_log_pytest
+SWE-rebench results:
+FAILED

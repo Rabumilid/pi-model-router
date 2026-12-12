@@ -4,7 +4,8 @@
     python -I harbor_adapter/run_config.py --config A --tasks tasks/tuning.txt --only holoviz__holoviews-6783 --dry-run
 
 Configurations (see README.md; models from policy/routing-policy.yaml):
-  A  Pi pinned to the strongest model (google/gemini-4-hydrogen), default effort; plugin as observer
+  A  Pi pinned to the strongest model (nvidia/moonshotai/kimi-k3.1-pro; google/gemini-4-hydrogen
+     until policy 2.4.0), default effort; plugin as observer
   B  Pi pinned to the cheapest model (nvidia/nvidia/nemotron-3-ultra-550b-a55b, NVIDIA's free API); plugin as observer
   C  pi-jev-router - not run (no TypeSafe/Jev credentials), see KNOWN_GAPS.md
   D  Pi with the router, engine 1 (rules, no LLM)
@@ -39,16 +40,17 @@ DATASETS = {
 DEFAULTS: dict[str, str] = {}
 
 ROUTED = "harbor_adapter.routed_pi:RoutedPi"
-# The router is listed under the pinned model's provider (plugin/src/index.ts), so "google/".
+# The router is listed under the pinned model's provider (plugin/src/index.ts), so "nvidia/"
+# from policy 2.4.0 (both tiers on NVIDIA's API; only NVIDIA_API_KEY is passed).
 CONFIGS: dict[str, dict] = {
-    "A": {"agent": ROUTED, "model": "google/gemini-4-hydrogen", "env": {"COPPERLINE_ROUTER": "off"},
-          "keys": ("GEMINI_API_KEY",)},
+    "A": {"agent": ROUTED, "model": "nvidia/moonshotai/kimi-k3.1-pro", "env": {"COPPERLINE_ROUTER": "off"},
+          "keys": ("NVIDIA_API_KEY",)},
     "B": {"agent": ROUTED, "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b", "env": {"COPPERLINE_ROUTER": "off"},
           "keys": ("NVIDIA_API_KEY",)},
-    "D": {"agent": ROUTED, "model": "google/copperline-router", "env": {"COPPERLINE_ENGINE": "rules"},
-          "keys": ("GEMINI_API_KEY", "NVIDIA_API_KEY")},
-    "E": {"agent": ROUTED, "model": "google/copperline-router", "env": {"COPPERLINE_ENGINE": "llm"},
-          "keys": ("GEMINI_API_KEY", "NVIDIA_API_KEY")},
+    "D": {"agent": ROUTED, "model": "nvidia/copperline-router", "env": {"COPPERLINE_ENGINE": "rules"},
+          "keys": ("NVIDIA_API_KEY",)},
+    "E": {"agent": ROUTED, "model": "nvidia/copperline-router", "env": {"COPPERLINE_ENGINE": "llm"},
+          "keys": ("NVIDIA_API_KEY",)},
 }
 
 # Anything that looks like a credential. Only the names a configuration lists in "keys" pass

@@ -216,6 +216,10 @@ class Batch:
                 (jobs / name).rename(jobs / f"{name}.attempt{attempt}-no-result")
             self.log(f"{name}: attempt {attempt} produced no result.json (exit {code}); retrying" if attempt < 3
                      else f"{name}: no result.json after 3 attempts (exit {code})")
+            if attempt < 3:
+                # Harbor fails fast when DNS is down; 30 s between tries all fell inside one outage on
+                # 2026-12-12 (FAILURES.md F-05). Wait 2, then 4 minutes.
+                time.sleep(120 * attempt)
         return code
 
     def keep(self, name: str, code: int) -> bool:
@@ -278,7 +282,12 @@ class Batch:
     def pull(self, img: str) -> bool:
         if subprocess.run(["docker", "image", "inspect", img], capture_output=True).returncode == 0:
             return True
-        for attempt in range(1, 4):
+        # Backoff between attempts: on 2026-12-12 all three immediate retries failed inside one
+        # second during a DNS outage and two held-out tasks were skipped (FAILURES.md F-05).
+        waits = [0, 30, 60, 120, 240, 300]
+        for attempt, wait in enumerate(waits, 1):
+            if wait:
+                time.sleep(wait)
             t0 = time.monotonic()
             r = subprocess.run(["docker", "pull", "-q", img], capture_output=True, text=True,
                                encoding="utf-8", errors="replace")
@@ -301,11 +310,12 @@ class Batch:
         if stopped:
             return
         self.log(f"task {i}/{n} {task}: {', '.join(f'{c}x{r}' for c, r in jobs)}")
-        if a.dry_run:
-            return
         todo = [(c, r) for c, r in jobs if counted_trials(f"{a.split}-{c}-{task}") < r]
         if not todo:
             self.log(f"skip task {task} (runs/ complete)")
+            return
+        if a.dry_run:
+            self.log(f"dry run: would run {', '.join(c for c, _ in todo)} on {task}")
             return
         img = base_image(task)
         if img is None:

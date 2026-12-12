@@ -8,7 +8,7 @@ The plugin writes `outcome: null` because Pi exits before Harbor's verifier runs
 
     outcome = {"reward": <Harbor reward or null>, "passed": reward >= 1,
                "source": "runs/<job>/<trial>/result.json verifier_result.rewards.reward",
-               "counted": <false if the agent never ran or Pi's session ended on an error>,
+               "counted": <false if the agent never ran, or (tuning only) Pi's session ended on an error>,
                "not_counted_reason": <why, or null>}
 
 and writes traces/<split>/<config>/<task>/<trial>.jsonl, plus that trial's events.jsonl
@@ -61,7 +61,8 @@ def main() -> int:
             why = None
             if not res.get("agent_execution"):
                 why = f"agent never ran ({(res.get('exception_info') or {}).get('exception_type')})"
-            elif records and (records[-1].get("actual") or {}).get("stopReason") == "error":
+            elif split == "tuning" and records and (records[-1].get("actual") or {}).get("stopReason") == "error":
+                # Held-out trials count as they ended (README); only tuning drops error endings.
                 why = "ended on error: " + ((records[-1]["actual"].get("errorMessage") or "")[:120])
             outcome = {
                 "reward": reward, "passed": bool(reward is not None and reward >= 1),

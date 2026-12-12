@@ -1,0 +1,11 @@
+REBUILT after the run by eval/rebuild_receipts.ts from decisions.jsonl (Harbor stopped Pi at its time limit before the live receipt was written). Prices: plugin 2.3.1.
+Copperline router receipt - cloudflare__vinext-1574
+  routing off | engine rules | policy v2.4.0
+  177 model calls (90 failed), 0 sub-tasks, 0 decision-model calls, 176 provider attempts (200: 87, 429: 88, 502: 1), 0 model switches, 0 effort changes
+  model mix:
+    nvidia/nvidia/nemotron-3-ultra-550b-a55b  177 calls  $1.0651
+  reference cost (ESTIMATE at reference prices; actual spend on free tiers is $0): $1.0651  (cached input $0.8470, uncached input $0.1710, output $0.0471, decision engine $0.0000)
+  cache hit rate: 96.1%
+  pinned to nvidia/moonshotai/kimi-k3.1-pro: ~$2.2708  [ESTIMATE - the same calls and token counts repriced on the pinned model with its cache warm between calls; a pinned run would have taken a different path.]
+  router decision time: 473 ms | task wall clock 2975 s
+  turn routing off: /route off

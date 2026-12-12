@@ -1,0 +1,28 @@
+{
+ "seed": 20261211,
+ "rule": "seeded random (seed 20261211), 2 tasks per language, at most one per repository, from ibragim-badertdinov/swe-rebench-07-2026 (111 tasks)",
+ "tasks": [
+  "Gentleman-Programming__gentle-ai-595",
+  "tailscale__tailscale-19847",
+  "kestra-io__kestra-16067",
+  "ArcadeData__arcadedb-4411",
+  "marimo-team__marimo-9754",
+  "nesquena__hermes-webui-3069",
+  "fallow-rs__fallow-821",
+  "gleam-lang__gleam-5798",
+  "cloudflare__vinext-1574",
+  "intellectronica__ruler-556"
+ ],
+ "languages": {
+  "Gentleman-Programming__gentle-ai-595": "go",
+  "tailscale__tailscale-19847": "go",
+  "kestra-io__kestra-16067": "java",
+  "ArcadeData__arcadedb-4411": "java",
+  "marimo-team__marimo-9754": "python",
+  "nesquena__hermes-webui-3069": "python",
+  "fallow-rs__fallow-821": "rust",
+  "gleam-lang__gleam-5798": "rust",
+  "cloudflare__vinext-1574": "typescript",
+  "intellectronica__ruler-556": "typescript"
+ }
+}

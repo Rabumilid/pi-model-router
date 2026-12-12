@@ -2,7 +2,7 @@
 # Run inside copperline-pi-sandbox: sh /opt/copperline-router/tests/midrun/run_probe.sh
 # PROBE_FROM / PROBE_TO = provider/model. Output goes to /out.
 set -eu
-# Defaults: the pool's two models (both in Pi 1.8.0's catalog; needs GEMINI_API_KEY and NVIDIA_API_KEY).
+# Defaults: the 2.3.0 pool (Hydrogen to Nemotron; needs GEMINI_API_KEY and NVIDIA_API_KEY). Set PROBE_FROM/PROBE_TO for the 2.4.x pool (see docs/evidence/kimi-probe-2026-12-12).
 cd "$(mktemp -d)"
 FROM="${PROBE_FROM:-google/gemini-4-hydrogen}"
 export PROBE_LOG=/out/midrun-probe.jsonl PROBE_TO="${PROBE_TO:-nvidia/nvidia/nemotron-3-ultra-550b-a55b}"

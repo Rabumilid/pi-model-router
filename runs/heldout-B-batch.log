@@ -1,0 +1,63 @@
+2026-12-11 20:49:54 UTC  batch plan=B:1 tasks=10 split=heldout parallel=1 task_parallel=1 max_usd=15.0
+2026-12-11 20:49:54 UTC  task 1/10 Gentleman-Programming__gentle-ai-595: Bx1
+2026-12-11 20:50:59 UTC  pulled docker.io/swerebenchv2/gentleman-programming__gentle-ai-595:v0.3.0@sha256:9f535ff196936422eaad2df405b89587b96254ae9b8b27a813f63eb096b5cdfc in 65 s
+2026-12-11 20:50:59 UTC  heldout-B-Gentleman-Programming__gentle-ai-595: moved a folder left by a stopped batch to heldout-B-Gentleman-Programming__gentle-ai-595.interrupted-20261211T205059Z
+2026-12-11 21:11:31 UTC  done heldout-B-Gentleman-Programming__gentle-ai-595: exit 0, rewards ['1.0'] errors 0, cost $0.0000 (batch $0.0000)
+2026-12-11 21:11:31 UTC  removed image docker.io/swerebenchv2/gentleman-programming__gentle-ai-595:v0.3.0@sha256:9f535ff196936422eaad2df405b89587b96254ae9b8b27a813f63eb096b5cdfc
+2026-12-11 21:11:38 UTC  task 2/10 tailscale__tailscale-19847: Bx1
+2026-12-11 21:15:17 UTC  pulled docker.io/swerebenchv2/tailscale__tailscale-19847:v0.3.0@sha256:10b96c921b4950f77ac323421c4937b02d0736cf7f50ca353b7213f5a0d97b40 in 219 s
+2026-12-11 21:15:17 UTC  heldout-B-tailscale__tailscale-19847: moved a folder left by a stopped batch to heldout-B-tailscale__tailscale-19847.interrupted-20261211T211517Z
+2026-12-11 22:09:25 UTC  done heldout-B-tailscale__tailscale-19847: exit 0, rewards ['1.0'] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-11 22:09:25 UTC  removed image docker.io/swerebenchv2/tailscale__tailscale-19847:v0.3.0@sha256:10b96c921b4950f77ac323421c4937b02d0736cf7f50ca353b7213f5a0d97b40
+2026-12-11 22:09:42 UTC  task 3/10 kestra-io__kestra-16067: Bx1
+2026-12-11 22:12:12 UTC  pulled docker.io/swerebenchv2/kestra-io__kestra-16067:v0.3.2@sha256:651d869dd310a9572cff55f2c0eb173c3094efe90a22a785f418cf36d6a02556 in 150 s
+2026-12-11 22:12:12 UTC  heldout-B-kestra-io__kestra-16067: moved a folder left by a stopped batch to heldout-B-kestra-io__kestra-16067.interrupted-20261211T221212Z
+2026-12-11 23:39:20 UTC  done heldout-B-kestra-io__kestra-16067: exit 0, rewards ['0.0'] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-11 23:39:20 UTC  removed image docker.io/swerebenchv2/kestra-io__kestra-16067:v0.3.2@sha256:651d869dd310a9572cff55f2c0eb173c3094efe90a22a785f418cf36d6a02556
+2026-12-11 23:39:29 UTC  task 4/10 ArcadeData__arcadedb-4411: Bx1
+2026-12-11 23:40:58 UTC  pulled docker.io/swerebenchv2/arcadedata__arcadedb-4411:v0.3.0@sha256:03f402532cf75bbb8f145d0d72468e41359f7a3dc2d59badb019d42f75f5f1ee in 89 s
+2026-12-11 23:40:58 UTC  heldout-B-ArcadeData__arcadedb-4411: moved a folder left by a stopped batch to heldout-B-ArcadeData__arcadedb-4411.interrupted-20261211T234058Z
+2026-12-12 00:42:27 UTC  done heldout-B-ArcadeData__arcadedb-4411: exit 0, rewards ['1.0'] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-12 00:42:27 UTC  removed image docker.io/swerebenchv2/arcadedata__arcadedb-4411:v0.3.0@sha256:03f402532cf75bbb8f145d0d72468e41359f7a3dc2d59badb019d42f75f5f1ee
+2026-12-12 00:42:31 UTC  task 5/10 marimo-team__marimo-9754: Bx1
+2026-12-12 00:45:43 UTC  pulled docker.io/swerebenchv2/marimo-team__marimo-9754:v0.3.2@sha256:5583bc63f92e87994a329dbfcf77593367ac3c722dd3380b29dd6218ec6369bb in 192 s
+2026-12-12 00:45:43 UTC  heldout-B-marimo-team__marimo-9754: moved a folder left by a stopped batch to heldout-B-marimo-team__marimo-9754.interrupted-20261212T004543Z
+2026-12-12 01:28:47 UTC  done heldout-B-marimo-team__marimo-9754: exit 0, rewards ['0.0'] errors 0, cost $0.0000 (batch $0.0000)
+2026-12-12 01:28:47 UTC  removed image docker.io/swerebenchv2/marimo-team__marimo-9754:v0.3.2@sha256:5583bc63f92e87994a329dbfcf77593367ac3c722dd3380b29dd6218ec6369bb
+2026-12-12 01:28:47 UTC  task 6/10 nesquena__hermes-webui-3069: Bx1
+2026-12-12 01:29:36 UTC  pulled docker.io/swerebenchv2/nesquena__hermes-webui-3069:v0.3.2@sha256:7244f0c4cd2e8e76ff2420ef58b987876b69865370211588eef1ebf8f351a7c3 in 48 s
+2026-12-12 01:29:36 UTC  heldout-B-nesquena__hermes-webui-3069: moved a folder left by a stopped batch to heldout-B-nesquena__hermes-webui-3069.interrupted-20261212T012936Z
+2026-12-12 02:08:57 UTC  done heldout-B-nesquena__hermes-webui-3069: exit 0, rewards ['0.0'] errors 0, cost $0.0000 (batch $0.0000)
+2026-12-12 02:08:57 UTC  removed image docker.io/swerebenchv2/nesquena__hermes-webui-3069:v0.3.2@sha256:7244f0c4cd2e8e76ff2420ef58b987876b69865370211588eef1ebf8f351a7c3
+2026-12-12 02:09:01 UTC  task 7/10 fallow-rs__fallow-821: Bx1
+2026-12-12 02:11:23 UTC  pulled docker.io/swerebenchv2/fallow-rs__fallow-821:v0.3.0@sha256:1d04a75c22ecb7efc3958c20abe8c00b4de5093591971c52ffee49f55544d0d0 in 142 s
+2026-12-12 02:11:23 UTC  heldout-B-fallow-rs__fallow-821: moved a folder left by a stopped batch to heldout-B-fallow-rs__fallow-821.interrupted-20261212T021123Z
+2026-12-12 03:03:59 UTC  done heldout-B-fallow-rs__fallow-821: exit 0, rewards ['1.0'] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-12 03:03:59 UTC  removed image docker.io/swerebenchv2/fallow-rs__fallow-821:v0.3.0@sha256:1d04a75c22ecb7efc3958c20abe8c00b4de5093591971c52ffee49f55544d0d0
+2026-12-12 03:04:01 UTC  task 8/10 gleam-lang__gleam-5798: Bx1
+2026-12-12 03:05:57 UTC  pulled docker.io/swerebenchv2/gleam-lang__gleam-5798:v0.3.0@sha256:a17ce636b5b6e197e29c83a8e89e417173ba5fe5d1f24ed88950631165a2a23b in 116 s
+2026-12-12 03:05:57 UTC  heldout-B-gleam-lang__gleam-5798: moved a folder left by a stopped batch to heldout-B-gleam-lang__gleam-5798.interrupted-20261212T030557Z
+2026-12-12 03:47:26 UTC  done heldout-B-gleam-lang__gleam-5798: exit 0, rewards ['0.0'] errors 0, cost $0.0000 (batch $0.0000)
+2026-12-12 03:47:26 UTC  removed image docker.io/swerebenchv2/gleam-lang__gleam-5798:v0.3.0@sha256:a17ce636b5b6e197e29c83a8e89e417173ba5fe5d1f24ed88950631165a2a23b
+2026-12-12 03:47:30 UTC  task 9/10 cloudflare__vinext-1574: Bx1
+2026-12-12 03:47:30 UTC  pull docker.io/swerebenchv2/cloudflare__vinext-1574:v0.3.2@sha256:56f810b0330394721e73699c6f78b6f958034eb335574ab2f9029b4d55584ee8 failed (attempt 1): Error response from daemon: failed to resolve reference "docker.io/swerebenchv2/cloudflare__vinext-1574@sha256:56f810b0330394721e73699c6f78b6f958034eb335574ab2f9029b4d55584ee8": failed to do request: 
+2026-12-12 03:47:30 UTC  pull docker.io/swerebenchv2/cloudflare__vinext-1574:v0.3.2@sha256:56f810b0330394721e73699c6f78b6f958034eb335574ab2f9029b4d55584ee8 failed (attempt 2): Error response from daemon: failed to resolve reference "docker.io/swerebenchv2/cloudflare__vinext-1574@sha256:56f810b0330394721e73699c6f78b6f958034eb335574ab2f9029b4d55584ee8": failed to do request: 
+2026-12-12 03:47:30 UTC  pull docker.io/swerebenchv2/cloudflare__vinext-1574:v0.3.2@sha256:56f810b0330394721e73699c6f78b6f958034eb335574ab2f9029b4d55584ee8 failed (attempt 3): Error response from daemon: failed to resolve reference "docker.io/swerebenchv2/cloudflare__vinext-1574@sha256:56f810b0330394721e73699c6f78b6f958034eb335574ab2f9029b4d55584ee8": failed to do request: 
+2026-12-12 03:47:30 UTC  cloudflare__vinext-1574: image not pulled; task skipped (rerun the batch later)
+2026-12-12 03:47:30 UTC  task 10/10 intellectronica__ruler-556: Bx1
+2026-12-12 03:47:31 UTC  pull docker.io/swerebenchv2/intellectronica__ruler-556:v0.3.2@sha256:9c75a0b92e3709d7b1acf70deef6cc6bb23f4e50f5a3c7b142c51ff344847fc6 failed (attempt 1): Error response from daemon: failed to resolve reference "docker.io/swerebenchv2/intellectronica__ruler-556@sha256:9c75a0b92e3709d7b1acf70deef6cc6bb23f4e50f5a3c7b142c51ff344847fc6": failed to do reques
+2026-12-12 03:47:31 UTC  pull docker.io/swerebenchv2/intellectronica__ruler-556:v0.3.2@sha256:9c75a0b92e3709d7b1acf70deef6cc6bb23f4e50f5a3c7b142c51ff344847fc6 failed (attempt 2): Error response from daemon: failed to resolve reference "docker.io/swerebenchv2/intellectronica__ruler-556@sha256:9c75a0b92e3709d7b1acf70deef6cc6bb23f4e50f5a3c7b142c51ff344847fc6": failed to do reques
+2026-12-12 03:47:31 UTC  pull docker.io/swerebenchv2/intellectronica__ruler-556:v0.3.2@sha256:9c75a0b92e3709d7b1acf70deef6cc6bb23f4e50f5a3c7b142c51ff344847fc6 failed (attempt 3): Error response from daemon: failed to resolve reference "docker.io/swerebenchv2/intellectronica__ruler-556@sha256:9c75a0b92e3709d7b1acf70deef6cc6bb23f4e50f5a3c7b142c51ff344847fc6": failed to do reques
+2026-12-12 03:47:31 UTC  intellectronica__ruler-556: image not pulled; task skipped (rerun the batch later)
+2026-12-12 03:47:31 UTC  batch finished, cost $0.0000
+2026-12-12 07:14:19 UTC  batch plan=B:1 tasks=2 split=heldout parallel=1 task_parallel=1 max_usd=1.0
+2026-12-12 07:14:19 UTC  task 1/2 cloudflare__vinext-1574: Bx1
+2026-12-12 07:14:19 UTC  heldout-B-cloudflare__vinext-1574: moved a folder left by a stopped batch to heldout-B-cloudflare__vinext-1574.interrupted-20261212T071419Z
+2026-12-12 08:10:55 UTC  done heldout-B-cloudflare__vinext-1574: exit 0, rewards ['0.0'] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-12 08:10:55 UTC  removed image docker.io/swerebenchv2/cloudflare__vinext-1574:v0.3.2@sha256:56f810b0330394721e73699c6f78b6f958034eb335574ab2f9029b4d55584ee8
+2026-12-12 08:10:55 UTC  task 2/2 intellectronica__ruler-556: Bx1
+2026-12-12 08:13:01 UTC  pulled docker.io/swerebenchv2/intellectronica__ruler-556:v0.3.2@sha256:9c75a0b92e3709d7b1acf70deef6cc6bb23f4e50f5a3c7b142c51ff344847fc6 in 126 s
+2026-12-12 08:13:01 UTC  heldout-B-intellectronica__ruler-556: moved a folder left by a stopped batch to heldout-B-intellectronica__ruler-556.interrupted-20261212T081301Z
+2026-12-12 08:51:53 UTC  done heldout-B-intellectronica__ruler-556: exit 0, rewards ['1.0'] errors 0, cost $0.0000 (batch $0.0000)
+2026-12-12 08:51:53 UTC  removed image docker.io/swerebenchv2/intellectronica__ruler-556:v0.3.2@sha256:9c75a0b92e3709d7b1acf70deef6cc6bb23f4e50f5a3c7b142c51ff344847fc6
+2026-12-12 08:51:54 UTC  batch finished, cost $0.0000

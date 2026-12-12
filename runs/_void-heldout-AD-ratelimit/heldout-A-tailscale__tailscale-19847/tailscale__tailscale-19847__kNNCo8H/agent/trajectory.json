@@ -1,0 +1,228 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "01a26923-97a6-702e-a61c-e953ea61766f",
+  "agent": {
+    "name": "pi",
+    "version": "1.8.0",
+    "model_name": "nvidia/moonshotai/kimi-k3.1-pro"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-12T07:24:34.315Z",
+      "source": "user",
+      "message": "No split dns registered with the OS with an app connector.\n### What is the issue?\n\nIt's possible to have an app connector but tailscale fails to register split dns with the OS to route dns requests to it.\n\n### Steps to reproduce\n\nLinux w/ systemd-resolved\nTurn off MagicDNS\nNo global dns fallback\nresults in Tailscale not being used for DNS by the operating system\n\n### Are there any recent changes that introduced the issue?\n\n_No response_\n\n### OS\n\n_No response_\n\n### OS version\n\n_No response_\n\n### Tailscale version\n\n_No response_\n\n### Other software\n\n_No response_\n\n### Bug report\n\n_No response_\n\n## Interface\n\nNo new interfaces are introduced.",
+      "extra": {
+        "pi_event_id": "6ba1c105",
+        "pi_parent_id": "3a5cc714"
+      }
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-12T07:24:35.144Z",
+      "source": "agent",
+      "model_name": "nvidia/moonshotai/kimi-k3.1-pro",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "3352129b",
+        "pi_parent_id": "6ba1c105",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2026-12-12T07:24:41.003Z",
+      "source": "agent",
+      "model_name": "nvidia/moonshotai/kimi-k3.1-pro",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "375c1b7d",
+        "pi_parent_id": "65aac2b1",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 4,
+      "timestamp": "2026-12-12T07:24:51.900Z",
+      "source": "agent",
+      "model_name": "nvidia/moonshotai/kimi-k3.1-pro",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "966efa2c",
+        "pi_parent_id": "7ee9fcf9",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 5,
+      "timestamp": "2026-12-12T07:25:27.695Z",
+      "source": "agent",
+      "model_name": "nvidia/moonshotai/kimi-k3.1-pro",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "9b74effa",
+        "pi_parent_id": "f2b7adff",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 6,
+      "timestamp": "2026-12-12T07:26:08.633Z",
+      "source": "agent",
+      "model_name": "nvidia/moonshotai/kimi-k3.1-pro",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "6f888eea",
+        "pi_parent_id": "6edf9324",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 7,
+      "timestamp": "2026-12-12T07:27:09.479Z",
+      "source": "agent",
+      "model_name": "nvidia/moonshotai/kimi-k3.1-pro",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "195a7681",
+        "pi_parent_id": "2933202d",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 8,
+      "timestamp": "2026-12-12T07:28:10.109Z",
+      "source": "agent",
+      "model_name": "nvidia/moonshotai/kimi-k3.1-pro",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "e2965abf",
+        "pi_parent_id": "d45421b6",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    }
+  ],
+  "final_metrics": {
+    "total_prompt_tokens": 0,
+    "total_completion_tokens": 0,
+    "total_cached_tokens": 0,
+    "total_steps": 8,
+    "extra": {
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0,
+      "pi_total_tokens": 0
+    }
+  }
+}

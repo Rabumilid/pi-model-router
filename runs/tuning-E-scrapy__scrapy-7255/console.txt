@@ -1,0 +1,28 @@
+LiteLLM could not resolve model 'google/copperline-router'; passing it unchanged to the agent. For an OpenAI-compatible endpoint, use openai/<model-id> with OPENAI_API_KEY and OPENAI_BASE_URL. Use --api-format if supported, or --api-key-name and --base-url to override the connection.
+LiteLLM could not resolve model 'google/copperline-router'; passing it unchanged to the agent. For an OpenAI-compatible endpoint, use openai/<model-id> with OPENAI_API_KEY and OPENAI_BASE_URL. Use --api-format if supported, or --api-key-name and --base-url to override the connection.
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:02:41 0:00:00
+swe-rebench/swe-rebench-leaderboard • pi • google/copperline-router
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 2m 41s
+Results written to 
+/home/rabuma/Projects/pi-model-router/jobs/tuning-E-scrapy__scrapy-7255/result.j
+son
+Inspect results by running `harbor view 
+/home/rabuma/Projects/pi-model-router/jobs`
+Share results by running `harbor upload 
+/home/rabuma/Projects/pi-model-router/jobs/tuning-E-scrapy__scrapy-7255`
+
+job: tuning-E-scrapy__scrapy-7255
+/home/rabuma/.local/bin/harbor run -d swe-rebench/swe-rebench-leaderboard -a harbor_adapter.routed_pi:RoutedPi -m google/copperline-router -k 1 -n 1 -o /home/rabuma/Projects/pi-model-router/jobs --job-name tuning-E-scrapy__scrapy-7255 -y --max-retries 1 --retry-include NetworkConnectionError --agent-setup-timeout-multiplier 5 --environment-build-timeout-multiplier 2 -i *scrapy__scrapy-7255 --ak version=1.8.0 --ae COPPERLINE_ENGINE=llm --ae COPPERLINE_CONFIG=E

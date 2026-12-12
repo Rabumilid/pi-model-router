@@ -1,0 +1,6 @@
+{"ts":"2026-12-12T11:47:42.880Z","type":"plugin_loaded","plugin":"copperline-router","plugin_version":"2.3.0","engine_requested":"rules","pi_version":"1.8.0","node":"v24.24.0","policy_version":"2.4.1","policy_sha256_16":"0b646ed7e47606e8","policy_path":"/opt/copperline-router/policy/routing-policy.yaml","engine":"rules","routing":"on","selected_model":"nvidia/copperline-router","config":"subtask-demo-rules","task_id":"subtask-demo-billing","harbor":null,"session_reason":"startup","cwd":"/tmp/tmp.Cmaehjcck3"}
+{"ts":"2026-12-12T11:51:32.860Z","type":"provider_response","attempt":3,"status":503}
+{"ts":"2026-12-12T11:52:01.457Z","type":"provider_response","attempt":6,"status":429}
+{"ts":"2026-12-12T11:52:03.757Z","type":"provider_response","attempt":7,"status":429}
+{"ts":"2026-12-12T11:52:08.593Z","type":"provider_response","attempt":8,"status":429}
+{"ts":"2026-12-12T11:52:32.793Z","type":"provider_response","attempt":9,"status":503}

@@ -1,0 +1,10 @@
+Copperline router receipt - Gentleman-Programming__gentle-ai
+  routing off | engine rules | policy v2.4.0
+  33 model calls (23 failed), 0 sub-tasks, 0 decision-model calls, 33 provider attempts (200: 10, 429: 14, 503: 9), 0 model switches, 0 effort changes
+  model mix:
+    nvidia/moonshotai/kimi-k3.1-pro      33 calls  $0.0000
+  reference cost (ESTIMATE at reference prices; actual spend on free tiers is $0): $0.0000  (cached input $0.0547, uncached input $0.1410, output $0.0363, decision engine $0.0000)
+  cache hit rate: 79.5%
+  pinned to nvidia/moonshotai/kimi-k3.1-pro: ~$0.2079  [ESTIMATE - the same calls and token counts repriced on the pinned model with its cache warm between calls; a pinned run would have taken a different path.]
+  router decision time: 72 ms | task wall clock 1351 s
+  turn routing off: /route off

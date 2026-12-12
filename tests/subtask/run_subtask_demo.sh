@@ -1,10 +1,10 @@
 #!/bin/sh
 # Live check of level-2 routing (the `delegate` tool) inside copperline-pi-sandbox, with the
 # live policy (policy/routing-policy.yaml) and its real tiers: NVIDIA Nemotron 3 Ultra (cheap)
-# and Gemini 4 Hydrogen (strong). The task asks the agent to hand the regression test to a
+# and, from policy 2.4.0, Kimi K3.1 Pro on NVIDIA (strong; Gemini 4 Hydrogen before). The task asks the agent to hand the regression test to a
 # sub-agent, then fix the bug itself.
 #   CASE=plain|billing   ENGINE=rules|llm
-# Keys arrive as environment variables (GEMINI_API_KEY, NVIDIA_API_KEY) and nothing else.
+# Keys arrive as environment variables (NVIDIA_API_KEY; GEMINI_API_KEY for a Gemini pool) and nothing else. PROVIDER=nvidia by default.
 # Output: /out/<case>-<engine>/{trace/,pi-output.jsonl,pi-stderr.txt,final-tests.txt,final.diff}
 set -eu
 CASE="${CASE:-plain}"; ENGINE="${ENGINE:-rules}"
@@ -31,7 +31,7 @@ git init -q && git add -A && git -c user.email=s@x -c user.name=demo commit -qm 
 export COPPERLINE_TRACE_DIR="$OUT/trace" COPPERLINE_ENGINE="$ENGINE" COPPERLINE_ROUTER=on \
   COPPERLINE_CONFIG="subtask-demo-$ENGINE" COPPERLINE_TASK_ID="subtask-demo-$CASE"
 echo "$TASK" > "$OUT/task.txt"
-pi --print --mode json --no-session --provider google --model copperline-router \
+pi --print --mode json --no-session --provider "${PROVIDER:-nvidia}" --model copperline-router \
   -e /opt/copperline-router/plugin/src/index.ts "$TASK" > "$OUT/pi-output.jsonl" 2> "$OUT/pi-stderr.txt" || echo "pi exit $?"
 python3 -m unittest -q > "$OUT/final-tests.txt" 2>&1 && echo "TESTS PASS" || echo "TESTS FAIL"
 git add -A >/dev/null 2>&1; git diff --cached > "$OUT/final.diff"

@@ -1,0 +1,10 @@
+Copperline router receipt - cloudflare__vinext-1574
+  routing off | engine rules | policy v2.4.1
+  30 model calls (26 failed), 0 sub-tasks, 0 decision-model calls, 23 provider attempts (200: 4, 429: 9, 503: 10), 0 model switches, 0 effort changes
+  model mix:
+    nvidia/moonshotai/kimi-k3.1-pro      30 calls  $0.0000
+  reference cost (ESTIMATE at reference prices; actual spend on free tiers is $0): $0.0000  (cached input $0.0038, uncached input $0.1011, output $0.0169, decision engine $0.0000)
+  cache hit rate: 27.1%
+  pinned to nvidia/moonshotai/kimi-k3.1-pro: ~$0.0904  [ESTIMATE - the same calls and token counts repriced on the pinned model with its cache warm between calls; a pinned run would have taken a different path.]
+  router decision time: 50 ms | task wall clock 1727 s
+  turn routing off: /route off

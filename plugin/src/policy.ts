@@ -33,7 +33,7 @@ export interface Policy {
 	no_switch: { min_calls_between_model_switches: number; max_model_switches_per_task: number; payback_within_calls: number; engine_min_confidence: number; ask_engine_every_calls: number };
 	subtasks: { default_tier: Tier; max_tier: Tier; default_effort: Effort };
 	direct_requests_tier: Tier;
-	provider_errors: { same_model_retries: Record<string, number>; move_up_when: string[]; avoid_tier_for_rest_of_task_when: string[] };
+	provider_errors: { same_model_retries: Record<string, number>; move_up_when: string[]; avoid_tier_for_rest_of_task_when: string[]; resume_after_lasting_refusal?: number };
 }
 
 function fail(msg: string): never {
@@ -193,6 +193,19 @@ function availableAtOrAbove(t: Tier, unavailable: Set<Tier>): Tier | null {
 	return null;
 }
 
+/** Nearest available tier, preferring up; down only when nothing at or above is available. */
+function nearestAvailable(t: Tier, unavailable: Set<Tier>): Tier | null {
+	const up = availableAtOrAbove(t, unavailable);
+	if (up) return up;
+	for (let r = tierRank(t) - 1; r >= 0; r--) if (!unavailable.has(TIERS[r]!)) return TIERS[r]!;
+	return null;
+}
+
+/** The phrase of a lasting refusal (policy section 9) in a provider error, or null. */
+export function lastingRefusal(p: Policy, errorText: string | null | undefined): string | null {
+	return errorText ? phraseIn(errorText, p.provider_errors.avoid_tier_for_rest_of_task_when) : null;
+}
+
 export interface PolicyDecision {
 	choice: Choice;
 	proposed: Choice;
@@ -323,7 +336,8 @@ export function decide(p: Policy, i: DecideInput): PolicyDecision {
 	// Tiers a provider refused for the rest of the task are skipped (moving up, never down).
 	let avoidForced = false;
 	if (unavailable.has(proposed.tier)) {
-		const up = availableAtOrAbove(proposed.tier, unavailable);
+		// Up first; down only when every tier above refused too (policy 2.3.0, FAILURES.md F-02).
+		const up = nearestAvailable(proposed.tier, unavailable);
 		if (up) {
 			because += `; ${proposed.tier} is unavailable for this task (its provider refused earlier), so ${up} is used`;
 			proposed = { tier: up, effort: clampEffort(p, p.tiers[up].default_effort) };

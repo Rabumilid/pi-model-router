@@ -1,0 +1,73 @@
+### A/D batch, 2026-12-12 07:47 UTC (policy 2.4.1)
+2026-12-12 07:47:43 UTC  batch plan=A:1,D:1 tasks=10 split=heldout parallel=2 task_parallel=3 max_usd=15.0
+2026-12-12 07:47:43 UTC  task 1/10 Gentleman-Programming__gentle-ai-595: Ax1, Dx1
+2026-12-12 07:47:43 UTC  task 3/10 marimo-team__marimo-9754: Ax1, Dx1
+2026-12-12 07:47:43 UTC  task 2/10 kestra-io__kestra-16067: Ax1, Dx1
+2026-12-12 07:47:43 UTC  heldout-D-Gentleman-Programming__gentle-ai-595: moved a folder left by a stopped batch to heldout-D-Gentleman-Programming__gentle-ai-595.interrupted-20261212T074743Z
+2026-12-12 07:47:43 UTC  heldout-A-Gentleman-Programming__gentle-ai-595: moved a folder left by a stopped batch to heldout-A-Gentleman-Programming__gentle-ai-595.interrupted-20261212T074743Z
+2026-12-12 07:47:43 UTC  heldout-D-kestra-io__kestra-16067: moved a folder left by a stopped batch to heldout-D-kestra-io__kestra-16067.interrupted-20261212T074743Z
+2026-12-12 07:47:43 UTC  heldout-A-kestra-io__kestra-16067: moved a folder left by a stopped batch to heldout-A-kestra-io__kestra-16067.interrupted-20261212T074743Z
+2026-12-12 07:52:27 UTC  pulled docker.io/swerebenchv2/marimo-team__marimo-9754:v0.3.2@sha256:5583bc63f92e87994a329dbfcf77593367ac3c722dd3380b29dd6218ec6369bb in 284 s
+2026-12-12 08:30:15 UTC  done heldout-D-Gentleman-Programming__gentle-ai-595: exit 0, rewards ['1.0'] errors 0, cost $0.0000 (batch $0.0000)
+2026-12-12 08:42:13 UTC  done heldout-A-Gentleman-Programming__gentle-ai-595: exit 0, rewards ['1.0'] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-12 08:42:13 UTC  removed image docker.io/swerebenchv2/gentleman-programming__gentle-ai-595:v0.3.0@sha256:9f535ff196936422eaad2df405b89587b96254ae9b8b27a813f63eb096b5cdfc
+2026-12-12 08:42:16 UTC  task 4/10 fallow-rs__fallow-821: Ax1, Dx1
+2026-12-12 08:46:05 UTC  done heldout-D-marimo-team__marimo-9754: exit 0, rewards ['0.0'] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-12 08:46:07 UTC  done heldout-A-marimo-team__marimo-9754: exit 0, rewards ['0.0'] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-12 08:46:07 UTC  removed image docker.io/swerebenchv2/marimo-team__marimo-9754:v0.3.2@sha256:5583bc63f92e87994a329dbfcf77593367ac3c722dd3380b29dd6218ec6369bb
+2026-12-12 08:46:08 UTC  task 5/10 cloudflare__vinext-1574: Ax1, Dx1
+2026-12-12 08:46:25 UTC  pulled docker.io/swerebenchv2/cloudflare__vinext-1574:v0.3.2@sha256:56f810b0330394721e73699c6f78b6f958034eb335574ab2f9029b4d55584ee8 in 16 s
+2026-12-12 08:48:46 UTC  pulled docker.io/swerebenchv2/fallow-rs__fallow-821:v0.3.0@sha256:1d04a75c22ecb7efc3958c20abe8c00b4de5093591971c52ffee49f55544d0d0 in 390 s
+2026-12-12 08:57:27 UTC  done heldout-A-kestra-io__kestra-16067: exit 0, rewards ['0.0'] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-12 08:59:18 UTC  done heldout-D-kestra-io__kestra-16067: exit 0, rewards ['0.0'] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-12 08:59:18 UTC  removed image docker.io/swerebenchv2/kestra-io__kestra-16067:v0.3.2@sha256:651d869dd310a9572cff55f2c0eb173c3094efe90a22a785f418cf36d6a02556
+2026-12-12 08:59:19 UTC  task 6/10 tailscale__tailscale-19847: Ax1, Dx1
+2026-12-12 08:59:19 UTC  heldout-D-tailscale__tailscale-19847: moved a folder left by a stopped batch to heldout-D-tailscale__tailscale-19847.interrupted-20261212T085919Z
+2026-12-12 08:59:19 UTC  heldout-A-tailscale__tailscale-19847: moved a folder left by a stopped batch to heldout-A-tailscale__tailscale-19847.interrupted-20261212T085919Z
+2026-12-12 09:11:37 UTC  done heldout-A-tailscale__tailscale-19847: exit 0, rewards [] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-12 09:11:37 UTC  NOT COUNTED (rerun, do not score): heldout-A-tailscale__tailscale-19847/tailscale__tailscale-19847__aNUxTQ8: agent never ran (NetworkConnectionError)
+2026-12-12 09:11:37 UTC  heldout-A-tailscale__tailscale-19847: 0/1 trials count; running 1 more as heldout-A-tailscale__tailscale-19847-fill1
+2026-12-12 09:12:20 UTC  heldout-A-tailscale__tailscale-19847-fill1: attempt 1 produced no result.json (exit 1); retrying
+2026-12-12 09:12:50 UTC  heldout-A-tailscale__tailscale-19847-fill1: attempt 2 produced no result.json (exit 1); retrying
+2026-12-12 09:13:18 UTC  heldout-A-tailscale__tailscale-19847-fill1: no result.json after 3 attempts (exit 1)
+2026-12-12 09:20:30 UTC  done heldout-A-cloudflare__vinext-1574: exit 0, rewards ['0.0'] errors 0, cost $0.0000 (batch $0.0000)
+2026-12-12 09:41:42 UTC  done heldout-D-cloudflare__vinext-1574: exit 0, rewards ['0.0'] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-12 09:41:42 UTC  removed image docker.io/swerebenchv2/cloudflare__vinext-1574:v0.3.2@sha256:56f810b0330394721e73699c6f78b6f958034eb335574ab2f9029b4d55584ee8
+2026-12-12 09:41:46 UTC  task 7/10 ArcadeData__arcadedb-4411: Ax1, Dx1
+2026-12-12 09:44:24 UTC  done heldout-D-fallow-rs__fallow-821: exit 0, rewards ['0.0'] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-12 09:44:52 UTC  pulled docker.io/swerebenchv2/arcadedata__arcadedb-4411:v0.3.0@sha256:03f402532cf75bbb8f145d0d72468e41359f7a3dc2d59badb019d42f75f5f1ee in 186 s
+2026-12-12 09:44:52 UTC  heldout-A-ArcadeData__arcadedb-4411: moved a folder left by a stopped batch to heldout-A-ArcadeData__arcadedb-4411.interrupted-20261212T094452Z
+2026-12-12 09:44:52 UTC  heldout-D-ArcadeData__arcadedb-4411: moved a folder left by a stopped batch to heldout-D-ArcadeData__arcadedb-4411.interrupted-20261212T094452Z
+2026-12-12 09:52:18 UTC  done heldout-A-fallow-rs__fallow-821: exit 0, rewards ['0.0'] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-12 09:52:18 UTC  removed image docker.io/swerebenchv2/fallow-rs__fallow-821:v0.3.0@sha256:1d04a75c22ecb7efc3958c20abe8c00b4de5093591971c52ffee49f55544d0d0
+2026-12-12 09:52:21 UTC  task 8/10 nesquena__hermes-webui-3069: Ax1, Dx1
+2026-12-12 09:53:42 UTC  pulled docker.io/swerebenchv2/nesquena__hermes-webui-3069:v0.3.2@sha256:7244f0c4cd2e8e76ff2420ef58b987876b69865370211588eef1ebf8f351a7c3 in 81 s
+2026-12-12 10:11:18 UTC  done heldout-D-tailscale__tailscale-19847: exit 0, rewards ['1.0'] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-12 10:11:18 UTC  removed image docker.io/swerebenchv2/tailscale__tailscale-19847:v0.3.0@sha256:10b96c921b4950f77ac323421c4937b02d0736cf7f50ca353b7213f5a0d97b40
+2026-12-12 10:11:18 UTC  task 9/10 gleam-lang__gleam-5798: Ax1, Dx1
+2026-12-12 10:14:23 UTC  pull docker.io/swerebenchv2/gleam-lang__gleam-5798:v0.3.0@sha256:a17ce636b5b6e197e29c83a8e89e417173ba5fe5d1f24ed88950631165a2a23b failed (attempt 1): failed to copy: read tcp 10.46.87.143:39606->3.175.179.61:443: read: connection timed out
+2026-12-12 10:31:24 UTC  pull docker.io/swerebenchv2/gleam-lang__gleam-5798:v0.3.0@sha256:a17ce636b5b6e197e29c83a8e89e417173ba5fe5d1f24ed88950631165a2a23b failed (attempt 2): Error response from daemon: failed to resolve reference "docker.io/swerebenchv2/gleam-lang__gleam-5798@sha256:a17ce636b5b6e197e29c83a8e89e417173ba5fe5d1f24ed88950631165a2a23b": failed to do request: H
+2026-12-12 10:34:41 UTC  pulled docker.io/swerebenchv2/gleam-lang__gleam-5798:v0.3.0@sha256:a17ce636b5b6e197e29c83a8e89e417173ba5fe5d1f24ed88950631165a2a23b in 137 s
+2026-12-12 10:49:02 UTC  done heldout-A-nesquena__hermes-webui-3069: exit 0, rewards ['0.0'] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-12 10:49:02 UTC  done heldout-D-ArcadeData__arcadedb-4411: exit 0, rewards ['0.0'] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-12 10:49:06 UTC  done heldout-D-nesquena__hermes-webui-3069: exit 0, rewards ['0.0'] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-12 10:49:06 UTC  removed image docker.io/swerebenchv2/nesquena__hermes-webui-3069:v0.3.2@sha256:7244f0c4cd2e8e76ff2420ef58b987876b69865370211588eef1ebf8f351a7c3
+2026-12-12 10:49:07 UTC  task 10/10 intellectronica__ruler-556: Ax1, Dx1
+2026-12-12 10:49:24 UTC  done heldout-A-ArcadeData__arcadedb-4411: exit 0, rewards ['1.0'] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-12 10:49:24 UTC  removed image docker.io/swerebenchv2/arcadedata__arcadedb-4411:v0.3.0@sha256:03f402532cf75bbb8f145d0d72468e41359f7a3dc2d59badb019d42f75f5f1ee
+2026-12-12 10:52:11 UTC  pulled docker.io/swerebenchv2/intellectronica__ruler-556:v0.3.2@sha256:9c75a0b92e3709d7b1acf70deef6cc6bb23f4e50f5a3c7b142c51ff344847fc6 in 184 s
+2026-12-12 11:29:21 UTC  done heldout-A-gleam-lang__gleam-5798: exit 0, rewards ['0.0'] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-12 11:38:10 UTC  done heldout-D-gleam-lang__gleam-5798: exit 0, rewards ['0.0'] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-12 11:38:10 UTC  removed image docker.io/swerebenchv2/gleam-lang__gleam-5798:v0.3.0@sha256:a17ce636b5b6e197e29c83a8e89e417173ba5fe5d1f24ed88950631165a2a23b
+2026-12-12 11:44:08 UTC  done heldout-D-intellectronica__ruler-556: exit 0, rewards ['0.0'] errors 0, cost $0.0000 (batch $0.0000)
+2026-12-12 11:45:28 UTC  done heldout-A-intellectronica__ruler-556: exit 0, rewards ['1.0'] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-12 11:45:28 UTC  removed image docker.io/swerebenchv2/intellectronica__ruler-556:v0.3.2@sha256:9c75a0b92e3709d7b1acf70deef6cc6bb23f4e50f5a3c7b142c51ff344847fc6
+2026-12-12 11:45:29 UTC  batch finished, cost $0.0000
+
+### A rerun of tailscale__tailscale-19847 (agent never ran in the main batch: DNS outage)
+2026-12-12 09:45:01 UTC  batch plan=A:1 tasks=1 split=heldout parallel=1 task_parallel=1 max_usd=1.0
+2026-12-12 09:45:01 UTC  task 1/1 tailscale__tailscale-19847: Ax1
+2026-12-12 09:45:01 UTC  heldout-A-tailscale__tailscale-19847: 0/1 trials count; running 1 more as heldout-A-tailscale__tailscale-19847-fill1
+2026-12-12 10:40:01 UTC  done heldout-A-tailscale__tailscale-19847-fill1: exit 0, rewards ['1.0'] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-12 10:40:01 UTC  could not remove docker.io/swerebenchv2/tailscale__tailscale-19847:v0.3.0@sha256:10b96c921b4950f77ac323421c4937b02d0736cf7f50ca353b7213f5a0d97b40: Error response from daemon: No such image: swerebenchv2/tailscale__tailscale-19847:v0.3.0@sha256:10b96c921b4950f77ac323421c4937b02d0736cf7f50ca353b7213f5a0d97b40
+2026-12-12 10:40:01 UTC  batch finished, cost $0.0000

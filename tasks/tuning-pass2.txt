@@ -1,0 +1,7 @@
+# Best-selection pass (2026-12-11, plugin 2.1.0): first six tasks of tasks/tuning.txt in file order
+a2aproject__a2a-python-682_interface
+harumiweb__exstruct-113
+huggingface__trl-5135
+holoviz__holoviews-6783
+careamics__careamics-688
+scrapy__scrapy-7255

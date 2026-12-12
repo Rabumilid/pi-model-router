@@ -1,0 +1,16 @@
+{
+  "fail_to_pass": {
+    "tests/client/test_base_client.py::test_transport_async_context_manager": "PASSED",
+    "tests/client/test_base_client.py::test_transport_async_context_manager_on_exception": "PASSED"
+  },
+  "pass_to_pass": {
+    "tests/client/test_base_client.py::test_send_message_streaming": "PASSED",
+    "tests/client/test_base_client.py::test_send_message_non_streaming": "PASSED",
+    "tests/client/test_base_client.py::test_send_message_non_streaming_agent_capability_false": "PASSED",
+    "tests/client/test_base_client.py::test_send_message_callsite_config_overrides_non_streaming": "PASSED",
+    "tests/client/test_base_client.py::test_send_message_callsite_config_overrides_streaming": "PASSED"
+  },
+  "fail_to_pass_ok": true,
+  "pass_to_pass_ok": true,
+  "resolved": true
+}

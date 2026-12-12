@@ -1,0 +1,44 @@
+{
+    "schema_version": 1,
+    "id": "d644c5d8-a020-4038-851a-0da577687b8b",
+    "started_at": "2026-12-12T10:48:02.409705",
+    "updated_at": "2026-12-12T11:59:16.708141",
+    "finished_at": "2026-12-12T11:59:16.708141",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 1,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "pi__nvidia/copperline-router__ibragim-badertdinov/swe-rebench-07-2026": {
+                "n_trials": 1,
+                "n_errors": 1,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "kestra-io__kestra-16067__KmDjbyA"
+                        ]
+                    }
+                },
+                "exception_stats": {
+                    "AgentTimeoutError": [
+                        "kestra-io__kestra-16067__KmDjbyA"
+                    ]
+                }
+            }
+        },
+        "n_input_tokens": 1086723,
+        "n_cache_tokens": 952864,
+        "n_output_tokens": 8443,
+        "cost_usd": null
+    }
+}

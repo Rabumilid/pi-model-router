@@ -1,0 +1,34 @@
+{
+    "schema_version": 1,
+    "id": "df3d1587-9252-4852-9e26-17afb2db79c7",
+    "started_at": "2026-12-12T11:59:38.603659",
+    "updated_at": "2026-12-12T12:11:35.358744",
+    "finished_at": "2026-12-12T12:11:35.358744",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 1,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 1,
+        "evals": {
+            "pi__nvidia/moonshotai/kimi-k3.1-pro__ibragim-badertdinov/swe-rebench-07-2026": {
+                "n_trials": 0,
+                "n_errors": 1,
+                "metrics": [],
+                "pass_at_k": {},
+                "reward_stats": {},
+                "exception_stats": {
+                    "NetworkConnectionError": [
+                        "tailscale__tailscale-19847__aNUxTQ8"
+                    ]
+                }
+            }
+        },
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null
+    }
+}

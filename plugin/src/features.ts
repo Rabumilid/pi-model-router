@@ -3,6 +3,7 @@
 // last changed), so one burst of trouble triggers one step, not one per call.
 
 import type { SessionFeatures } from "./types.ts";
+import { POOL_PRICES } from "./prices.ts";
 
 // Minimal message shapes (structurally compatible with @earendil-works/pi-ai).
 export interface Usage { input: number; output: number; cacheRead: number; cacheWrite: number; cost?: { total?: number } }
@@ -84,6 +85,17 @@ export function parseTestRun(command: string, output: string, isError: boolean):
 
 export interface FeatureOptions { anchorCall: number; now: number }
 
+/** What one call cost at the pool's REFERENCE prices (prices.ts), for the cost ceiling. Pi's own
+ * usage.cost comes from its catalog, which prices free-tier access at $0, so on the NVIDIA pool the
+ * ceiling never saw any spend (FAILURES.md F-08). A model with no reference price falls back to Pi's. */
+export function referenceCost(m: Msg): number {
+	const u = m.usage;
+	if (!u) return 0;
+	const p = m.provider && m.model ? POOL_PRICES[`${m.provider}/${m.model}`] : undefined;
+	if (!p) return u.cost?.total ?? 0;
+	return ((u.input ?? 0) * p.input + (u.cacheRead ?? 0) * p.cacheRead + (u.cacheWrite ?? 0) * (p.cacheWrite || p.input) + (u.output ?? 0) * p.output) / 1e6;
+}
+
 export function computeFeatures(messages: readonly Msg[], opts: FeatureOptions): SessionFeatures {
 	const task = taskTextOf(messages);
 	const lower = task.toLowerCase();
@@ -130,7 +142,7 @@ export function computeFeatures(messages: readonly Msg[], opts: FeatureOptions):
 			lastAssistant = m;
 			tokensAfterLast = 0;
 			if (m.usage) {
-				spent += m.usage.cost?.total ?? 0;
+				spent += referenceCost(m);
 				outputs.push(m.usage.output);
 			}
 			if (typeof m.durationMs === "number") latencies.push(m.durationMs / 1000);

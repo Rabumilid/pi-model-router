@@ -1,0 +1,41 @@
+{
+  "config": "D",
+  "task_id": "a2aproject__a2a-python-682_inter",
+  "policy_version": "2.2.0",
+  "engine": "rules",
+  "routing": "on",
+  "calls": 9,
+  "failed_calls": 0,
+  "subtasks": 0,
+  "judge_calls": 0,
+  "provider_attempts": {
+    "total": 0,
+    "by_status": {}
+  },
+  "model_switches": 0,
+  "effort_changes": 1,
+  "model_mix": [
+    {
+      "model": "google/gemini-4-hydrogen",
+      "calls": 9,
+      "prompt_tokens": 48768,
+      "output_tokens": 1861,
+      "cost_usd": 0.060386
+    }
+  ],
+  "cost_usd": 0.060386,
+  "cost_split_usd": {
+    "cached_input": 0.001406,
+    "uncached_input": 0.045023,
+    "output": 0.013957,
+    "engine": 0
+  },
+  "cache_hit_rate": 0.3845,
+  "pinned_estimate": {
+    "model": "google/gemini-4-hydrogen",
+    "cost_usd": 0.028938,
+    "label": "ESTIMATE - the same calls and token counts repriced on the pinned model with its cache warm between calls; a pinned run would have taken a different path."
+  },
+  "decide_ms_total": 38,
+  "wall_clock_s": 250
+}

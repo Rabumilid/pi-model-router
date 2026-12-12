@@ -1,0 +1,52 @@
+{
+  "config": "D",
+  "task_id": "scrapy__scrapy-7255",
+  "policy_version": "2.2.0",
+  "engine": "rules",
+  "routing": "on",
+  "calls": 12,
+  "failed_calls": 2,
+  "subtasks": 0,
+  "judge_calls": 0,
+  "provider_attempts": {
+    "total": 12,
+    "by_status": {
+      "200": 10,
+      "429": 1,
+      "503": 1
+    }
+  },
+  "model_switches": 1,
+  "effort_changes": 0,
+  "model_mix": [
+    {
+      "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+      "calls": 10,
+      "prompt_tokens": 92914,
+      "output_tokens": 1304,
+      "cost_usd": 0
+    },
+    {
+      "model": "google/gemini-4-hydrogen",
+      "calls": 2,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0
+    }
+  ],
+  "cost_usd": 0,
+  "cost_split_usd": {
+    "cached_input": 0,
+    "uncached_input": 0,
+    "output": 0,
+    "engine": 0
+  },
+  "cache_hit_rate": 0.4247,
+  "pinned_estimate": {
+    "model": "google/gemini-4-hydrogen",
+    "cost_usd": 0.044423,
+    "label": "ESTIMATE - the same calls and token counts repriced on the pinned model with its cache warm between calls; a pinned run would have taken a different path."
+  },
+  "decide_ms_total": 38,
+  "wall_clock_s": 116
+}

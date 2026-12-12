@@ -1,6 +1,6 @@
 {
   "name": "copperline-router",
-  "version": "2.0.0",
+  "version": "2.3.1",
   "private": true,
   "description": "Pi package manifest for the repository root, so `pi install git:<repo>@<tag>` installs the router. The plugin itself is in plugin/ (see plugin/package.json).",
   "license": "MIT",

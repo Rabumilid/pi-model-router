@@ -1,6 +1,6 @@
 {
   "name": "copperline-router",
-  "version": "2.0.0",
+  "version": "2.3.1",
   "description": "Cache-aware model router for the Pi coding agent: policy separate from decision engines, priced switches, JSONL decision records, /route, receipts and a one-command switch-off.",
   "license": "MIT",
   "type": "module",

@@ -1,0 +1,12 @@
+REBUILT after the run by eval/rebuild_receipts.ts from decisions.jsonl (Harbor stopped Pi at its time limit before the live receipt was written). Prices: plugin 2.3.1.
+Copperline router receipt - kestra-io__kestra-16067
+  routing on | engine rules | policy v2.4.1
+  55 model calls (26 failed), 0 sub-tasks, 0 decision-model calls, 55 provider attempts (200: 29, 429: 21, 503: 5), 1 model switches, 0 effort changes
+  model mix:
+    nvidia/moonshotai/kimi-k3.1-pro      13 calls  $0.0914
+    nvidia/nvidia/nemotron-3-ultra-550b-a55b   42 calls  $0.1575
+  reference cost (ESTIMATE at reference prices; actual spend on free tiers is $0): $0.2489  (cached input $0.0972, uncached input $0.1190, output $0.0327, decision engine $0.0000)
+  cache hit rate: 87.7%
+  pinned to nvidia/moonshotai/kimi-k3.1-pro: ~$0.3902  [ESTIMATE - the same calls and token counts repriced on the pinned model with its cache warm between calls; a pinned run would have taken a different path.]
+  router decision time: 225 ms | task wall clock 2988 s
+  turn routing off: /route off

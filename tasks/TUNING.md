@@ -34,4 +34,27 @@ Note: the tuning tasks are all Python; the held-out window spans Go, Java, Pytho
 
 ## Tuning log
 
-No tuning runs with the current pool yet.
+**2026-12-10, plugin 2.0.0:** A twice and D once on `scrapy__scrapy-7255`. Both A trials failed
+every call (Google 503s, then a DNS error). D failed on its step-up to Hydrogen (FAILURES.md F-01).
+None of these trials is usable.
+
+**2026-12-11, plugin 2.1.0 / policy 2.2.0, Best-selection pass:** D and E once each on the first six
+tasks of this list (`tasks/tuning-pass2.txt`), one job at a time.
+
+| Task | D (rules) | E (llm-judge) |
+|---|---|---|
+| a2aproject__a2a-python-682_interface | **pass**, 9 calls (all Hydrogen), 9.3 min, $0.060 ref. | **pass**, 47 calls (36 Nemotron, 11 Hydrogen) + 37 judge calls, 31.6 min (357 s deciding), $0.109 ref. |
+| harumiweb__exstruct-113 | not run: image build failed (network, F-03) | not run (batch moved on) |
+| huggingface__trl-5135, holoviz__holoviews-6783, careamics__careamics-688 | not run: image pull failed (network, F-03) | same |
+| scrapy__scrapy-7255 | 3 tries, all ended on Hydrogen's daily quota (F-02) | 3 tries, same |
+
+**Choice: Best = D.** Both engines passed the only task they both finished. D took 3.4x less wall
+clock and 1.8x less reference cost, makes no extra model calls (E made 37 judge calls on Nemotron,
+which share NVIDIA's rate limit with the agent), and is deterministic. This is a speed and cost
+choice on one task, not evidence that D routes better (KNOWN_GAPS.md).
+
+**After the choice (2026-12-12):** the strong tier changed from Gemini 4 Hydrogen to Kimi K3.1 Pro on
+NVIDIA before any held-out A or Best trial (policy 2.4.0, FAILURES.md F-06), then policy 2.4.1 changed
+how a 429 is handled (F-07). The engine choice (D over E) rests on decision time and judge calls, which
+do not depend on the strong model, so it was kept. No tuning was redone on the new pool, and the tuning
+numbers above are for the Hydrogen pool only.

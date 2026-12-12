@@ -1,0 +1,390 @@
+Replay of policy 2.4.1-503stay (eval/replay/policies/2.4.1-503stay.yaml) over heldout runs of D.
+
+| Config | Task | Trial | Reward | Recorded under | Decisions | Changed | First change (call) | Rule text differs | Switches rec → replay | Refusals rec / avoided | Calls onto / off cheap | Advice missing | Paid | Modelled rec → replay |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| D | ArcadeData__arcadedb-4411 | j4fnzWZ | 0 | plugin 2.3.0, policy 2.4.1 | 40 | 13 | 8 | 1 | 1 → 0 | 27 / 5 | 0 / 13 | 0 | $0.0000 | $0.1343 → $0.2800 |
+| D | Gentleman-Programming__gentle-ai-595 | dvn6j4m | 1 | plugin 2.3.0, policy 2.4.1 | 123 | 0 | - | 0 | 0 → 0 | 68 / 0 | 0 / 0 | 0 | $0.0000 | $0.0000 → $0.0000 |
+| D | cloudflare__vinext-1574 | 8d8SZAV | 0 | plugin 2.3.0, policy 2.4.1 | 132 | 0 | - | 0 | 0 → 0 | 70 / 0 | 0 / 0 | 0 | $0.0000 | $0.0000 → $0.0000 |
+| D | fallow-rs__fallow-821 | SE7UT5t | 0 | plugin 2.3.0, policy 2.4.1 | 63 | 43 | 3 | 2 | 2 → 0 | 62 / 28 | 0 / 43 | 0 | $0.0000 | $0.1281 → $0.4226 |
+| D | gleam-lang__gleam-5798 | KEJ4YB6 | 0 | plugin 2.3.0, policy 2.4.1 | 130 | 93 | 4 | 2 | 1 → 1 | 91 / 45 | 0 / 93 | 0 | $0.0000 | $0.0090 → $0.9980 |
+| D | intellectronica__ruler-556 | FqsuCuz | 0 | plugin 2.3.0, policy 2.4.1 | 139 | 11 | 63 | 4 | 2 → 2 | 64 / 2 | 0 / 11 | 0 | $0.0000 | $0.1894 → $0.4355 |
+| D | kestra-io__kestra-16067 | KmDjbyA | 0 | plugin 2.3.0, policy 2.4.1 | 43 | 30 | 5 | 3 | 1 → 0 | 26 / 12 | 0 / 30 | 0 | $0.0000 | $0.0711 → $0.3902 |
+| D | marimo-team__marimo-9754 | o7VdPGV | 0 | plugin 2.3.0, policy 2.4.1 | 83 | 50 | 4 | 2 | 2 → 0 | 65 / 25 | 0 / 50 | 0 | $0.0000 | $0.1482 → $0.5308 |
+| D | nesquena__hermes-webui-3069 | vieDFfe | 0 | plugin 2.3.0, policy 2.4.1 | 153 | 0 | - | 0 | 0 → 0 | 69 / 0 | 0 / 0 | 0 | $0.0000 | $0.0000 → $0.0000 |
+| D | tailscale__tailscale-19847 | uXoUUpX | 1 | plugin 2.3.0, policy 2.4.1 | 149 | 0 | - | 0 | 0 → 0 | 68 / 0 | 0 / 0 | 0 | $0.0000 | $0.0000 → $0.0000 |
+
+| Config | Trials replayed | Skipped | Decisions | Changed | Trials with a change | Switches rec → replay | Refusals rec / avoided (s saved) | Calls onto / off cheap | Advice missing | Paid | Modelled rec → replay | Feature fields that differ (points checked) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| D | 10 | 0 | 1055 | 240 | 6 | 9 → 3 | 610 / 117 (211.7) | 0 / 240 | 0 | $0.0000 | $0.6801 → $3.0570 | none (762) |
+
+Decisions that differ (tier/effort, or the rule text):
+
+- D ArcadeData__arcadedb-4411 j4fnzWZ:
+  - call 8 (retry): recorded cheap/medium [provider_error:switch] → replay strong/medium [provider_error:retry_same]
+  - call 9 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 10 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 11 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 11 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 12 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 13 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 13 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 14 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 15 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 15 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 15 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 15 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 16 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 17 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 17 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 17 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same]
+  - call 18 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+- D fallow-rs__fallow-821 SE7UT5t:
+  - call 3 (retry): recorded cheap/medium [provider_error:switch] → replay strong/medium [provider_error:retry_same] — the recorded cheap call was refused (Request timed out.: Connect Timeout Erro); the replay sends it to strong and uses the recorded retry's usage
+  - call 3 (retry): recorded cheap/medium [retry:stay] → replay (no retry) [-] — retry not needed in the replay
+  - call 4 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 4 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 4 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 4 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 4 (retry): recorded cheap/medium [retry:stay] → replay strong/medium [retry:stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 4 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 5 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 5 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 6 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 7 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 8 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 9 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 10 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 10 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 10 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same]
+  - call 11 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 11 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 12 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 13 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 13 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 13 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 13 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 13 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 13 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 13 (retry): recorded cheap/medium [retry:stay] → replay strong/medium [retry:stay] — the recorded cheap call was refused (Request timed out.: Connect Timeout Erro); the replay sends it to strong and uses the recorded retry's usage
+  - call 13 (retry): recorded cheap/medium [retry:stay] → replay (no retry) [-] — retry not needed in the replay
+  - call 13 (retry): recorded cheap/medium [retry:stay] → replay strong/medium [retry:stay] — the recorded cheap call was refused (Connection error.: getaddrinfo EAI_AGAIN); the replay sends it to strong and uses the recorded retry's usage
+  - call 13 (retry): recorded cheap/medium [retry:stay] → replay (no retry) [-] — retry not needed in the replay
+  - call 13 (retry): recorded cheap/medium [retry:stay] → replay strong/medium [retry:stay] — the recorded cheap call was refused (Connection error.: getaddrinfo EAI_AGAIN); the replay sends it to strong and uses the recorded retry's usage
+  - call 13 (retry): recorded cheap/medium [retry:stay] → replay (no retry) [-] — retry not needed in the replay
+  - call 13 (retry): recorded cheap/medium [retry:stay] → replay strong/medium [retry:stay]
+  - call 14 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 15 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 15 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 15 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 15 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 16 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 17 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 17 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 18 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 18 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 18 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same]
+  - call 19 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 19 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 20 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 20 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 20 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 20 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 21 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 21 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 21 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 21 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 22 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 22 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 22 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same]
+  - call 23 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 23 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 23 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 23 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 23 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same]
+  - call 24 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 24 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 25 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 25 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 25 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 25 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 26 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 27 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 28 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 29 (continuation): recorded strong/medium [engine:raise] → replay strong/medium [stay]
+- D gleam-lang__gleam-5798 KEJ4YB6:
+  - call 4 (retry): recorded cheap/medium [provider_error:switch] → replay strong/medium [provider_error:retry_same]
+  - call 5 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 6 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 7 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 8 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 8 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 8 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same]
+  - call 9 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 10 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 11 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 12 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 13 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 13 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 13 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 13 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 14 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 14 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 14 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 14 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 15 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 16 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 17 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 17 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 18 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 19 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 20 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 20 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 21 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 21 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 22 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 22 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 22 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same]
+  - call 23 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 24 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 25 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 25 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 26 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 27 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 28 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 29 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 30 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 30 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 30 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 30 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 31 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 31 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 31 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 31 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 31 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same]
+  - call 32 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 33 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 33 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 33 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 33 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 34 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 34 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 34 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 34 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 34 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same]
+  - call 35 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 36 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 37 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 37 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 38 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 39 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 40 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 41 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 41 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 41 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same]
+  - call 42 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 42 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 42 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 42 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 42 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 42 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 43 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 43 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 43 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 43 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 44 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 44 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 44 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 44 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 44 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same]
+  - call 45 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 45 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 46 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (502 <html>
+<head><title>502 Bad Gateway); the replay sends it to strong and uses the recorded retry's usage
+  - call 46 (retry): recorded cheap/medium [retry:stay] → replay (no retry) [-] — retry not needed in the replay
+  - call 47 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 47 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 47 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 47 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 48 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 48 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 49 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 49 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 50 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 51 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 51 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 51 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same]
+  - call 52 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 52 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 52 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 52 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 52 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 52 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 52 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 52 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 53 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 53 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 53 (retry): recorded cheap/medium [retry:stay] → replay strong/medium [retry:stay] — the recorded cheap call was refused (502 <html>
+<head><title>502 Bad Gateway); the replay sends it to strong and uses the recorded retry's usage
+  - call 53 (retry): recorded cheap/medium [retry:stay] → replay (no retry) [-] — retry not needed in the replay
+  - call 54 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 55 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 56 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 57 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 57 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 58 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 58 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 58 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same]
+  - call 59 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 59 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 59 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same]
+  - call 60 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 60 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 60 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same]
+  - call 61 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 62 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 63 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 64 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 65 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 66 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 67 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 68 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 69 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 70 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 71 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 71 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 72 (continuation): recorded cheap/medium [stay] → replay cheap/medium [step_down:quiet_calls_with_progress]
+- D intellectronica__ruler-556 FqsuCuz:
+  - call 63 (retry): recorded cheap/medium [provider_error:switch] → replay strong/medium [provider_error:retry_same]
+  - call 64 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 65 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 66 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 67 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (Request timed out.: Connect Timeout Erro); the replay sends it to strong and uses the recorded retry's usage
+  - call 67 (retry): recorded cheap/medium [retry:stay] → replay (no retry) [-] — retry not needed in the replay
+  - call 68 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 69 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 70 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 70 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 71 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 72 (continuation): recorded cheap/medium [engine:lower] → replay strong/medium [stay]
+  - call 73 (continuation): recorded cheap/medium [engine:lower] → replay strong/medium [stay]
+  - call 74 (continuation): recorded cheap/medium [stay] → replay cheap/medium [step_down:tests_pass_for_2_calls]
+- D kestra-io__kestra-16067 KmDjbyA:
+  - call 5 (retry): recorded cheap/medium [provider_error:switch] → replay strong/medium [provider_error:retry_same] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 5 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 5 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 5 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 5 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same]
+  - call 6 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 7 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 7 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 8 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 9 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 9 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 9 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same]
+  - call 10 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 11 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 11 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 11 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 11 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 12 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 13 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 14 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 14 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 14 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 14 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 15 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 16 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 16 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 17 (continuation): recorded cheap/medium [stay] → replay strong/medium [step_up:failed_commands_in_a_row:at_top]
+  - call 18 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 19 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 19 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 20 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 21 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 22 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 22 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 23 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 24 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 25 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 26 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 27 (continuation): recorded cheap/medium [stay] → replay strong/medium [step_up:calls_without_progress:at_top] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 27 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 28 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 29 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+- D marimo-team__marimo-9754 o7VdPGV:
+  - call 4 (retry): recorded cheap/medium [provider_error:switch] → replay strong/medium [provider_error:retry_same] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 4 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 5 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 5 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 6 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 6 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 7 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 7 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 7 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same]
+  - call 8 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 9 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 10 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 10 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 10 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 10 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 10 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same]
+  - call 11 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 12 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 12 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 12 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 12 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 12 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same]
+  - call 13 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 14 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 14 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 14 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 14 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 14 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 14 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 15 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 15 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 15 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same]
+  - call 16 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 17 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 18 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 19 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 19 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 20 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 20 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 21 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 21 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 21 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 21 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 21 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same]
+  - call 22 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 22 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 23 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 24 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 24 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 24 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same]
+  - call 25 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 25 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 25 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same]
+  - call 26 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 26 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 26 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 26 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 26 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same]
+  - call 27 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 28 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 29 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 29 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 29 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 29 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 29 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same]
+  - call 30 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 31 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 32 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 33 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 33 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 33 (retry): recorded cheap/medium [provider_error:retry_same] → replay strong/medium [provider_error:retry_same] — the recorded cheap call was refused (429 {"status":429,"title":"Too Many Requ); the replay sends it to strong and uses the recorded retry's usage
+  - call 33 (retry): recorded cheap/medium [provider_error:retry_same] → replay (no retry) [-] — retry not needed in the replay
+  - call 34 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 35 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 36 (continuation): recorded cheap/medium [stay] → replay strong/medium [stay]
+  - call 37 (continuation): recorded strong/medium [step_up:failed_commands_in_a_row] → replay strong/medium [step_up:failed_commands_in_a_row:at_top]

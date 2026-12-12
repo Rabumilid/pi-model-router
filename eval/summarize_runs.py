@@ -6,12 +6,12 @@
 
 Both models run on free tiers, so actual spend is $0. Every cost below is a REFERENCE cost, an
 ESTIMATE at the reference prices in plugin/src/prices.ts (what the same tokens would cost on the
-provider's paid tier). Every cost appears twice, as the brief requires:
-  * as routed: the plugin's receipt (`cost_usd`). For E it includes the llm-judge's calls
-    (`cost_split_usd.engine`); Harbor's own figure counts only Pi's calls;
-  * repriced as if pinned to Gemini 4 Hydrogen: the receipt's `pinned_estimate`. It reprices the
-    same calls and token counts; a run pinned to Hydrogen would have taken a different path. For
-    runs already on Hydrogen (A) the two figures match.
+provider's paid tier). Each is recomputed from the provider-reported tokens in the decision records,
+not taken from Pi's `usage.cost` or plugin 2.3.0's receipts, which priced free models at $0 (F-08):
+  * as run: every call at its own model's reference price, plus an llm-judge's calls from the
+    receipt (`cost_split_usd.engine`) where there is one;
+  * repriced as if pinned to configuration A's model (Hydrogen for tuning, Kimi K3.1 Pro for
+    held-out): the same calls and token counts; a pinned run would have taken a different path.
 A third figure, standalone, prices each trial as if no other trial had warmed the provider's
 cache. Gemini's implicit cache can serve one request's prefix to a later request with the same
 prefix, so trials of one task that start close together may read each other's system prompt and
@@ -46,14 +46,17 @@ JOB = re.compile(r"^(tuning|heldout)-([A-Z][0-9]?)-(.+)$")
 ACCOUNT_REFUSAL = re.compile(r"enforced_spend_limit_reached|usage limits|credit balance|billing_error|"
                              r"insufficient_balance|insufficient credit|payment required|402", re.I)
 # Reference USD per million tokens, the same figures as plugin/src/prices.ts POOL_PRICES (keep in
-# step by hand). "cacheWrite" here is the rate for uncached prompt tokens: Gemini has no
-# cache-write surcharge, so it equals input. Nemotron's reference price is not set yet
-# ([TODO-ME] in prices.ts), so it is left out and its tokens count as $0.
+# step by hand; eval/make_results.py has the same table). "cacheWrite" here is the rate for uncached
+# prompt tokens: none of these providers publishes a cache-write surcharge, so it equals input.
 PRICES = {
     "google/gemini-4-hydrogen": [(0, {"input": 1.5, "output": 7.5, "cacheRead": 0.075, "cacheWrite": 1.5})],
+    "nvidia/moonshotai/kimi-k3.1-pro": [(0, {"input": 2.0, "output": 10.0, "cacheRead": 0.2, "cacheWrite": 2.0})],
+    "nvidia/nvidia/nemotron-3-ultra-550b-a55b": [(0, {"input": 0.5, "output": 2.2, "cacheRead": 0.1, "cacheWrite": 0.5})],
 }
-PINNED_MODEL = "google/gemini-4-hydrogen"
-PINNED = PRICES[PINNED_MODEL][0][1]
+# Configuration A's model, for the "cost if pinned" estimate: Hydrogen in the tuning runs (policy
+# 2.2.0/2.3.0), Kimi K3.1 Pro in the held-out runs (policy 2.4.x). Set in main() from --split.
+PINNED_BY_SPLIT = {"tuning": "google/gemini-4-hydrogen", "heldout": "nvidia/moonshotai/kimi-k3.1-pro", None: "nvidia/moonshotai/kimi-k3.1-pro"}
+PINNED = PRICES[PINNED_BY_SPLIT[None]][0][1]
 # Gemini's implicit cache: best-effort lifetime up to 24 h, no guarantee (Gemini caching docs, read
 # 2026-12-10). Used only as the window for cross-trial reads, an upper bound.
 CACHE_TTL_S = 24 * 3600
@@ -112,6 +115,37 @@ def cross_trial_reads(records: list[dict]) -> tuple[int, float]:
     return tokens, extra
 
 
+def rate_for(model: str, prompt: int) -> dict | None:
+    rate = None
+    for above, r in PRICES.get(model, []):
+        if prompt > above:
+            rate = r
+    if rate is None and PRICES.get(model):
+        rate = PRICES[model][0][1]
+    return rate
+
+
+def price_records(records: list[dict]) -> tuple[float, float, dict]:
+    """Reference cost of the calls in the decision records, at PRICES: (as run, pinned to A's model,
+    split). Pi's own usage.cost is $0 on free tiers, and plugin 2.3.0's receipts summed it (F-08),
+    so the figures are recomputed here from the provider-reported tokens."""
+    paid = pinned = 0.0
+    split = {"cached_input": 0.0, "uncached_input": 0.0, "output": 0.0, "engine": 0.0}
+    for r in records:
+        a = r.get("actual") or {}
+        if not a:
+            continue
+        model = f"{a.get('provider')}/{a.get('model')}"
+        inp, cr, cw, out = (a.get("input") or 0), (a.get("cacheRead") or 0), (a.get("cacheWrite") or 0), (a.get("output") or 0)
+        rate = rate_for(model, inp + cr + cw)
+        if rate:
+            c, u, o = cr * rate["cacheRead"] / 1e6, (inp * rate["input"] + cw * rate["cacheWrite"]) / 1e6, out * rate["output"] / 1e6
+            split["cached_input"] += c; split["uncached_input"] += u; split["output"] += o
+            paid += c + u + o
+        pinned += (inp * PINNED["input"] + cr * PINNED["cacheRead"] + cw * PINNED["cacheWrite"] + out * PINNED["output"]) / 1e6
+    return paid, pinned, split
+
+
 def trial_row(job: str, cfg: str, tdir: Path) -> dict:
     res = load(tdir / "result.json") or {}
     rewards = (res.get("verifier_result") or {}).get("rewards") or {}
@@ -145,9 +179,10 @@ def trial_row(job: str, cfg: str, tdir: Path) -> dict:
     prompt_tokens = cached_tokens = 0
     latencies_ms: list[float] = []
     if rec:
-        paid = rec["cost_usd"]
-        pinned = rec["pinned_estimate"]["cost_usd"]
-        split = dict(rec.get("cost_split_usd") or {})
+        paid, pinned, split = price_records(records)
+        engine = float((rec.get("cost_split_usd") or {}).get("engine") or 0.0)
+        split["engine"] = engine
+        paid += engine
         for r in records:
             a = r.get("actual") or {}
             if not a:
@@ -160,17 +195,13 @@ def trial_row(job: str, cfg: str, tdir: Path) -> dict:
         # The plugin ran but wrote no receipt: Harbor's time limit stopped Pi before its session
         # ended (the receipt is written at the end). Rebuild the receipt's figures from the records.
         # An llm-judge's own calls are not in the records, so for E this misses the engine's cost.
-        paid = sum(((r.get("actual") or {}).get("costUsd") or 0.0) for r in records)
-        pinned = 0.0
-        split = {"cached_input": 0.0, "uncached_input": 0.0, "output": 0.0, "engine": 0.0}
+        paid, pinned, split = price_records(records)
         for r in records:
             a = r.get("actual") or {}
             if not a:
                 continue
             prompt_tokens += (a.get("input") or 0) + (a.get("cacheRead") or 0) + (a.get("cacheWrite") or 0)
             cached_tokens += a.get("cacheRead") or 0
-            pinned += ((a.get("input") or 0) * PINNED["input"] + (a.get("cacheRead") or 0) * PINNED["cacheRead"]
-                       + (a.get("cacheWrite") or 0) * PINNED["cacheWrite"] + (a.get("output") or 0) * PINNED["output"]) / 1e6
             if a.get("stopReason") != "error" and a.get("durationMs") is not None:
                 latencies_ms.append(float(a["durationMs"]))
         acts = [r for r in records if r.get("actual")]
@@ -214,6 +245,8 @@ def main() -> int:
     ap.add_argument("--split", default=None, choices=["tuning", "heldout"])
     ap.add_argument("--json", default=None, help="also write the rows to this file")
     a = ap.parse_args()
+    global PINNED
+    PINNED = PRICES[PINNED_BY_SPLIT[a.split]][0][1]
 
     rows = []
     for jdir in sorted((REPO / "runs").iterdir()):
@@ -230,7 +263,7 @@ def main() -> int:
             rows.append(trial_row(jdir.name, m.group(2), tdir))
 
     print("Reference costs: ESTIMATES at the reference prices in plugin/src/prices.ts; actual spend on the free tiers is $0.\n")
-    print("| Config | Task | Trial | Reward | Reference cost ($, ESTIMATE) | Standalone ($, ESTIMATE) | Pinned to Hydrogen ($, ESTIMATE) | Cache read from other trials (tokens, upper bound) | Calls (failed) | Switches | Model mix | Flags |")
+    print("| Config | Task | Trial | Reward | Reference cost ($, ESTIMATE) | Standalone ($, ESTIMATE) | Pinned to A's model ($, ESTIMATE) | Cache read from other trials (tokens, upper bound) | Calls (failed) | Switches | Model mix | Flags |")
     print("|---|---|---|---|---|---|---|---|---|---|---|---|")
     for r in rows:
         flags = "; ".join(x for x in ["NOT COUNTED: agent never ran" if not r["agent_ran"] else "",
@@ -272,7 +305,7 @@ def main() -> int:
         return "-" if x is None or x != x else f"{x:.4f}"
 
     print()
-    print("| Config | Trials | Scored | Passed | Pass rate | Reference cost, total ($, ESTIMATE) | Per scored trial ($, ESTIMATE) | Per pass ($, ESTIMATE) | Standalone, total ($, ESTIMATE) | Pinned to Hydrogen, total ($, ESTIMATE) | Not counted (ended on error, or agent never ran) | Model switches |")
+    print("| Config | Trials | Scored | Passed | Pass rate | Reference cost, total ($, ESTIMATE) | Per scored trial ($, ESTIMATE) | Per pass ($, ESTIMATE) | Standalone, total ($, ESTIMATE) | Pinned to A's model, total ($, ESTIMATE) | Not counted (ended on error, or agent never ran) | Model switches |")
     print("|---|---|---|---|---|---|---|---|---|---|---|---|")
     for cfg in sorted(agg):
         g = agg[cfg]

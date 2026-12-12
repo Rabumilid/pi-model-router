@@ -1,6 +1,6 @@
 #!/bin/sh
 # Live smoke test of the router plugin inside copperline-pi-sandbox, on the pool's models
-# (both on free tiers): needs GEMINI_API_KEY and NVIDIA_API_KEY in the container.
+# (both on free tiers). Policy 2.4.x: both tiers on NVIDIA, so only NVIDIA_API_KEY is needed and the router is listed under nvidia/ (ROUTER_PROVIDER=google for the 2.3.0 Gemini pool).
 #   SMOKE_CASE=billing|plain   ENGINE=rules|llm   ROUTER=on|off
 # Output: /out/<case>-<engine>-<router>/{trace/,pi-output.jsonl,pi-stderr.txt}
 # Both models are in Pi 1.8.0's own catalog, so no models.json is installed.
@@ -52,7 +52,7 @@ export COPPERLINE_POLICY=/opt/copperline-router/policy/routing-policy.yaml COPPE
   COPPERLINE_ENGINE="$ENGINE" COPPERLINE_ROUTER="$ROUTER" COPPERLINE_CONFIG="smoke-$ENGINE-$ROUTER" COPPERLINE_TASK_ID="smoke-$CASE"
 # The judge model comes from the policy (judge_tier); set JUDGE to override it.
 if [ -n "${JUDGE:-}" ]; then export COPPERLINE_JUDGE_MODEL="$JUDGE"; fi
-if [ "$ROUTER" = on ]; then SEL="--provider google --model copperline-router"; else SEL="--provider nvidia --model nvidia/nemotron-3-ultra-550b-a55b"; fi
+if [ "$ROUTER" = on ]; then SEL="--provider ${ROUTER_PROVIDER:-nvidia} --model copperline-router"; else SEL="--provider nvidia --model nvidia/nemotron-3-ultra-550b-a55b"; fi
 pi --print --mode json --no-session $SEL -e /opt/copperline-router/plugin/src/index.ts "$TASK" > "$OUT/pi-output.jsonl" 2> "$OUT/pi-stderr.txt" || echo "pi exit $?"
 python3 -m unittest -q > "$OUT/final-tests.txt" 2>&1 && echo "TESTS PASS" || echo "TESTS FAIL"
 git diff > "$OUT/final.diff"

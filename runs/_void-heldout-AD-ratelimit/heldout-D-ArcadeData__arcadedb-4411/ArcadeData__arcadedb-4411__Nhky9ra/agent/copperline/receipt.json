@@ -1,0 +1,52 @@
+{
+  "config": "D",
+  "task_id": "ArcadeData__arcadedb-4411",
+  "policy_version": "2.4.0",
+  "engine": "rules",
+  "routing": "on",
+  "calls": 57,
+  "failed_calls": 39,
+  "subtasks": 0,
+  "judge_calls": 0,
+  "provider_attempts": {
+    "total": 57,
+    "by_status": {
+      "200": 18,
+      "429": 38,
+      "503": 1
+    }
+  },
+  "model_switches": 1,
+  "effort_changes": 0,
+  "model_mix": [
+    {
+      "model": "nvidia/moonshotai/kimi-k3.1-pro",
+      "calls": 2,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0
+    },
+    {
+      "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+      "calls": 55,
+      "prompt_tokens": 247907,
+      "output_tokens": 2448,
+      "cost_usd": 0
+    }
+  ],
+  "cost_usd": 0,
+  "cost_split_usd": {
+    "cached_input": 0,
+    "uncached_input": 0,
+    "output": 0,
+    "engine": 0
+  },
+  "cache_hit_rate": 0.7074,
+  "pinned_estimate": {
+    "model": "nvidia/moonshotai/kimi-k3.1-pro",
+    "cost_usd": 0.109818,
+    "label": "ESTIMATE - the same calls and token counts repriced on the pinned model with its cache warm between calls; a pinned run would have taken a different path."
+  },
+  "decide_ms_total": 83,
+  "wall_clock_s": 892
+}

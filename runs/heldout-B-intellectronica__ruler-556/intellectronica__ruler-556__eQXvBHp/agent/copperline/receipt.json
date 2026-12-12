@@ -1,0 +1,44 @@
+{
+  "config": "B",
+  "task_id": "intellectronica__ruler-556",
+  "policy_version": "2.4.1",
+  "engine": "rules",
+  "routing": "off",
+  "calls": 83,
+  "failed_calls": 31,
+  "subtasks": 0,
+  "judge_calls": 0,
+  "provider_attempts": {
+    "total": 83,
+    "by_status": {
+      "200": 52,
+      "429": 31
+    }
+  },
+  "model_switches": 0,
+  "effort_changes": 0,
+  "model_mix": [
+    {
+      "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+      "calls": 83,
+      "prompt_tokens": 2281462,
+      "output_tokens": 14310,
+      "cost_usd": 0
+    }
+  ],
+  "cost_usd": 0,
+  "cost_split_usd": {
+    "cached_input": 0,
+    "uncached_input": 0,
+    "output": 0,
+    "engine": 0
+  },
+  "cache_hit_rate": 0.9089,
+  "pinned_estimate": {
+    "model": "nvidia/moonshotai/kimi-k3.1-pro",
+    "cost_usd": 0.745142,
+    "label": "ESTIMATE - the same calls and token counts repriced on the pinned model with its cache warm between calls; a pinned run would have taken a different path."
+  },
+  "decide_ms_total": 230,
+  "wall_clock_s": 2066
+}

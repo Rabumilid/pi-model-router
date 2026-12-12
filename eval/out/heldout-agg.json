@@ -1,0 +1,202 @@
+{
+ "summary": {
+  "A": {
+   "passed": 4,
+   "of": 10,
+   "cached": 0.8260096,
+   "uncached": 1.845464,
+   "output": 0.59353,
+   "cache_hit": 0.8173813227569774,
+   "lat_p50": 34.166,
+   "wall_median_min": 50.00023168333333,
+   "switches": 0
+  },
+  "B": {
+   "passed": 5,
+   "of": 10,
+   "cached": 4.9157792,
+   "uncached": 1.3495175,
+   "output": 0.42958080000000004,
+   "cache_hit": 0.9479521760943839,
+   "lat_p50": 5.234,
+   "wall_median_min": 45.29957329166667,
+   "switches": 0
+  },
+  "D": {
+   "passed": 2,
+   "of": 10,
+   "cached": 2.4971584,
+   "uncached": 1.6608260000000001,
+   "output": 0.379073,
+   "cache_hit": 0.9195281311441844,
+   "lat_p50": 5.293,
+   "wall_median_min": 50.000213099999996,
+   "switches": 9
+  }
+ },
+ "agg": {
+  "A": {
+   "scored": 10,
+   "passed": 4,
+   "cost": 3.2650036,
+   "tokens": 5052780,
+   "refused": 362,
+   "tasks_scored": [
+    "Gentleman-Programming__gentle-ai-595",
+    "tailscale__tailscale-19847",
+    "kestra-io__kestra-16067",
+    "ArcadeData__arcadedb-4411",
+    "marimo-team__marimo-9754",
+    "nesquena__hermes-webui-3069",
+    "fallow-rs__fallow-821",
+    "gleam-lang__gleam-5798",
+    "cloudflare__vinext-1574",
+    "intellectronica__ruler-556"
+   ],
+   "tasks_passed": [
+    "Gentleman-Programming__gentle-ai-595",
+    "tailscale__tailscale-19847",
+    "ArcadeData__arcadedb-4411",
+    "intellectronica__ruler-556"
+   ]
+  },
+  "B": {
+   "scored": 10,
+   "passed": 5,
+   "cost": 6.6948775000000005,
+   "tokens": 51856827,
+   "refused": 435,
+   "tasks_scored": [
+    "Gentleman-Programming__gentle-ai-595",
+    "tailscale__tailscale-19847",
+    "kestra-io__kestra-16067",
+    "ArcadeData__arcadedb-4411",
+    "marimo-team__marimo-9754",
+    "nesquena__hermes-webui-3069",
+    "fallow-rs__fallow-821",
+    "gleam-lang__gleam-5798",
+    "cloudflare__vinext-1574",
+    "intellectronica__ruler-556"
+   ],
+   "tasks_passed": [
+    "Gentleman-Programming__gentle-ai-595",
+    "tailscale__tailscale-19847",
+    "ArcadeData__arcadedb-4411",
+    "fallow-rs__fallow-821",
+    "intellectronica__ruler-556"
+   ]
+  },
+  "D": {
+   "scored": 10,
+   "passed": 2,
+   "cost": 4.5370574,
+   "tokens": 26646641,
+   "refused": 610,
+   "tasks_scored": [
+    "Gentleman-Programming__gentle-ai-595",
+    "tailscale__tailscale-19847",
+    "kestra-io__kestra-16067",
+    "ArcadeData__arcadedb-4411",
+    "marimo-team__marimo-9754",
+    "nesquena__hermes-webui-3069",
+    "fallow-rs__fallow-821",
+    "gleam-lang__gleam-5798",
+    "cloudflare__vinext-1574",
+    "intellectronica__ruler-556"
+   ],
+   "tasks_passed": [
+    "Gentleman-Programming__gentle-ai-595",
+    "tailscale__tailscale-19847"
+   ]
+  }
+ },
+ "paired_tasks": [
+  "Gentleman-Programming__gentle-ai-595",
+  "tailscale__tailscale-19847",
+  "kestra-io__kestra-16067",
+  "ArcadeData__arcadedb-4411",
+  "marimo-team__marimo-9754",
+  "nesquena__hermes-webui-3069",
+  "fallow-rs__fallow-821",
+  "gleam-lang__gleam-5798",
+  "cloudflare__vinext-1574",
+  "intellectronica__ruler-556"
+ ],
+ "paired": {
+  "A": {
+   "tasks": [
+    "Gentleman-Programming__gentle-ai-595",
+    "tailscale__tailscale-19847",
+    "kestra-io__kestra-16067",
+    "ArcadeData__arcadedb-4411",
+    "marimo-team__marimo-9754",
+    "nesquena__hermes-webui-3069",
+    "fallow-rs__fallow-821",
+    "gleam-lang__gleam-5798",
+    "cloudflare__vinext-1574",
+    "intellectronica__ruler-556"
+   ],
+   "d_pass": -2,
+   "d_cost": 1.2720538,
+   "only_best": [],
+   "only_other": [
+    "ArcadeData__arcadedb-4411",
+    "intellectronica__ruler-556"
+   ]
+  },
+  "B": {
+   "tasks": [
+    "Gentleman-Programming__gentle-ai-595",
+    "tailscale__tailscale-19847",
+    "kestra-io__kestra-16067",
+    "ArcadeData__arcadedb-4411",
+    "marimo-team__marimo-9754",
+    "nesquena__hermes-webui-3069",
+    "fallow-rs__fallow-821",
+    "gleam-lang__gleam-5798",
+    "cloudflare__vinext-1574",
+    "intellectronica__ruler-556"
+   ],
+   "d_pass": -3,
+   "d_cost": -2.1578201,
+   "only_best": [],
+   "only_other": [
+    "ArcadeData__arcadedb-4411",
+    "fallow-rs__fallow-821",
+    "intellectronica__ruler-556"
+   ]
+  }
+ },
+ "cache_latency": {
+  "A:nvidia/moonshotai/kimi-k3.1-pro": {
+   "calls": 140,
+   "cache_hit": 0.8173813227569774,
+   "lat_p50": 34.166,
+   "lat_p90": 80.006
+  },
+  "B:nvidia/nvidia/nemotron-3-ultra-550b-a55b": {
+   "calls": 851,
+   "cache_hit": 0.9479521760943839,
+   "lat_p50": 5.234,
+   "lat_p90": 13.386
+  },
+  "D:nvidia/moonshotai/kimi-k3.1-pro": {
+   "calls": 31,
+   "cache_hit": 0.5445626478913121,
+   "lat_p50": 27.302,
+   "lat_p90": 63.697
+  },
+  "D:nvidia/nvidia/nemotron-3-ultra-550b-a55b": {
+   "calls": 531,
+   "cache_hit": 0.9320589565755892,
+   "lat_p50": 5.013,
+   "lat_p90": 16.064
+  },
+  "D:all": {
+   "calls": 562,
+   "cache_hit": 0.9195281311441844,
+   "lat_p50": 5.293,
+   "lat_p90": 22.451
+  }
+ }
+}

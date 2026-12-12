@@ -3,18 +3,23 @@ import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
-import { decide, loadPolicy, matchFloor, stepDown, stepUp, validatePolicy } from "../src/policy.ts";
+import { decide, lastingRefusal, loadPolicy, matchFloor, stepDown, stepUp, validatePolicy } from "../src/policy.ts";
 import { estimateSwitch } from "../src/switchcost.ts";
 import { computeFeatures, parseTestRun, type Msg } from "../src/features.ts";
 import { RulesEngine } from "../src/engines/rules.ts";
 import { LlmJudgeEngine, parseJudge } from "../src/engines/llm.ts";
-import { POOL_PRICES, priceFromCatalog, priceUsage } from "../src/prices.ts";
+import { NO_CACHE_ASSUMED, POOL_PRICES, priceFromCatalog, priceUsage } from "../src/prices.ts";
 import { buildReceipt } from "../src/receipt.ts";
 import { initialState, type Choice, type Price, type SessionFeatures } from "../src/types.ts";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const policy = loadPolicy(join(here, "..", "..", "policy", "routing-policy.yaml"));
+// Policy 2.4.0: neither model in the pool takes an effort parameter (Pi 1.8.0's catalog), so the
+// effort mechanism is tested on a copy whose strong tier honours effort, as Hydrogen's did to 2.3.0.
+const effortPolicy = structuredClone(policy);
+effortPolicy.tiers.strong.effort_has_effect = true;
 const HYDROGEN = "google/gemini-4-hydrogen";
+const KIMI = "nvidia/moonshotai/kimi-k3.1-pro";
 const NEMOTRON = "nvidia/nvidia/nemotron-3-ultra-550b-a55b";
 const price = (k: string): Price => priceFromCatalog(undefined, k);
 const pooled = (k: string) => (POOL_PRICES[k] ? price(k) : null);
@@ -38,11 +43,11 @@ const estimator = (f: SessionFeatures, compacted = false) => (from: Choice | nul
 const cheapAdvice = (confidence = 0.99) => ({ engine: "test", tier: "cheap" as const, effort: "low" as const, confidence, rationale: "injected", latencyMs: 0, costUsd: 0 });
 
 test("policy file loads and validates", () => {
-	assert.equal(policy.version, "2.2.0");
+	assert.equal(policy.version, "2.4.1");
 	assert.equal(policy.tiers.cheap.model, NEMOTRON);
-	assert.equal(policy.tiers.strong.model, HYDROGEN);
+	assert.equal(policy.tiers.strong.model, KIMI);
 	assert.deepEqual(Object.keys(policy.tiers).sort(), ["cheap", "strong"]);
-	assert.equal(policy.pinned_model, HYDROGEN);
+	assert.equal(policy.pinned_model, KIMI);
 	assert.equal(policy.judge_tier, "cheap");
 	assert.equal(policy.direct_requests_tier, "strong");
 	assert.throws(() => validatePolicy({ version: 1 }), /version/);
@@ -91,10 +96,10 @@ test("cost ceiling cannot break a floor", () => {
 
 test("step-up raises effort first where effort works, then the model", () => {
 	// strong (Gemini 4 Hydrogen) takes an effort parameter: effort first.
-	assert.deepEqual(stepUp(policy, { tier: "strong", effort: "medium" }), { tier: "strong", effort: "high" });
-	assert.equal(stepUp(policy, { tier: "strong", effort: "high" }), null);
-	assert.deepEqual(stepDown(policy, { tier: "strong", effort: "high" }), { tier: "strong", effort: "medium" });
-	assert.deepEqual(stepDown(policy, { tier: "strong", effort: "medium" }), { tier: "cheap", effort: "medium" });
+	assert.deepEqual(stepUp(effortPolicy, { tier: "strong", effort: "medium" }), { tier: "strong", effort: "high" });
+	assert.equal(stepUp(effortPolicy, { tier: "strong", effort: "high" }), null);
+	assert.deepEqual(stepDown(effortPolicy, { tier: "strong", effort: "high" }), { tier: "strong", effort: "medium" });
+	assert.deepEqual(stepDown(effortPolicy, { tier: "strong", effort: "medium" }), { tier: "cheap", effort: "medium" });
 });
 
 test("policy 2.2.0: no effort steps on a tier whose model takes no effort (cheap, Nemotron)", () => {
@@ -238,7 +243,7 @@ test("receipt totals and pinned estimate", () => {
 		plugin_version: "1", policy_version: "1.0.0", level: "session", call_index: i, reason: "continuation", mode: "routed",
 		engine: { name: "rules", consulted: false, inputs: {}, output: null }, policy: { rule: "stay", because: "", floor: null, blocked_by: null, proposed: null },
 		previous: null, chosen: { tier: "cheap", effort: "medium", model }, switched_model: i === 2, changed_effort: false, estimate: null, alternatives: [], decide_ms: 1,
-		actual: { provider: model.split("/")[0]!, model: model.split("/")[1]!, input: 0, cacheRead: cr, cacheWrite: cw, output: out, costUsd: cost, durationMs: 1000, stopReason: "stop", thinkingLevel: "medium" },
+		actual: { provider: model.split("/")[0]!, model: model.split("/").slice(1).join("/"), input: 0, cacheRead: cr, cacheWrite: cw, output: out, costUsd: cost, durationMs: 1000, stopReason: "stop", thinkingLevel: "medium" },
 		estimate_check: null, outcome: null,
 	}) as never;
 	const recs = [mk(1, HYDROGEN, 0, 10000, 500, 0.03), mk(2, NEMOTRON, 0, 11000, 500, 0.01), mk(3, NEMOTRON, 11000, 1000, 500, 0.003)];
@@ -246,7 +251,12 @@ test("receipt totals and pinned estimate", () => {
 	assert.equal(r.calls, 3);
 	assert.equal(r.model_switches, 1);
 	assert.equal(r.model_mix.length, 2);
-	assert.ok(Math.abs(r.cost_usd - 0.043) < 1e-9);
+	// Plugin 2.3.1 (F-08): the total is the reference cost, equal to its split, not Pi's catalog cost
+	// (0.043 here). Hydrogen 10k written at $1.50 + 500 out at $7.50; Nemotron 11k written at $0.50 +
+	// 500 out at $2.20; Nemotron 11k read at $0.10 + 1k written + 500 out.
+	const split = r.cost_split_usd;
+	assert.ok(Math.abs(r.cost_usd - (split.cached_input + split.uncached_input + split.output + split.engine)) < 1e-6);
+	assert.ok(Math.abs(r.cost_usd - 0.02805) < 1e-6);
 	assert.ok(r.cache_hit_rate > 0.3 && r.cache_hit_rate < 0.4);
 	assert.ok(r.pinned_estimate.cost_usd > 0);
 	assert.match(r.pinned_estimate.label, /ESTIMATE/);
@@ -271,25 +281,28 @@ test("provider refusal on retry: daily free quota moves up and the tier is avoid
 });
 
 test("429 that clears: one retry on the same model, then switch; the tier is not banned", () => {
+	// A pool split across providers (as to 2.4.0): one same-model retry on 429, then switch.
+	const xpPolicy = structuredClone(policy);
+	xpPolicy.provider_errors.same_model_retries["429"] = 1;
 	const f = features({ calls: 3 });
 	const err = `429: {"message":"Provider returned error","code":429,"metadata":{"raw":"temporarily rate-limited upstream"}}`;
-	const d1 = decide(policy, { reason: "retry", level: "session", previous: { tier: "cheap", effort: "medium" }, advice: null, features: f, state: initialState(), estimate: estimator(f), providerError: err });
+	const d1 = decide(xpPolicy, { reason: "retry", level: "session", previous: { tier: "cheap", effort: "medium" }, advice: null, features: f, state: initialState(), estimate: estimator(f), providerError: err });
 	assert.equal(d1.choice.tier, "cheap");
 	assert.equal(d1.rule, "provider_error:retry_same");
 	const st = { ...initialState(), ...d1.stateUpdate };
-	const d2 = decide(policy, { reason: "retry", level: "session", previous: d1.choice, advice: null, features: f, state: st, estimate: estimator(f), providerError: err });
+	const d2 = decide(xpPolicy, { reason: "retry", level: "session", previous: d1.choice, advice: null, features: f, state: st, estimate: estimator(f), providerError: err });
 	assert.equal(d2.choice.tier, "strong");
 	assert.equal(d2.rule, "provider_error:switch");
 	assert.equal(d2.stateUpdate.unavailableTiers, undefined);
 });
 
-test("NVIDIA's rate-limit refusal moves up and avoids the tier for the task (policy 1.5.0)", () => {
+test("NVIDIA's per-minute 429 stays on the same model and avoids no tier (policy 2.4.1: one shared account)", () => {
 	const f = features({ calls: 3 });
 	const nvidia = `429 {"status":429,"title":"Too Many Requests"}`;
 	const d = decide(policy, { reason: "retry", level: "session", previous: { tier: "cheap", effort: "medium" }, advice: null, features: f, state: initialState(), estimate: estimator(f), providerError: nvidia });
-	assert.equal(d.choice.tier, "strong");
-	assert.equal(d.rule, "provider_error:switch");
-	assert.deepEqual(d.stateUpdate.unavailableTiers, ["cheap"]);
+	assert.equal(d.choice.tier, "cheap");
+	assert.equal(d.stateUpdate.unavailableTiers, undefined);
+	assert.equal(lastingRefusal(policy, nvidia), null);
 });
 
 test("network error on retry stays on the same model (cache and thinking stay valid)", () => {
@@ -326,7 +339,7 @@ test("a sub-task started after the parent saw a daily refusal skips the refused 
 	assert.equal(d0.choice.tier, "cheap");
 });
 
-test("the first call's new tokens include the system prompt and tool declarations (F-07)", () => {
+test("the first call's new tokens include the system prompt and tool declarations (early-dev fix, before FAILURES.md was restarted)", () => {
 	const tools = [{ name: "bash", description: "Run a shell command", parameters: { type: "object", properties: { command: { type: "string" } } } }];
 	const sys = { role: "system", content: "x".repeat(8000), toolsAdded: tools } as unknown as Msg;
 	const user = { role: "user", content: "fix the bug" } as Msg;
@@ -360,7 +373,7 @@ test("a failed call does not reset the pinned estimate's warm cache (first Harbo
 	assert.equal(withFailed.pinned_estimate.cost_usd, without.pinned_estimate.cost_usd);
 });
 
-test("the judge's answer is read despite a raw newline or a broken string (F-09)", async () => {
+test("the judge's answer is read despite a raw newline or a broken string (early-dev fix, before FAILURES.md was restarted)", async () => {
 	const nl = '{"tier":"cheap","effort":"medium","confidence":0.7,"rationale":"two files,\nordinary fix"}';
 	assert.equal(parseJudge(nl).tier, "cheap");
 	assert.equal(parseJudge(nl).confidence, 0.7);
@@ -377,7 +390,7 @@ test("the judge's answer is read despite a raw newline or a broken string (F-09)
 	assert.equal(advice.costUsd, 0.0003);
 });
 
-test("switching back to a model whose cache is still warm is priced as a cache read (F-10)", () => {
+test("switching back to a model whose cache is still warm is priced as a cache read (early-dev fix, before FAILURES.md was restarted)", () => {
 	const base = { prefixTokens: 20_000, newTokens: 1_000, expectedOutputTokens: 500, secondsSinceLastCall: 30,
 		compactedSinceLastCall: false, from: { price: price(NEMOTRON), effort: "medium" as const }, to: { price: price(HYDROGEN), effort: "medium" as const }, effortChanging: false };
 	const cold = estimateSwitch(base);
@@ -394,7 +407,7 @@ test("switching back to a model whose cache is still warm is priced as a cache r
 	assert.equal(estimateSwitch({ ...base, toWarmTokens: 99_000 }).switchTo!.warmTokens, 18_950);
 });
 
-test("the cost ceiling's move down is not blocked by the no-switch rules (F-11)", () => {
+test("the cost ceiling's move down is not blocked by the no-switch rules (early-dev fix, before FAILURES.md was restarted)", () => {
 	const f = features({ calls: 12, spentUsd: 2.4, lastPromptTokens: 30000, secondsSinceLastCall: 3 });
 	// Three model changes already made, the last one a call ago: max_switches and too_soon would both block.
 	const state = { ...initialState(), modelSwitches: 3, callsAtLastModelSwitch: 11 };
@@ -406,24 +419,24 @@ test("the cost ceiling's move down is not blocked by the no-switch rules (F-11)"
 
 test("latency target: 3 slow calls lower effort on the same model; fast calls or low effort stay", () => {
 	const slow = features({ calls: 8, recentLatenciesSec: [70, 65, 80], lastPromptTokens: 30000, secondsSinceLastCall: 3 });
-	const d = decide(policy, { reason: "continuation", level: "session", previous: { tier: "strong", effort: "high" }, advice: null, features: slow, state: initialState(), estimate: estimator(slow) });
+	const d = decide(effortPolicy, { reason: "continuation", level: "session", previous: { tier: "strong", effort: "high" }, advice: null, features: slow, state: initialState(), estimate: estimator(slow) });
 	assert.equal(policy.latency_target_per_call_seconds, 60);
 	assert.equal(d.rule, "latency_target");
 	assert.deepEqual(d.choice, { tier: "strong", effort: "medium" });
 	// Under the target: stay.
 	const fast = { ...slow, recentLatenciesSec: [20, 30, 25] };
-	const d2 = decide(policy, { reason: "continuation", level: "session", previous: { tier: "strong", effort: "high" }, advice: null, features: fast, state: initialState(), estimate: estimator(fast) });
+	const d2 = decide(effortPolicy, { reason: "continuation", level: "session", previous: { tier: "strong", effort: "high" }, advice: null, features: fast, state: initialState(), estimate: estimator(fast) });
 	assert.deepEqual(d2.choice, { tier: "strong", effort: "high" });
 	assert.notEqual(d2.rule, "latency_target");
 	// Fewer than 3 calls measured: no average yet, stay.
 	const few = { ...slow, recentLatenciesSec: [90, 95] };
-	const d3 = decide(policy, { reason: "continuation", level: "session", previous: { tier: "strong", effort: "high" }, advice: null, features: few, state: initialState(), estimate: estimator(few) });
+	const d3 = decide(effortPolicy, { reason: "continuation", level: "session", previous: { tier: "strong", effort: "high" }, advice: null, features: few, state: initialState(), estimate: estimator(few) });
 	assert.notEqual(d3.rule, "latency_target");
 	// Already at the lowest effort: nothing to lower, and the model does not change for latency.
-	const d4 = decide(policy, { reason: "continuation", level: "session", previous: { tier: "strong", effort: "low" }, advice: null, features: slow, state: initialState(), estimate: estimator(slow) });
+	const d4 = decide(effortPolicy, { reason: "continuation", level: "session", previous: { tier: "strong", effort: "low" }, advice: null, features: slow, state: initialState(), estimate: estimator(slow) });
 	assert.deepEqual(d4.choice, { tier: "strong", effort: "low" });
 	// On cheap (no effort parameter) the latency rule has nothing to lower and does not fire.
-	const d5 = decide(policy, { reason: "continuation", level: "session", previous: { tier: "cheap", effort: "medium" }, advice: null, features: slow, state: initialState(), estimate: estimator(slow) });
+	const d5 = decide(effortPolicy, { reason: "continuation", level: "session", previous: { tier: "cheap", effort: "medium" }, advice: null, features: slow, state: initialState(), estimate: estimator(slow) });
 	assert.notEqual(d5.rule, "latency_target");
 	assert.deepEqual(d5.choice, { tier: "cheap", effort: "medium" });
 	assert.notEqual(d4.rule, "latency_target");
@@ -462,7 +475,7 @@ test("Gemini 4 bills the last 2,050 tokens at the input rate", () => {
 });
 
 test("certainly cold: under the 4,096-token minimum, after an effort change, after a compaction", () => {
-	const small = gem({ prefixTokens: 3_000 });
+	const small = gem({ prefixTokens: 3_000, to: null });
 	assert.equal(small.cacheWarm, false);
 	assert.match(small.coldReason!, /cache minimum 4096/);
 	assert.equal(small.worst, null);
@@ -470,8 +483,9 @@ test("certainly cold: under the 4,096-token minimum, after an effort change, aft
 	assert.match(gem({ compactedSinceLastCall: true }).coldReason!, /compaction/);
 });
 
-test("a model that caches nothing (Nemotron, assumed) is always cold", () => {
-	const e = gem({ from: { price: price(NEMOTRON), effort: "medium" }, to: null });
+test("a model that caches nothing is always cold", () => {
+	const none: Price = { ...price(NEMOTRON), model: "test/no-cache", cache: NO_CACHE_ASSUMED };
+	const e = gem({ from: { price: none, effort: "medium" }, to: null });
 	assert.equal(e.cacheWarm, false);
 	assert.match(e.coldReason!, /caches nothing/);
 });
@@ -563,4 +577,70 @@ test("the receipt reports provider attempts from after_provider_response, separa
 		providerAttempts: { total: 4, byStatus: { "200": 2, "429": 1, "503": 1 } }, startedAt: 0, endedAt: 1000 });
 	assert.equal(r.calls, 0);
 	assert.deepEqual(r.provider_attempts, { total: 4, by_status: { "200": 2, "429": 1, "503": 1 } });
+});
+
+import { PLACEHOLDER_SIGNATURE, patchForeignFunctionCalls } from "../src/crossmodel.ts";
+
+test("cross-model: foreign function-call turns get the placeholder signature on their first call only", () => {
+	const payload = { model: "gemini-4-hydrogen", contents: [
+		{ role: "user", parts: [{ text: "fix it" }] },
+		{ role: "model", parts: [{ text: "reading" }, { functionCall: { name: "read", args: {} } }, { functionCall: { name: "ls", args: {} } }] },
+		{ role: "user", parts: [{ functionResponse: { name: "read", response: {} } }] },
+	] };
+	const r = patchForeignFunctionCalls(payload)!;
+	assert.equal(r.patched, 1);
+	const parts = (r.payload as typeof payload).contents[1].parts as Array<Record<string, unknown>>;
+	assert.equal(parts[0].thoughtSignature, undefined);
+	assert.equal(parts[1].thoughtSignature, PLACEHOLDER_SIGNATURE);
+	assert.equal(parts[2].thoughtSignature, undefined);
+	assert.equal((payload.contents[1].parts[1] as Record<string, unknown>).thoughtSignature, undefined, "input not mutated");
+});
+
+test("cross-model: Gemini's own signed turns and non-Gemini payloads are left alone", () => {
+	const own = { contents: [{ role: "model", parts: [{ functionCall: { name: "read" }, thoughtSignature: "QUJD" }, { functionCall: { name: "ls" } }] }] };
+	assert.equal(patchForeignFunctionCalls(own), null);
+	assert.equal(patchForeignFunctionCalls({ messages: [{ role: "assistant", tool_calls: [] }] }), null);
+	assert.equal(patchForeignFunctionCalls({ contents: [{ role: "model", parts: [{ text: "no calls" }] }] }), null);
+	assert.equal(patchForeignFunctionCalls(undefined), null);
+});
+
+test("policy 2.3.0 (F-02): strong unavailable after a daily refusal -> a continuation moves DOWN to cheap", () => {
+	const f = features({ calls: 9 });
+	const state = { ...initialState(), unavailableTiers: ["strong" as const] };
+	const strongAdvice = { ...cheapAdvice(), tier: "strong" as const, effort: "medium" as const };
+	const d = decide(policy, { reason: "continuation", level: "session", previous: { tier: "strong", effort: "medium" }, advice: strongAdvice, features: f, state, estimate: estimator(f) });
+	assert.equal(d.choice.tier, "cheap");
+	assert.match(d.rule, /avoid_unavailable/);
+	assert.equal(d.blockedBy, null, "a forced move is not blocked by no-switch rules");
+});
+
+test("policy 2.3.0 (F-02): a floor still holds when its tier refused (floored work is not moved down)", () => {
+	const f = features({ calls: 9, floorHaystack: "edit src/payments/charge.py" });
+	const state = { ...initialState(), unavailableTiers: ["strong" as const] };
+	const d = decide(policy, { reason: "continuation", level: "session", previous: { tier: "strong", effort: "medium" }, advice: null, features: f, state, estimate: estimator(f) });
+	assert.equal(d.choice.tier, "strong");
+	assert.match(d.rule, /floor/);
+});
+
+test("lasting refusal: Google's per-day free-tier quota is recognised; a transient 429 is not", () => {
+	assert.ok(lastingRefusal(policy, "429 You exceeded your current quota ... Generate content requests per day limit exceeded on Free Tier"));
+	assert.equal(lastingRefusal(policy, "429 Too Many Requests, retry in 5s"), null);
+	assert.equal(policy.provider_errors.resume_after_lasting_refusal, 2);
+});
+
+test("F-08: spend is counted at reference prices, so the cost ceiling sees free-tier calls (plugin 2.3.1)", () => {
+	// Pi prices NVIDIA's free models at $0 (usage.cost.total = 0). 120 Kimi calls of 60k prompt + 1k out.
+	const msgs: Msg[] = [{ role: "user", content: "fix the bug" }];
+	for (let i = 0; i < 120; i++) {
+		msgs.push({ role: "assistant", provider: "nvidia", model: "moonshotai/kimi-k3.1-pro", content: [{ type: "text", text: "ok" }],
+			usage: { input: 10_000, cacheRead: 50_000, cacheWrite: 0, output: 1_000, cost: { total: 0 } } });
+		msgs.push({ role: "toolResult", toolName: "bash", content: "done" });
+	}
+	const f = computeFeatures(msgs, { anchorCall: 0, now: Date.now() });
+	// Per call: 10k x $2 + 50k x $0.20 + 1k x $10 per 1M = $0.04; 120 calls = $4.80.
+	assert.ok(Math.abs(f.spentUsd - 4.8) < 1e-6, `spent ${f.spentUsd}`);
+	assert.ok(f.spentUsd >= policy.cost_ceiling_per_task_usd * policy.cost_ceiling_soft_share);
+	const d = decide(policy, { reason: "continuation", level: "session", previous: { tier: "strong", effort: "medium" }, advice: null, features: f, state: initialState(), estimate: estimator(f) });
+	assert.equal(d.choice.tier, "cheap");
+	assert.match(d.rule, /cost_ceiling/);
 });

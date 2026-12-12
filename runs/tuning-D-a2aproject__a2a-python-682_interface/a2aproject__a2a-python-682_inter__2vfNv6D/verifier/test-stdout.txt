@@ -1,0 +1,25 @@
+Updated 1 path from 014f3d9
+============================= test session starts ==============================
+collecting ... collected 7 items
+
+tests/client/test_base_client.py::test_transport_async_context_manager PASSED [ 14%]
+tests/client/test_base_client.py::test_transport_async_context_manager_on_exception PASSED [ 28%]
+tests/client/test_base_client.py::test_send_message_streaming PASSED     [ 42%]
+tests/client/test_base_client.py::test_send_message_non_streaming PASSED [ 57%]
+tests/client/test_base_client.py::test_send_message_non_streaming_agent_capability_false PASSED [ 71%]
+tests/client/test_base_client.py::test_send_message_callsite_config_overrides_non_streaming PASSED [ 85%]
+tests/client/test_base_client.py::test_send_message_callsite_config_overrides_streaming PASSED [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/client/test_base_client.py::test_transport_async_context_manager
+PASSED tests/client/test_base_client.py::test_transport_async_context_manager_on_exception
+PASSED tests/client/test_base_client.py::test_send_message_streaming
+PASSED tests/client/test_base_client.py::test_send_message_non_streaming
+PASSED tests/client/test_base_client.py::test_send_message_non_streaming_agent_capability_false
+PASSED tests/client/test_base_client.py::test_send_message_callsite_config_overrides_non_streaming
+PASSED tests/client/test_base_client.py::test_send_message_callsite_config_overrides_streaming
+============================== 7 passed in 0.81s ===============================
+Updated 1 path from 014f3d9
+SWE-rebench results:
+PASSED

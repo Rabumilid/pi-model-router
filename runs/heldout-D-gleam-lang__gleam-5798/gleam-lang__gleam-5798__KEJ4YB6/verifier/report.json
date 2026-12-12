@@ -1,0 +1,23 @@
+{
+  "log_parser": "parse_log_cargo",
+  "parsed_counts": {
+    "PASSED": 5,
+    "FAILED": 2,
+    "SKIPPED": 0,
+    "ERROR": 0
+  },
+  "fail_to_pass": {
+    "tests::action::extract_function_first_few_statements_inside_of_use": "NOT_FOUND",
+    "tests::action::extract_function_first_statement_inside_of_use": "NOT_FOUND"
+  },
+  "pass_to_pass": {
+    "tests::action::extract_function_all_statements_inside_of_use": "PASSED",
+    "tests::action::extract_function_last_few_statements_inside_of_use": "PASSED",
+    "tests::action::extract_function_last_statement_inside_of_use": "PASSED",
+    "tests::action::extract_function_middle_few_statements_inside_of_use": "PASSED",
+    "tests::action::extract_function_second_statement_inside_of_use": "PASSED"
+  },
+  "fail_to_pass_ok": false,
+  "pass_to_pass_ok": true,
+  "resolved": false
+}

@@ -1,0 +1,890 @@
+[
+ {
+  "task": "ArcadeData__arcadedb-4281",
+  "repo": "ArcadeData/arcadedb",
+  "language": "java",
+  "created": "1779427616000",
+  "f2p": 5,
+  "patch_lines": 314
+ },
+ {
+  "task": "ArcadeData__arcadedb-4411",
+  "repo": "ArcadeData/arcadedb",
+  "language": "java",
+  "created": "1780067475000",
+  "f2p": 4,
+  "patch_lines": 178
+ },
+ {
+  "task": "ArcadeData__arcadedb-4455",
+  "repo": "ArcadeData/arcadedb",
+  "language": "java",
+  "created": "1780347692000",
+  "f2p": 1,
+  "patch_lines": 66
+ },
+ {
+  "task": "Gentleman-Programming__gentle-ai-595",
+  "repo": "Gentleman-Programming/gentle-ai",
+  "language": "go",
+  "created": "1779267537000",
+  "f2p": 3,
+  "patch_lines": 26
+ },
+ {
+  "task": "HKUDS__nanobot-4048",
+  "repo": "HKUDS/nanobot",
+  "language": "python",
+  "created": "1780020701000",
+  "f2p": 6,
+  "patch_lines": 61
+ },
+ {
+  "task": "HKUDS__nanobot-4129",
+  "repo": "HKUDS/nanobot",
+  "language": "python",
+  "created": "1780278929000",
+  "f2p": 5,
+  "patch_lines": 113
+ },
+ {
+  "task": "HKUDS__nanobot-4274",
+  "repo": "HKUDS/nanobot",
+  "language": "python",
+  "created": "1781078482000",
+  "f2p": 11,
+  "patch_lines": 298
+ },
+ {
+  "task": "Martian-Engineering__lossless-claw-814",
+  "repo": "Martian-Engineering/lossless-claw",
+  "language": "typescript",
+  "created": "2026-06-03 21:40:15",
+  "f2p": 8,
+  "patch_lines": 289
+ },
+ {
+  "task": "PerryTS__perry-3982",
+  "repo": "PerryTS/perry",
+  "language": "rust",
+  "created": "1780333806000",
+  "f2p": 7,
+  "patch_lines": 776
+ },
+ {
+  "task": "Soju06__codex-lb-744",
+  "repo": "Soju06/codex-lb",
+  "language": "python",
+  "created": "1779345873000",
+  "f2p": 6,
+  "patch_lines": 101
+ },
+ {
+  "task": "agno-agi__agno-8148",
+  "repo": "agno-agi/agno",
+  "language": "python",
+  "created": "1780001218000",
+  "f2p": 8,
+  "patch_lines": 237
+ },
+ {
+  "task": "apache__dubbo-go-3357",
+  "repo": "apache/dubbo-go",
+  "language": "go",
+  "created": "2026-05-30 12:03:27",
+  "f2p": 84,
+  "patch_lines": 223
+ },
+ {
+  "task": "apache__hugegraph-3037",
+  "repo": "apache/hugegraph",
+  "language": "java",
+  "created": "1779630967000",
+  "f2p": 1,
+  "patch_lines": 52
+ },
+ {
+  "task": "apache__pulsar-25793",
+  "repo": "apache/pulsar",
+  "language": "java",
+  "created": "2026-05-16 02:47:12",
+  "f2p": 42,
+  "patch_lines": 258
+ },
+ {
+  "task": "apache__pulsar-25865",
+  "repo": "apache/pulsar",
+  "language": "java",
+  "created": "1779648392000",
+  "f2p": 12,
+  "patch_lines": 73
+ },
+ {
+  "task": "apache__pulsar-25953",
+  "repo": "apache/pulsar",
+  "language": "java",
+  "created": "1780762682000",
+  "f2p": 5,
+  "patch_lines": 71
+ },
+ {
+  "task": "astral-sh__ruff-25414",
+  "repo": "astral-sh/ruff",
+  "language": "rust",
+  "created": "1779882692000",
+  "f2p": 1,
+  "patch_lines": 26
+ },
+ {
+  "task": "astral-sh__ruff-25567",
+  "repo": "astral-sh/ruff",
+  "language": "rust",
+  "created": "1780445030000",
+  "f2p": 3,
+  "patch_lines": 56
+ },
+ {
+  "task": "better-auth__better-auth-10070",
+  "repo": "better-auth/better-auth",
+  "language": "typescript",
+  "created": "1781503563000",
+  "f2p": 3,
+  "patch_lines": 175
+ },
+ {
+  "task": "better-auth__better-auth-9756",
+  "repo": "better-auth/better-auth",
+  "language": "typescript",
+  "created": "1779803432000",
+  "f2p": 5,
+  "patch_lines": 33
+ },
+ {
+  "task": "cloudflare__vinext-1371",
+  "repo": "cloudflare/vinext",
+  "language": "typescript",
+  "created": "1779301996000",
+  "f2p": 1,
+  "patch_lines": 23
+ },
+ {
+  "task": "cloudflare__vinext-1574",
+  "repo": "cloudflare/vinext",
+  "language": "typescript",
+  "created": "1779462033000",
+  "f2p": 2,
+  "patch_lines": 52
+ },
+ {
+  "task": "cloudflare__vinext-1837",
+  "repo": "cloudflare/vinext",
+  "language": "typescript",
+  "created": "2026-06-08 13:24:14",
+  "f2p": 3,
+  "patch_lines": 215
+ },
+ {
+  "task": "cloudnative-pg__cloudnative-pg-10747",
+  "repo": "cloudnative-pg/cloudnative-pg",
+  "language": "go",
+  "created": "2026-05-20 15:49:15",
+  "f2p": 1,
+  "patch_lines": 97
+ },
+ {
+  "task": "danny-avila__LibreChat-13166",
+  "repo": "danny-avila/LibreChat",
+  "language": "typescript",
+  "created": "2026-05-17 22:06:08",
+  "f2p": 1,
+  "patch_lines": 95
+ },
+ {
+  "task": "docker__docker-agent-2992",
+  "repo": "docker/docker-agent",
+  "language": "go",
+  "created": "1780495563000",
+  "f2p": 1,
+  "patch_lines": 84
+ },
+ {
+  "task": "facebook__lexical-8676",
+  "repo": "facebook/lexical",
+  "language": "typescript",
+  "created": "1781164450000",
+  "f2p": 6,
+  "patch_lines": 108
+ },
+ {
+  "task": "fallow-rs__fallow-762",
+  "repo": "fallow-rs/fallow",
+  "language": "rust",
+  "created": "2026-05-28 20:02:26",
+  "f2p": 299,
+  "patch_lines": 286
+ },
+ {
+  "task": "fallow-rs__fallow-821",
+  "repo": "fallow-rs/fallow",
+  "language": "rust",
+  "created": "1780249610000",
+  "f2p": 6,
+  "patch_lines": 94
+ },
+ {
+  "task": "fallow-rs__fallow-824",
+  "repo": "fallow-rs/fallow",
+  "language": "rust",
+  "created": "1780250907000",
+  "f2p": 2,
+  "patch_lines": 86
+ },
+ {
+  "task": "fallow-rs__fallow-913",
+  "repo": "fallow-rs/fallow",
+  "language": "rust",
+  "created": "1780474732000",
+  "f2p": 4,
+  "patch_lines": 235
+ },
+ {
+  "task": "fathah__hermes-desktop-249",
+  "repo": "fathah/hermes-desktop",
+  "language": "typescript",
+  "created": "1779100082000",
+  "f2p": 12,
+  "patch_lines": 252
+ },
+ {
+  "task": "fathah__hermes-desktop-268",
+  "repo": "fathah/hermes-desktop",
+  "language": "typescript",
+  "created": "1779211367000",
+  "f2p": 5,
+  "patch_lines": 275
+ },
+ {
+  "task": "floci-io__floci-1021",
+  "repo": "floci-io/floci",
+  "language": "java",
+  "created": "1779645906000",
+  "f2p": 9,
+  "patch_lines": 137
+ },
+ {
+  "task": "floci-io__floci-1032",
+  "repo": "floci-io/floci",
+  "language": "java",
+  "created": "2026-05-25 14:15:30",
+  "f2p": 3,
+  "patch_lines": 40
+ },
+ {
+  "task": "floci-io__floci-1142",
+  "repo": "floci-io/floci",
+  "language": "java",
+  "created": "1780425545000",
+  "f2p": 3,
+  "patch_lines": 52
+ },
+ {
+  "task": "floci-io__floci-1209",
+  "repo": "floci-io/floci",
+  "language": "java",
+  "created": "2026-06-06 07:56:05",
+  "f2p": 26,
+  "patch_lines": 90
+ },
+ {
+  "task": "floci-io__floci-1235",
+  "repo": "floci-io/floci",
+  "language": "java",
+  "created": "2026-06-08 07:47:17",
+  "f2p": 5,
+  "patch_lines": 61
+ },
+ {
+  "task": "floci-io__floci-1325",
+  "repo": "floci-io/floci",
+  "language": "java",
+  "created": "1781338661000",
+  "f2p": 7,
+  "patch_lines": 50
+ },
+ {
+  "task": "gleam-lang__gleam-5797",
+  "repo": "gleam-lang/gleam",
+  "language": "rust",
+  "created": "1780451272000",
+  "f2p": 1,
+  "patch_lines": 58
+ },
+ {
+  "task": "gleam-lang__gleam-5798",
+  "repo": "gleam-lang/gleam",
+  "language": "rust",
+  "created": "1780453771000",
+  "f2p": 2,
+  "patch_lines": 153
+ },
+ {
+  "task": "gotd__td-1759",
+  "repo": "gotd/td",
+  "language": "go",
+  "created": "2026-06-11 12:54:18",
+  "f2p": 6,
+  "patch_lines": 201
+ },
+ {
+  "task": "harbor-framework__harbor-1764",
+  "repo": "harbor-framework/harbor",
+  "language": "python",
+  "created": "1780162990000",
+  "f2p": 25,
+  "patch_lines": 207
+ },
+ {
+  "task": "helidon-io__helidon-11979",
+  "repo": "helidon-io/helidon",
+  "language": "java",
+  "created": "1779144321000",
+  "f2p": 6,
+  "patch_lines": 260
+ },
+ {
+  "task": "intellectronica__ruler-556",
+  "repo": "intellectronica/ruler",
+  "language": "typescript",
+  "created": "1780618683000",
+  "f2p": 20,
+  "patch_lines": 93
+ },
+ {
+  "task": "ivov__lisette-491",
+  "repo": "ivov/lisette",
+  "language": "rust",
+  "created": "1779745160000",
+  "f2p": 2,
+  "patch_lines": 74
+ },
+ {
+  "task": "ivov__lisette-627",
+  "repo": "ivov/lisette",
+  "language": "rust",
+  "created": "1780766778000",
+  "f2p": 4,
+  "patch_lines": 121
+ },
+ {
+  "task": "ivov__lisette-657",
+  "repo": "ivov/lisette",
+  "language": "rust",
+  "created": "1780935357000",
+  "f2p": 6,
+  "patch_lines": 43
+ },
+ {
+  "task": "kenn-io__agentsview-602",
+  "repo": "kenn-io/agentsview",
+  "language": "go",
+  "created": "1780859337000",
+  "f2p": 5,
+  "patch_lines": 128
+ },
+ {
+  "task": "kestra-io__kestra-16067",
+  "repo": "kestra-io/kestra",
+  "language": "java",
+  "created": "1779038639000",
+  "f2p": 4,
+  "patch_lines": 139
+ },
+ {
+  "task": "kestra-io__kestra-16119",
+  "repo": "kestra-io/kestra",
+  "language": "java",
+  "created": "1779223039000",
+  "f2p": 2,
+  "patch_lines": 29
+ },
+ {
+  "task": "kestra-io__kestra-16450",
+  "repo": "kestra-io/kestra",
+  "language": "java",
+  "created": "1780330258000",
+  "f2p": 4,
+  "patch_lines": 139
+ },
+ {
+  "task": "kubernetes-sigs__kueue-11559",
+  "repo": "kubernetes-sigs/kueue",
+  "language": "go",
+  "created": "2026-05-23 03:28:16",
+  "f2p": 4,
+  "patch_lines": 116
+ },
+ {
+  "task": "kubernetes-sigs__kueue-11619",
+  "repo": "kubernetes-sigs/kueue",
+  "language": "go",
+  "created": "1779741905000",
+  "f2p": 2,
+  "patch_lines": 46
+ },
+ {
+  "task": "langchain-ai__deepagents-3866",
+  "repo": "langchain-ai/deepagents",
+  "language": "python",
+  "created": "1781152782000",
+  "f2p": 2,
+  "patch_lines": 190
+ },
+ {
+  "task": "langchain4j__langchain4j-5315",
+  "repo": "langchain4j/langchain4j",
+  "language": "java",
+  "created": "1779899997000",
+  "f2p": 7,
+  "patch_lines": 369
+ },
+ {
+  "task": "langchain4j__langchain4j-5328",
+  "repo": "langchain4j/langchain4j",
+  "language": "java",
+  "created": "1780064080000",
+  "f2p": 7,
+  "patch_lines": 226
+ },
+ {
+  "task": "langchain4j__langchain4j-5367",
+  "repo": "langchain4j/langchain4j",
+  "language": "java",
+  "created": "1780611245000",
+  "f2p": 9,
+  "patch_lines": 266
+ },
+ {
+  "task": "livekit__agents-5944",
+  "repo": "livekit/agents",
+  "language": "python",
+  "created": "1780437557000",
+  "f2p": 3,
+  "patch_lines": 163
+ },
+ {
+  "task": "ludo-technologies__pyscn-500",
+  "repo": "ludo-technologies/pyscn",
+  "language": "go",
+  "created": "1780189027000",
+  "f2p": 2,
+  "patch_lines": 42
+ },
+ {
+  "task": "ludo-technologies__pyscn-548",
+  "repo": "ludo-technologies/pyscn",
+  "language": "go",
+  "created": "1781275091000",
+  "f2p": 4,
+  "patch_lines": 184
+ },
+ {
+  "task": "marimo-team__marimo-9626",
+  "repo": "marimo-team/marimo",
+  "language": "python",
+  "created": "1779287882000",
+  "f2p": 6,
+  "patch_lines": 103
+ },
+ {
+  "task": "marimo-team__marimo-9754",
+  "repo": "marimo-team/marimo",
+  "language": "python",
+  "created": "1780383653000",
+  "f2p": 3,
+  "patch_lines": 209
+ },
+ {
+  "task": "marimo-team__marimo-9766",
+  "repo": "marimo-team/marimo",
+  "language": "python",
+  "created": "2026-06-02 21:30:41",
+  "f2p": 1,
+  "patch_lines": 158
+ },
+ {
+  "task": "matrixorigin__matrixone-24632",
+  "repo": "matrixorigin/matrixone",
+  "language": "go",
+  "created": "2026-05-27 08:26:00",
+  "f2p": 248,
+  "patch_lines": 140
+ },
+ {
+  "task": "microsoft__apm-1553",
+  "repo": "microsoft/apm",
+  "language": "python",
+  "created": "1780088960000",
+  "f2p": 3,
+  "patch_lines": 183
+ },
+ {
+  "task": "microsoft__typescript-go-4062",
+  "repo": "microsoft/typescript-go",
+  "language": "go",
+  "created": "1779903666000",
+  "f2p": 3,
+  "patch_lines": 114
+ },
+ {
+  "task": "microsoft__typescript-go-4194",
+  "repo": "microsoft/typescript-go",
+  "language": "go",
+  "created": "1780532536000",
+  "f2p": 2,
+  "patch_lines": 54
+ },
+ {
+  "task": "microsoft__waza-247",
+  "repo": "microsoft/waza",
+  "language": "go",
+  "created": "1779294563000",
+  "f2p": 3,
+  "patch_lines": 133
+ },
+ {
+  "task": "mikro-orm__mikro-orm-7799",
+  "repo": "mikro-orm/mikro-orm",
+  "language": "typescript",
+  "created": "1780042530000",
+  "f2p": 1,
+  "patch_lines": 87
+ },
+ {
+  "task": "mozilla-ai__any-llm-1121",
+  "repo": "mozilla-ai/any-llm",
+  "language": "python",
+  "created": "1781190090000",
+  "f2p": 9,
+  "patch_lines": 96
+ },
+ {
+  "task": "mui__base-ui-4849",
+  "repo": "mui/base-ui",
+  "language": "typescript",
+  "created": "1779169636000",
+  "f2p": 5,
+  "patch_lines": 113
+ },
+ {
+  "task": "mui__base-ui-4903",
+  "repo": "mui/base-ui",
+  "language": "typescript",
+  "created": "1779689062000",
+  "f2p": 1,
+  "patch_lines": 37
+ },
+ {
+  "task": "mvanhorn__cli-printing-press-1920",
+  "repo": "mvanhorn/cli-printing-press",
+  "language": "go",
+  "created": "1779528733000",
+  "f2p": 2,
+  "patch_lines": 121
+ },
+ {
+  "task": "mvanhorn__cli-printing-press-2002",
+  "repo": "mvanhorn/cli-printing-press",
+  "language": "go",
+  "created": "1779575258000",
+  "f2p": 9,
+  "patch_lines": 165
+ },
+ {
+  "task": "mvanhorn__cli-printing-press-2086",
+  "repo": "mvanhorn/cli-printing-press",
+  "language": "go",
+  "created": "1779652469000",
+  "f2p": 5,
+  "patch_lines": 320
+ },
+ {
+  "task": "nearai__ironclaw-3694",
+  "repo": "nearai/ironclaw",
+  "language": "rust",
+  "created": "1778872037000",
+  "f2p": 2,
+  "patch_lines": 301
+ },
+ {
+  "task": "nearai__ironclaw-3735",
+  "repo": "nearai/ironclaw",
+  "language": "rust",
+  "created": "1779025638000",
+  "f2p": 39,
+  "patch_lines": 174
+ },
+ {
+  "task": "nesquena__hermes-webui-3069",
+  "repo": "nesquena/hermes-webui",
+  "language": "python",
+  "created": "2026-05-28 12:04:58",
+  "f2p": 2,
+  "patch_lines": 99
+ },
+ {
+  "task": "open-jarvis__OpenJarvis-465",
+  "repo": "open-jarvis/OpenJarvis",
+  "language": "python",
+  "created": "1780331384000",
+  "f2p": 1,
+  "patch_lines": 19
+ },
+ {
+  "task": "openrewrite__rewrite-7784",
+  "repo": "openrewrite/rewrite",
+  "language": "java",
+  "created": "1779796150000",
+  "f2p": 1,
+  "patch_lines": 36
+ },
+ {
+  "task": "oxc-project__oxc-22623",
+  "repo": "oxc-project/oxc",
+  "language": "rust",
+  "created": "1779272814000",
+  "f2p": 2,
+  "patch_lines": 113
+ },
+ {
+  "task": "promptfoo__promptfoo-9313",
+  "repo": "promptfoo/promptfoo",
+  "language": "typescript",
+  "created": "1779305248000",
+  "f2p": 74,
+  "patch_lines": 102
+ },
+ {
+  "task": "pydantic__pydantic-ai-5580",
+  "repo": "pydantic/pydantic-ai",
+  "language": "python",
+  "created": "1779455231000",
+  "f2p": 6,
+  "patch_lines": 149
+ },
+ {
+  "task": "pydantic__pydantic-ai-5842",
+  "repo": "pydantic/pydantic-ai",
+  "language": "python",
+  "created": "1780998625000",
+  "f2p": 3,
+  "patch_lines": 44
+ },
+ {
+  "task": "raullenchai__Rapid-MLX-426",
+  "repo": "raullenchai/Rapid-MLX",
+  "language": "python",
+  "created": "2026-05-20 22:32:32",
+  "f2p": 6,
+  "patch_lines": 108
+ },
+ {
+  "task": "react-hook-form__react-hook-form-13464",
+  "repo": "react-hook-form/react-hook-form",
+  "language": "typescript",
+  "created": "1779411374000",
+  "f2p": 1,
+  "patch_lines": 28
+ },
+ {
+  "task": "rest-sh__restish-337",
+  "repo": "rest-sh/restish",
+  "language": "go",
+  "created": "1779948032000",
+  "f2p": 6,
+  "patch_lines": 62
+ },
+ {
+  "task": "rust-lang__rust-analyzer-22397",
+  "repo": "rust-lang/rust-analyzer",
+  "language": "rust",
+  "created": "1779066080000",
+  "f2p": 1,
+  "patch_lines": 18
+ },
+ {
+  "task": "sipeed__picoclaw-2928",
+  "repo": "sipeed/picoclaw",
+  "language": "go",
+  "created": "1779466016000",
+  "f2p": 8,
+  "patch_lines": 88
+ },
+ {
+  "task": "stablyai__orca-1934",
+  "repo": "stablyai/orca",
+  "language": "typescript",
+  "created": "1778866876000",
+  "f2p": 5,
+  "patch_lines": 103
+ },
+ {
+  "task": "stablyai__orca-4331",
+  "repo": "stablyai/orca",
+  "language": "typescript",
+  "created": "1780271069000",
+  "f2p": 16,
+  "patch_lines": 209
+ },
+ {
+  "task": "stablyai__orca-5176",
+  "repo": "stablyai/orca",
+  "language": "typescript",
+  "created": "1781163411000",
+  "f2p": 3,
+  "patch_lines": 244
+ },
+ {
+  "task": "tailscale__tailscale-19847",
+  "repo": "tailscale/tailscale",
+  "language": "go",
+  "created": "1779489164000",
+  "f2p": 2,
+  "patch_lines": 25
+ },
+ {
+  "task": "tashfeenahmed__freellmapi-289",
+  "repo": "tashfeenahmed/freellmapi",
+  "language": "typescript",
+  "created": "1781170887000",
+  "f2p": 8,
+  "patch_lines": 94
+ },
+ {
+  "task": "teng-lin__notebooklm-py-826",
+  "repo": "teng-lin/notebooklm-py",
+  "language": "python",
+  "created": "1779122244000",
+  "f2p": 2,
+  "patch_lines": 186
+ },
+ {
+  "task": "tursodatabase__turso-7117",
+  "repo": "tursodatabase/turso",
+  "language": "rust",
+  "created": "1778937878000",
+  "f2p": 1,
+  "patch_lines": 110
+ },
+ {
+  "task": "ubugeeei-prod__vize-1265",
+  "repo": "ubugeeei-prod/vize",
+  "language": "rust",
+  "created": "1781001376000",
+  "f2p": 2,
+  "patch_lines": 131
+ },
+ {
+  "task": "ubugeeei-prod__vize-1281",
+  "repo": "ubugeeei-prod/vize",
+  "language": "rust",
+  "created": "2026-06-09 11:46:13",
+  "f2p": 7,
+  "patch_lines": 185
+ },
+ {
+  "task": "ubugeeei-prod__vize-1508",
+  "repo": "ubugeeei-prod/vize",
+  "language": "rust",
+  "created": "2026-06-12 02:31:25",
+  "f2p": 139,
+  "patch_lines": 186
+ },
+ {
+  "task": "ubugeeei-prod__vize-769",
+  "repo": "ubugeeei-prod/vize",
+  "language": "rust",
+  "created": "1780145392000",
+  "f2p": 4,
+  "patch_lines": 177
+ },
+ {
+  "task": "ubugeeei-prod__vize-774",
+  "repo": "ubugeeei-prod/vize",
+  "language": "rust",
+  "created": "1780156271000",
+  "f2p": 3,
+  "patch_lines": 59
+ },
+ {
+  "task": "ueberdosis__tiptap-7887",
+  "repo": "ueberdosis/tiptap",
+  "language": "typescript",
+  "created": "1780057800000",
+  "f2p": 1,
+  "patch_lines": 107
+ },
+ {
+  "task": "ueberdosis__tiptap-7896",
+  "repo": "ueberdosis/tiptap",
+  "language": "typescript",
+  "created": "1780101954000",
+  "f2p": 5,
+  "patch_lines": 91
+ },
+ {
+  "task": "verl-project__verl-6506",
+  "repo": "verl-project/verl",
+  "language": "python",
+  "created": "1779887492000",
+  "f2p": 1,
+  "patch_lines": 58
+ },
+ {
+  "task": "vuejs__core-14877",
+  "repo": "vuejs/core",
+  "language": "typescript",
+  "created": "1779500749000",
+  "f2p": 3,
+  "patch_lines": 33
+ },
+ {
+  "task": "vuejs__core-14897",
+  "repo": "vuejs/core",
+  "language": "typescript",
+  "created": "1780249737000",
+  "f2p": 1,
+  "patch_lines": 55
+ },
+ {
+  "task": "withcoral__coral-1143",
+  "repo": "withcoral/coral",
+  "language": "rust",
+  "created": "1780468862000",
+  "f2p": 5,
+  "patch_lines": 92
+ },
+ {
+  "task": "withcoral__coral-1179",
+  "repo": "withcoral/coral",
+  "language": "rust",
+  "created": "1780563508000",
+  "f2p": 2,
+  "patch_lines": 61
+ },
+ {
+  "task": "withcoral__coral-1186",
+  "repo": "withcoral/coral",
+  "language": "rust",
+  "created": "1780570077000",
+  "f2p": 1,
+  "patch_lines": 33
+ },
+ {
+  "task": "woodpecker-ci__woodpecker-6623",
+  "repo": "woodpecker-ci/woodpecker",
+  "language": "go",
+  "created": "1779441923000",
+  "f2p": 3,
+  "patch_lines": 64
+ }
+]

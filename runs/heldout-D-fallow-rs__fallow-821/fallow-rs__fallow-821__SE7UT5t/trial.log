@@ -1,0 +1,24 @@
+Skipping image OS validation for hb__fb975c58f570db08a80abe4d88988adc: docker inspect returned 1
+Running command: if [ -n "${XDG_CONFIG_HOME:-}" ] && [ ! -e "$HOME/.nvm" ]; then mkdir -p "$XDG_CONFIG_HOME/nvm" && ln -s "$XDG_CONFIG_HOME/nvm" "$HOME/.nvm" && echo "copperline: ~/.nvm -> $XDG_CONFIG_HOME/nvm"; fi
+Command outputs captured
+Running command: set -euo pipefail; curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.2/install.sh | env -u NODE_VERSION bash && export NVM_DIR="$HOME/.nvm" && \. "$NVM_DIR/nvm.sh" || true && command -v nvm &>/dev/null || { echo 'Error: NVM failed to load' >&2; exit 1; } && nvm install 22 && nvm alias default 22 && npm -v && npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.8.0 && pi --version
+Command outputs captured
+Running command: chmod -R a+rX /opt/copperline-router
+Command outputs captured
+Running command: test -f /opt/copperline-router/plugin/src/index.ts
+Command outputs captured
+Running command: mkdir -p ~/.pi/agent && if [ -f ~/.pi/agent/settings.json ]; then echo 'copperline: ~/.pi/agent/settings.json exists, retry settings not written' >&2; else printf '%s\n' '{"retry": {"maxRetries": 15, "baseDelayMs": 5000, "maxAgentDelayMs": 90000}}' > ~/.pi/agent/settings.json; fi
+Command outputs captured
+Running command: pi_instruction_c5362e9640134969a4754bc1e5b6a6d6="$PI_INSTRUCTION_C5362E9640134969A4754BC1E5B6A6D6"; unset PI_INSTRUCTION_C5362E9640134969A4754BC1E5B6A6D6; . ~/.nvm/nvm.sh; mkdir -p /logs/agent/pi/sessions && { status=$(exec 3>&1; { printf "%s" "$pi_instruction_c5362e9640134969a4754bc1e5b6a6d6" | pi --print --mode json --session-dir /logs/agent/pi/sessions --model nvidia/copperline-router --extension /opt/copperline-router/plugin/src/index.ts 3>&- 2>&1; echo "$?" >&3; } | node -e 'const fs = require("node:fs");
+const lines = require("node:readline").createInterface({
+    input: process.stdin, crlfDelay: Infinity,
+});
+lines.on("line", line => {
+    let type;
+    try { type = JSON.parse(line)?.type; } catch { /* plain-text diagnostic */ }
+    if (type !== "message_update" && type !== "tool_execution_update") {
+        fs.writeFileSync(1, line + "\n");
+    }
+});' 3>&- > /logs/agent/pi.txt) || status=$?; if [ "$status" != 0 ]; then tail -c 8192 /logs/agent/pi.txt >&2; exit "${status:-1}"; fi; }
+Wrote Pi trajectory to /home/rabuma/Projects/pi-model-router/jobs/heldout-D-fallow-rs__fallow-821/fallow-rs__fallow-821__SE7UT5t/agent/trajectory.json
+Collecting main service artifacts

@@ -1,0 +1,8 @@
+{"ts":"2026-12-12T07:24:34.293Z","type":"plugin_loaded","plugin":"copperline-router","plugin_version":"2.3.0","engine_requested":"rules","pi_version":"1.8.0","node":"v22.24.0","policy_version":"2.4.0","policy_sha256_16":"563be97ad0ec8c51","policy_path":"/opt/copperline-router/policy/routing-policy.yaml","engine":"rules","routing":"off","selected_model":"nvidia/moonshotai/kimi-k3.1-pro","config":"A","task_id":"tailscale__tailscale-19847","harbor":"harbor-0.28.0/routed-pi","session_reason":"startup","cwd":"/tailscale"}
+{"ts":"2026-12-12T07:24:35.138Z","type":"provider_response","attempt":1,"status":429}
+{"ts":"2026-12-12T07:24:41.001Z","type":"provider_response","attempt":2,"status":429}
+{"ts":"2026-12-12T07:24:51.899Z","type":"provider_response","attempt":3,"status":429}
+{"ts":"2026-12-12T07:25:27.694Z","type":"provider_response","attempt":4,"status":503}
+{"ts":"2026-12-12T07:26:08.631Z","type":"provider_response","attempt":5,"status":429}
+{"ts":"2026-12-12T07:27:09.478Z","type":"provider_response","attempt":6,"status":429}
+{"ts":"2026-12-12T07:28:10.108Z","type":"provider_response","attempt":7,"status":429}

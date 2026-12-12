@@ -1,0 +1,13 @@
+Held-out launch record
+started: 2026-12-11T19:31:38Z
+PREDICTIONS.md sha256: 2241f4658983d23f29669ba7244c48ac410f5ed2784d315cb88115e6567f1f74
+tasks/heldout.txt sha256: 59bae87e233f3bd06962b95267dc6807b1164299f994a3813cae0d51a9d47f05
+plugin: "version": "2.2.0"  policy: version: "2.3.0"  pi: 1.8.0  harbor: 0.28.0
+policy sha256: 11569edfbc8411993c70ecb542ac02a9ca1c47ba9f03a1bc0f4fd98967231ba4
+plugin/src sha256: 166d2c59105a168acfcc94edf2d618bf04adbceb613d9f68b1562440b5b29f1a
+Best = D (rules engine). Phase 1: B on all 10 (Hydrogen quota spent until ~08:00 UTC). Phase 2: A then D per task after the reset.
+2026-12-11T20:49:53Z adapter fix F-04 (nvm under XDG_CONFIG_HOME); routed_pi.py sha256 75b72d95b4e1b7cbb7c73f8e93d65ff84d797daf329fbed53a80705eae767021; first B batch voided (agent never ran), moved to runs/_void-heldout-B-nvm/
+
+2026-12-12T07:14:03Z POOL CHANGE before any held-out A/D trial (FAILURES.md F-06): strong/pinned = nvidia/moonshotai/kimi-k3.1-pro (policy 2.4.0, plugin 2.3.0). PREDICTIONS.md unchanged: sha256 2241f4658983d23f. policy sha256 563be97ad0ec8c51; plugin/src sha256 868b2f0cdd6cebd0; run_config.py sha256 248b044ec985e0d2. B trials (Nemotron pinned) are unaffected by the change.
+
+2026-12-12T07:47:37Z RESTART A/D (FAILURES.md F-07): all A/D trials of the 07:14 batch voided (runs/_void-heldout-AD-ratelimit/), sessions ended on NVIDIA account-level 429 with 9 agents on one key. Now policy 2.4.1 (sha256 0b646ed7e47606e8), Pi retries 15 x up to 90 s (routed_pi.py sha256 cf7da3786aed0f03), 6 agents (--parallel 2 --task-parallel 3), same ids in language-interleaved order (tasks/heldout-order.txt). Plugin src sha256 868b2f0cdd6cebd0. Hard stop 12:15 UTC for the deadline; tasks not finished by then are reported as not run.

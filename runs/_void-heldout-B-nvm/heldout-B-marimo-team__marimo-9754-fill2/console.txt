@@ -1,0 +1,30 @@
+LiteLLM could not resolve model 'nvidia/nvidia/nemotron-3-ultra-550b-a55b'; passing it unchanged to the agent. For an OpenAI-compatible endpoint, use openai/<model-id> with OPENAI_API_KEY and OPENAI_BASE_URL. Use --api-format if supported, or --api-key-name and --base-url to override the connection.
+LiteLLM could not resolve model 'nvidia/nvidia/nemotron-3-ultra-550b-a55b'; passing it unchanged to the agent. For an OpenAI-compatible endpoint, use openai/<model-id> with OPENAI_API_KEY and OPENAI_BASE_URL. Use --api-format if supported, or --api-key-name and --base-url to override the connection.
+  1/1 Running trials... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:01:02 0:00:00
+ibragim-badertdinov/swe-rebench-07-2026 • pi • 
+nvidia/nvidia/nemotron-3-ultra-550b-a55b
+┏━━━━━━━━┳━━━━━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃
+┡━━━━━━━━╇━━━━━━━━━━━━┩
+│      0 │          1 │
+└────────┴────────────┘
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━┓
+┃ Exception                 ┃ Count ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━┩
+│ NonZeroAgentExitCodeError │     1 │
+└───────────────────────────┴───────┘
+
+Job Info
+Total runtime: 1m 2s
+Results written to 
+/home/rabuma/Projects/pi-model-router/jobs/heldout-B-marimo-team__marimo-9754-fi
+ll2/result.json
+Inspect results by running `harbor view 
+/home/rabuma/Projects/pi-model-router/jobs`
+Share results by running `harbor upload 
+/home/rabuma/Projects/pi-model-router/jobs/heldout-B-marimo-team__marimo-9754-fi
+ll2`
+
+job: heldout-B-marimo-team__marimo-9754-fill2
+/home/rabuma/.local/bin/harbor run -d ibragim-badertdinov/swe-rebench-07-2026 -a harbor_adapter.routed_pi:RoutedPi -m nvidia/nvidia/nemotron-3-ultra-550b-a55b -k 1 -n 1 -o /home/rabuma/Projects/pi-model-router/jobs --job-name heldout-B-marimo-team__marimo-9754-fill2 -y --max-retries 1 --retry-include NetworkConnectionError --agent-setup-timeout-multiplier 5 --environment-build-timeout-multiplier 2 -i *marimo-team__marimo-9754 --ak version=1.8.0 --ae COPPERLINE_ROUTER=off --ae COPPERLINE_CONFIG=B

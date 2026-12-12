@@ -1,0 +1,228 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "01a26922-d5f1-747a-82f3-ee59193d721c",
+  "agent": {
+    "name": "pi",
+    "version": "1.8.0",
+    "model_name": "nvidia/moonshotai/kimi-k3.1-pro"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-12T07:23:45.112Z",
+      "source": "user",
+      "message": "[SQL] \"expand\" projection is always named \"value\" ignoring \"AS\"\n`ArcadeDB Server v26.5.1 (build b6d08fee549dd5930303b362223869901aab0fac/1778533954349/main)`\n\n`Running on Linux 6.17.0-29-generic - OpenJDK 64-Bit Server VM 25.0.3-ea`\n\nUsing `expand` in a projection, the result-set contains an property named `value` inspite an alias of the form `AS x`:\n\n```sql\nSELECT expand([1,2,3,4]) AS test\n```\n\nresults in:\n\n```json\n{\"result\":[{\"value\":1},{\"value\":2},{\"value\":3},{\"value\":4}]}\n```\n\n## Interface\n\nNo new interfaces are introduced.",
+      "extra": {
+        "pi_event_id": "83383b55",
+        "pi_parent_id": "8179f66d"
+      }
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-12T07:23:46.154Z",
+      "source": "agent",
+      "model_name": "nvidia/moonshotai/kimi-k3.1-pro",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "51a26fa4",
+        "pi_parent_id": "83383b55",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2026-12-12T07:23:52.137Z",
+      "source": "agent",
+      "model_name": "nvidia/moonshotai/kimi-k3.1-pro",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "bf214379",
+        "pi_parent_id": "f49f3862",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 4,
+      "timestamp": "2026-12-12T07:24:02.882Z",
+      "source": "agent",
+      "model_name": "nvidia/moonshotai/kimi-k3.1-pro",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "b40d2c9a",
+        "pi_parent_id": "250c8499",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 5,
+      "timestamp": "2026-12-12T07:24:23.959Z",
+      "source": "agent",
+      "model_name": "nvidia/moonshotai/kimi-k3.1-pro",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "4c957d8e",
+        "pi_parent_id": "5b8312a7",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 6,
+      "timestamp": "2026-12-12T07:25:04.862Z",
+      "source": "agent",
+      "model_name": "nvidia/moonshotai/kimi-k3.1-pro",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "e577db62",
+        "pi_parent_id": "d75d2a18",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 7,
+      "timestamp": "2026-12-12T07:26:21.578Z",
+      "source": "agent",
+      "model_name": "nvidia/moonshotai/kimi-k3.1-pro",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "aaed70b3",
+        "pi_parent_id": "e774b457",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 8,
+      "timestamp": "2026-12-12T07:27:22.382Z",
+      "source": "agent",
+      "model_name": "nvidia/moonshotai/kimi-k3.1-pro",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "a359ea48",
+        "pi_parent_id": "eb605f30",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    }
+  ],
+  "final_metrics": {
+    "total_prompt_tokens": 0,
+    "total_completion_tokens": 0,
+    "total_cached_tokens": 0,
+    "total_steps": 8,
+    "extra": {
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0,
+      "pi_total_tokens": 0
+    }
+  }
+}

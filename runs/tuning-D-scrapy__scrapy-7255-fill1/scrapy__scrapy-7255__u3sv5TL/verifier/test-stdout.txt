@@ -1,0 +1,18 @@
+Updated 1 path from fe7a7fe3f
+============================= test session starts ==============================
+collecting ... collected 2 items
+
+tests/test_cmdline_crawl_with_pipeline/__init__.py::TestCmdlineCrawlPipeline::test_open_spider_normally_in_pipeline PASSED [ 50%]
+tests/test_cmdline_crawl_with_pipeline/__init__.py::TestCmdlineCrawlPipeline::test_exception_at_open_spider_in_pipeline FAILED [100%]
+
+=================================== FAILURES ===================================
+E   assert 0 == 1
+/testbed/tests/test_cmdline_crawl_with_pipeline/__init__.py:21: assert 0 == 1
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_cmdline_crawl_with_pipeline/__init__.py::TestCmdlineCrawlPipeline::test_open_spider_normally_in_pipeline
+FAILED tests/test_cmdline_crawl_with_pipeline/__init__.py::TestCmdlineCrawlPipeline::test_exception_at_open_spider_in_pipeline
+========================= 1 failed, 1 passed in 3.72s ==========================
+Updated 1 path from fe7a7fe3f
+SWE-rebench results:
+FAILED

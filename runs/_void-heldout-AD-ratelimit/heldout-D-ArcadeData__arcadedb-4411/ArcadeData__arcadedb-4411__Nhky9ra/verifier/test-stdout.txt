@@ -1,0 +1,450 @@
+Updated 1 path from a68066895
+Picked up _JAVA_OPTIONS: -Dfile.encoding=UTF-8 -Djava.net.preferIPv6Addresses=false
+[INFO] Scanning for projects...
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for com.arcadedb:arcadedb-load-tests:jar:26.6.1-SNAPSHOT
+[WARNING] 'build.plugins.plugin.version' for org.apache.maven.plugins:maven-deploy-plugin is missing. @ line 53, column 21
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for com.arcadedb:arcadedb-e2e-ha:jar:26.6.1-SNAPSHOT
+[WARNING] 'build.plugins.plugin.version' for org.apache.maven.plugins:maven-deploy-plugin is missing. @ line 38, column 21
+[WARNING] 
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING] 
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING] 
+[INFO] Inspecting build with total of 2 modules
+[INFO] Installing Central Publishing features
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] ArcadeDB                                                           [pom]
+[INFO] ArcadeDB Engine                                                    [jar]
+[INFO] 
+[INFO] --------------------< com.arcadedb:arcadedb-parent >--------------------
+[INFO] Building ArcadeDB 26.6.1-SNAPSHOT                                  [1/2]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --------------------< com.arcadedb:arcadedb-engine >--------------------
+[INFO] Building ArcadeDB Engine 26.6.1-SNAPSHOT                           [2/2]
+[INFO]   from engine/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- buildnumber:3.3.0:create (default) @ arcadedb-engine ---
+[INFO] maven is executed in offline mode, Updating project files from SCM: skipped.
+[INFO] Storing buildNumber: 7149cfc1369df9b2cf3987e036e79f60cb004c96 at timestamp: 1797061137519
+[WARNING] Cannot get the branch information from the git repository: 
+Detecting the current branch failed: fatal: ref HEAD is not a symbolic ref
+
+[INFO] Storing scmBranch: UNKNOWN
+[INFO] 
+[INFO] --- antlr4:4.9.1:antlr4 (default) @ arcadedb-engine ---
+[INFO] ANTLR 4: Processing source directory /arcadedb/engine/src/main/antlr4
+[INFO] Processing grammar: com/arcadedb/query/opencypher/grammar/Cypher25Lexer.g4
+[INFO] Processing grammar: com/arcadedb/query/opencypher/grammar/Cypher25Parser.g4
+[INFO] Processing grammar: com/arcadedb/query/sql/grammar/SQLLexer.g4
+[INFO] Processing grammar: com/arcadedb/query/sql/grammar/SQLParser.g4
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ arcadedb-engine ---
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ arcadedb-engine ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 1605 source files with javac [debug target 21] to target/classes
+[WARNING] location of system modules is not set in conjunction with -source 21
+  not setting the location of system modules may lead to class files that cannot run on JDK 21
+    --release 21 is recommended instead of -source 21 -target 21 because it sets the location of system modules automatically
+[WARNING] using incubating module(s): jdk.incubator.vector
+[INFO] /arcadedb/engine/src/main/java/com/arcadedb/database/BaseRecord.java: Some input files use or override a deprecated API.
+[INFO] /arcadedb/engine/src/main/java/com/arcadedb/database/BaseRecord.java: Recompile with -Xlint:deprecation for details.
+[INFO] /arcadedb/engine/src/main/java/com/arcadedb/utility/SystemVariableResolver.java: Some input files use unchecked or unsafe operations.
+[INFO] /arcadedb/engine/src/main/java/com/arcadedb/utility/SystemVariableResolver.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ arcadedb-engine ---
+[INFO] Copying 225 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ arcadedb-engine ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 865 source files with javac [debug target 21] to target/test-classes
+[WARNING] location of system modules is not set in conjunction with -source 21
+  not setting the location of system modules may lead to class files that cannot run on JDK 21
+    --release 21 is recommended instead of -source 21 -target 21 because it sets the location of system modules automatically
+[WARNING] using incubating module(s): jdk.incubator.vector
+[WARNING] /arcadedb/engine/src/test/java/com/arcadedb/graph/EdgeLinkedListRemoveAllSegmentsTest.java:[70,69] non-varargs call of varargs method with inexact argument type for last parameter;
+  cast to java.lang.String for a varargs call
+  cast to java.lang.String[] for a non-varargs call and to suppress this warning
+[WARNING] /arcadedb/engine/src/test/java/com/arcadedb/graph/EdgeLinkedListRemoveAllSegmentsTest.java:[87,68] non-varargs call of varargs method with inexact argument type for last parameter;
+  cast to java.lang.String for a varargs call
+  cast to java.lang.String[] for a non-varargs call and to suppress this warning
+[WARNING] /arcadedb/engine/src/test/java/com/arcadedb/graph/EdgeLinkedListRemoveAllSegmentsTest.java:[122,68] non-varargs call of varargs method with inexact argument type for last parameter;
+  cast to java.lang.String for a varargs call
+  cast to java.lang.String[] for a non-varargs call and to suppress this warning
+[INFO] /arcadedb/engine/src/test/java/com/arcadedb/AsyncTest.java: Some input files use or override a deprecated API.
+[INFO] /arcadedb/engine/src/test/java/com/arcadedb/AsyncTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] /arcadedb/engine/src/test/java/com/arcadedb/DocumentTest.java: Some input files use unchecked or unsafe operations.
+[INFO] /arcadedb/engine/src/test/java/com/arcadedb/DocumentTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.5.5:test (default-test) @ arcadedb-engine ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+Picked up _JAVA_OPTIONS: -Dfile.encoding=UTF-8 -Djava.net.preferIPv6Addresses=false
+WARNING: Using incubator modules: jdk.incubator.vector
+[INFO] Running com.arcadedb.query.sql.executor.ResultInternalTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.486 s -- in com.arcadedb.query.sql.executor.ResultInternalTest
+[INFO] Running com.arcadedb.query.sql.executor.ExpandStepTest
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.oracle.truffle.api.nodes.NodeClassImpl$NodeFieldData (file:/root/.m2/repository/org/graalvm/truffle/truffle-api/25.0.3/truffle-api-25.0.3.jar)
+WARNING: Please consider reporting this to the maintainers of class com.oracle.truffle.api.nodes.NodeClassImpl$NodeFieldData
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[ERROR] Tests run: 14, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 6.313 s <<< FAILURE! -- in com.arcadedb.query.sql.executor.ExpandStepTest
+[ERROR] com.arcadedb.query.sql.executor.ExpandStepTest.expandWithAliasUsesAliasAsPropertyName -- Time elapsed: 0.211 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+Expecting actual:
+  ["value"]
+to contain exactly (and in same order):
+  ["test"]
+but some elements were not found:
+  ["test"]
+and others were not expected:
+  ["value"]
+
+	at com.arcadedb.query.sql.executor.ExpandStepTest.expandWithAliasUsesAliasAsPropertyName(ExpandStepTest.java:268)
+
+[ERROR] com.arcadedb.query.sql.executor.ExpandStepTest.expandStringListWithAliasUsesAliasAsPropertyName -- Time elapsed: 0.186 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+Expecting actual:
+  ["value"]
+to contain exactly (and in same order):
+  ["tag"]
+but some elements were not found:
+  ["tag"]
+and others were not expected:
+  ["value"]
+
+	at com.arcadedb.query.sql.executor.ExpandStepTest.expandStringListWithAliasUsesAliasAsPropertyName(ExpandStepTest.java:305)
+
+[INFO] Running com.arcadedb.query.sql.executor.UnwindExpandStepTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.786 s -- in com.arcadedb.query.sql.executor.UnwindExpandStepTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   ExpandStepTest.expandStringListWithAliasUsesAliasAsPropertyName:305 
+Expecting actual:
+  ["value"]
+to contain exactly (and in same order):
+  ["tag"]
+but some elements were not found:
+  ["tag"]
+and others were not expected:
+  ["value"]
+
+[ERROR]   ExpandStepTest.expandWithAliasUsesAliasAsPropertyName:268 
+Expecting actual:
+  ["value"]
+to contain exactly (and in same order):
+  ["test"]
+but some elements were not found:
+  ["test"]
+and others were not expected:
+  ["value"]
+
+[INFO] 
+[ERROR] Tests run: 39, Failures: 2, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for ArcadeDB 26.6.1-SNAPSHOT:
+[INFO] 
+[INFO] ArcadeDB ........................................... SUCCESS [  0.318 s]
+[INFO] ArcadeDB Engine .................................... FAILURE [04:52 min]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  04:56 min
+[INFO] Finished at: 2026-12-12T07:43:45Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.5:test (default-test) on project arcadedb-engine: There are test failures.
+[ERROR] 
+[ERROR] See /arcadedb/engine/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+[ERROR] 
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :arcadedb-engine
+/arcadedb/engine/target/surefire-reports/TEST-com.arcadedb.query.sql.executor.ExpandStepTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.arcadedb.query.sql.executor.ExpandStepTest" time="6.313" tests="14" errors="0" skipped="0" failures="2" flakes="0">
+  <properties>
+    <property name="java.specification.version" value="25"/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="java.class.path" value="/arcadedb/engine/target/test-classes:/arcadedb/engine/target/classes:/root/.m2/repository/com/conversantmedia/disruptor/1.2.21/disruptor-1.2.21.jar:/root/.m2/repository/at/yawk/lz4/lz4-java/1.11.0/lz4-java-1.11.0.jar:/root/.m2/repository/org/apache/lucene/lucene-analysis-common/10.4.0/lucene-analysis-common-10.4.0.jar:/root/.m2/repository/org/apache/lucene/lucene-core/10.4.0/lucene-core-10.4.0.jar:/root/.m2/repository/org/apache/lucene/lucene-spatial-extras/10.4.0/lucene-spatial-extras-10.4.0.jar:/root/.m2/repository/org/apache/lucene/lucene-spatial3d/10.4.0/lucene-spatial3d-10.4.0.jar:/root/.m2/repository/io/sgr/s2-geometry-library-java/1.0.0/s2-geometry-library-java-1.0.0.jar:/root/.m2/repository/org/apache/lucene/lucene-queryparser/10.4.0/lucene-queryparser-10.4.0.jar:/root/.m2/repository/org/apache/lucene/lucene-queries/10.4.0/lucene-queries-10.4.0.jar:/root/.m2/repository/org/apache/lucene/lucene-sandbox/10.4.0/lucene-sandbox-10.4.0.jar:/root/.m2/repository/org/apache/lucene/lucene-facet/10.4.0/lucene-facet-10.4.0.jar:/root/.m2/repository/org/locationtech/spatial4j/spatial4j/0.8/spatial4j-0.8.jar:/root/.m2/repository/org/locationtech/jts/jts-core/1.20.0/jts-core-1.20.0.jar:/root/.m2/repository/com/google/code/gson/gson/2.14.0/gson-2.14.0.jar:/root/.m2/repository/com/google/errorprone/error_prone_annotations/2.48.0/error_prone_annotations-2.48.0.jar:/root/.m2/repository/io/github/jbellis/jvector/4.0.0-rc.8/jvector-4.0.0-rc.8.jar:/root/.m2/repository/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar:/root/.m2/repository/org/agrona/agrona/1.20.0/agrona-1.20.0.jar:/root/.m2/repository/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar:/root/.m2/repository/org/yaml/snakeyaml/2.4/snakeyaml-2.4.jar:/root/.m2/repository/org/antlr/antlr4-runtime/4.9.1/antlr4-runtime-4.9.1.jar:/root/.m2/repository/org/graalvm/sdk/graal-sdk/25.0.3/graal-sdk-25.0.3.jar:/root/.m2/repository/org/graalvm/sdk/collections/25.0.3/collections-25.0.3.jar:/root/.m2/repository/org/graalvm/sdk/nativeimage/25.0.3/nativeimage-25.0.3.jar:/root/.m2/repository/org/graalvm/sdk/word/25.0.3/word-25.0.3.jar:/root/.m2/repository/org/graalvm/polyglot/polyglot/25.0.3/polyglot-25.0.3.jar:/root/.m2/repository/org/graalvm/js/js-language/25.0.3/js-language-25.0.3.jar:/root/.m2/repository/org/graalvm/regex/regex/25.0.3/regex-25.0.3.jar:/root/.m2/repository/org/graalvm/truffle/truffle-api/25.0.3/truffle-api-25.0.3.jar:/root/.m2/repository/org/graalvm/shadowed/icu4j/25.0.3/icu4j-25.0.3.jar:/root/.m2/repository/org/graalvm/shadowed/xz/25.0.3/xz-25.0.3.jar:/root/.m2/repository/org/graalvm/truffle/truffle-runtime/25.0.3/truffle-runtime-25.0.3.jar:/root/.m2/repository/org/graalvm/sdk/jniutils/25.0.3/jniutils-25.0.3.jar:/root/.m2/repository/org/graalvm/truffle/truffle-compiler/25.0.3/truffle-compiler-25.0.3.jar:/root/.m2/repository/org/openjdk/jmh/jmh-core/1.37/jmh-core-1.37.jar:/root/.m2/repository/net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.jar:/root/.m2/repository/org/openjdk/jmh/jmh-generator-annprocess/1.37/jmh-generator-annprocess-1.37.jar:/root/.m2/repository/io/micrometer/micrometer-core/1.16.5/micrometer-core-1.16.5.jar:/root/.m2/repository/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar:/root/.m2/repository/io/micrometer/micrometer-commons/1.16.5/micrometer-commons-1.16.5.jar:/root/.m2/repository/io/micrometer/micrometer-observation/1.16.5/micrometer-observation-1.16.5.jar:/root/.m2/repository/org/hdrhistogram/HdrHistogram/2.2.2/HdrHistogram-2.2.2.jar:/root/.m2/repository/org/latencyutils/LatencyUtils/2.0.3/LatencyUtils-2.0.3.jar:/root/.m2/repository/io/cucumber/cucumber-java/7.34.3/cucumber-java-7.34.3.jar:/root/.m2/repository/io/cucumber/cucumber-core/7.34.3/cucumber-core-7.34.3.jar:/root/.m2/repository/io/cucumber/cucumber-gherkin/7.34.3/cucumber-gherkin-7.34.3.jar:/root/.m2/repository/io/cucumber/cucumber-gherkin-messages/7.34.3/cucumber-gherkin-messages-7.34.3.jar:/root/.m2/repository/io/cucumber/gherkin/36.1.0/gherkin-36.1.0.jar:/root/.m2/repository/io/cucumber/messages/30.1.0/messages-30.1.0.jar:/root/.m2/repository/io/cucumber/messages-ndjson/0.3.2/messages-ndjson-0.3.2.jar:/root/.m2/repository/io/cucumber/pretty-formatter/2.4.1/pretty-formatter-2.4.1.jar:/root/.m2/repository/io/cucumber/query/14.7.0/query-14.7.0.jar:/root/.m2/repository/io/cucumber/teamcity-formatter/0.2.0/teamcity-formatter-0.2.0.jar:/root/.m2/repository/io/cucumber/testng-xml-formatter/0.7.0/testng-xml-formatter-0.7.0.jar:/root/.m2/repository/io/cucumber/usage-formatter/0.1.0/usage-formatter-0.1.0.jar:/root/.m2/repository/io/cucumber/tag-expressions/8.1.0/tag-expressions-8.1.0.jar:/root/.m2/repository/io/cucumber/cucumber-expressions/18.1.0/cucumber-expressions-18.1.0.jar:/root/.m2/repository/io/cucumber/cucumber-json-formatter/0.3.2/cucumber-json-formatter-0.3.2.jar:/root/.m2/repository/io/cucumber/datatable/7.34.3/datatable-7.34.3.jar:/root/.m2/repository/io/cucumber/cucumber-plugin/7.34.3/cucumber-plugin-7.34.3.jar:/root/.m2/repository/io/cucumber/docstring/7.34.3/docstring-7.34.3.jar:/root/.m2/repository/io/cucumber/html-formatter/22.3.0/html-formatter-22.3.0.jar:/root/.m2/repository/io/cucumber/junit-xml-formatter/0.11.0/junit-xml-formatter-0.11.0.jar:/root/.m2/repository/io/cucumber/ci-environment/12.0.0/ci-environment-12.0.0.jar:/root/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/root/.m2/repository/io/cucumber/cucumber-junit-platform-engine/7.34.3/cucumber-junit-platform-engine-7.34.3.jar:/root/.m2/repository/org/junit/platform/junit-platform-engine/6.1.0/junit-platform-engine-6.1.0.jar:/root/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/root/.m2/repository/org/junit/platform/junit-platform-commons/6.1.0/junit-platform-commons-6.1.0.jar:/root/.m2/repository/org/junit/platform/junit-platform-suite/6.1.0/junit-platform-suite-6.1.0.jar:/root/.m2/repository/org/junit/platform/junit-platform-suite-api/6.1.0/junit-platform-suite-api-6.1.0.jar:/root/.m2/repository/org/junit/platform/junit-platform-suite-engine/6.1.0/junit-platform-suite-engine-6.1.0.jar:/root/.m2/repository/org/junit/platform/junit-platform-launcher/6.1.0/junit-platform-launcher-6.1.0.jar:/root/.m2/repository/org/slf4j/slf4j-jdk14/2.0.18/slf4j-jdk14-2.0.18.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter/6.1.0/junit-jupiter-6.1.0.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-api/6.1.0/junit-jupiter-api-6.1.0.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-params/6.1.0/junit-jupiter-params-6.1.0.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-engine/6.1.0/junit-jupiter-engine-6.1.0.jar:/root/.m2/repository/org/assertj/assertj-core/3.27.7/assertj-core-3.27.7.jar:/root/.m2/repository/net/bytebuddy/byte-buddy/1.18.3/byte-buddy-1.18.3.jar:/root/.m2/repository/org/mockito/mockito-core/5.23.0/mockito-core-5.23.0.jar:/root/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.7/byte-buddy-agent-1.17.7.jar:/root/.m2/repository/org/objenesis/objenesis/3.3/objenesis-3.3.jar:/root/.m2/repository/org/awaitility/awaitility/4.3.0/awaitility-4.3.0.jar:/root/.m2/repository/org/hamcrest/hamcrest/2.1/hamcrest-2.1.jar:/root/.m2/repository/com/jayway/jsonpath/json-path/3.0.0/json-path-3.0.0.jar:/root/.m2/repository/net/minidev/json-smart/2.6.0/json-smart-2.6.0.jar:/root/.m2/repository/net/minidev/accessors-smart/2.6.0/accessors-smart-2.6.0.jar:/root/.m2/repository/org/ow2/asm/asm/9.7.1/asm-9.7.1.jar:"/>
+    <property name="forkCount" value="1"/>
+    <property name="java.vm.vendor" value="Eclipse Adoptium"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="java.vendor.url" value="https://adoptium.net/"/>
+    <property name="user.timezone" value="Etc/UTC"/>
+    <property name="os.name" value="Linux"/>
+    <property name="java.vm.specification.version" value="25"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="java.net.preferIPv6Addresses" value="false"/>
+    <property name="user.country" value="US"/>
+    <property name="sun.boot.library.path" value="/opt/java/openjdk/lib"/>
+    <property name="sun.java.command" value="/arcadedb/engine/target/surefire/surefirebooter-20261212074325133_3.jar /arcadedb/engine/target/surefire 2026-12-12T07-43-24_422-jvmRun1 surefire-20261212074325133_1tmp surefire_0-20261212074325133_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="test" value="com.arcadedb.query.sql.executor.ExpandStepTest,com.arcadedb.query.sql.executor.ResultInternalTest,com.arcadedb.query.sql.executor.UnwindExpandStepTest"/>
+    <property name="surefire.test.class.path" value="/arcadedb/engine/target/test-classes:/arcadedb/engine/target/classes:/root/.m2/repository/com/conversantmedia/disruptor/1.2.21/disruptor-1.2.21.jar:/root/.m2/repository/at/yawk/lz4/lz4-java/1.11.0/lz4-java-1.11.0.jar:/root/.m2/repository/org/apache/lucene/lucene-analysis-common/10.4.0/lucene-analysis-common-10.4.0.jar:/root/.m2/repository/org/apache/lucene/lucene-core/10.4.0/lucene-core-10.4.0.jar:/root/.m2/repository/org/apache/lucene/lucene-spatial-extras/10.4.0/lucene-spatial-extras-10.4.0.jar:/root/.m2/repository/org/apache/lucene/lucene-spatial3d/10.4.0/lucene-spatial3d-10.4.0.jar:/root/.m2/repository/io/sgr/s2-geometry-library-java/1.0.0/s2-geometry-library-java-1.0.0.jar:/root/.m2/repository/org/apache/lucene/lucene-queryparser/10.4.0/lucene-queryparser-10.4.0.jar:/root/.m2/repository/org/apache/lucene/lucene-queries/10.4.0/lucene-queries-10.4.0.jar:/root/.m2/repository/org/apache/lucene/lucene-sandbox/10.4.0/lucene-sandbox-10.4.0.jar:/root/.m2/repository/org/apache/lucene/lucene-facet/10.4.0/lucene-facet-10.4.0.jar:/root/.m2/repository/org/locationtech/spatial4j/spatial4j/0.8/spatial4j-0.8.jar:/root/.m2/repository/org/locationtech/jts/jts-core/1.20.0/jts-core-1.20.0.jar:/root/.m2/repository/com/google/code/gson/gson/2.14.0/gson-2.14.0.jar:/root/.m2/repository/com/google/errorprone/error_prone_annotations/2.48.0/error_prone_annotations-2.48.0.jar:/root/.m2/repository/io/github/jbellis/jvector/4.0.0-rc.8/jvector-4.0.0-rc.8.jar:/root/.m2/repository/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar:/root/.m2/repository/org/agrona/agrona/1.20.0/agrona-1.20.0.jar:/root/.m2/repository/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar:/root/.m2/repository/org/yaml/snakeyaml/2.4/snakeyaml-2.4.jar:/root/.m2/repository/org/antlr/antlr4-runtime/4.9.1/antlr4-runtime-4.9.1.jar:/root/.m2/repository/org/graalvm/sdk/graal-sdk/25.0.3/graal-sdk-25.0.3.jar:/root/.m2/repository/org/graalvm/sdk/collections/25.0.3/collections-25.0.3.jar:/root/.m2/repository/org/graalvm/sdk/nativeimage/25.0.3/nativeimage-25.0.3.jar:/root/.m2/repository/org/graalvm/sdk/word/25.0.3/word-25.0.3.jar:/root/.m2/repository/org/graalvm/polyglot/polyglot/25.0.3/polyglot-25.0.3.jar:/root/.m2/repository/org/graalvm/js/js-language/25.0.3/js-language-25.0.3.jar:/root/.m2/repository/org/graalvm/regex/regex/25.0.3/regex-25.0.3.jar:/root/.m2/repository/org/graalvm/truffle/truffle-api/25.0.3/truffle-api-25.0.3.jar:/root/.m2/repository/org/graalvm/shadowed/icu4j/25.0.3/icu4j-25.0.3.jar:/root/.m2/repository/org/graalvm/shadowed/xz/25.0.3/xz-25.0.3.jar:/root/.m2/repository/org/graalvm/truffle/truffle-runtime/25.0.3/truffle-runtime-25.0.3.jar:/root/.m2/repository/org/graalvm/sdk/jniutils/25.0.3/jniutils-25.0.3.jar:/root/.m2/repository/org/graalvm/truffle/truffle-compiler/25.0.3/truffle-compiler-25.0.3.jar:/root/.m2/repository/org/openjdk/jmh/jmh-core/1.37/jmh-core-1.37.jar:/root/.m2/repository/net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.jar:/root/.m2/repository/org/openjdk/jmh/jmh-generator-annprocess/1.37/jmh-generator-annprocess-1.37.jar:/root/.m2/repository/io/micrometer/micrometer-core/1.16.5/micrometer-core-1.16.5.jar:/root/.m2/repository/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar:/root/.m2/repository/io/micrometer/micrometer-commons/1.16.5/micrometer-commons-1.16.5.jar:/root/.m2/repository/io/micrometer/micrometer-observation/1.16.5/micrometer-observation-1.16.5.jar:/root/.m2/repository/org/hdrhistogram/HdrHistogram/2.2.2/HdrHistogram-2.2.2.jar:/root/.m2/repository/org/latencyutils/LatencyUtils/2.0.3/LatencyUtils-2.0.3.jar:/root/.m2/repository/io/cucumber/cucumber-java/7.34.3/cucumber-java-7.34.3.jar:/root/.m2/repository/io/cucumber/cucumber-core/7.34.3/cucumber-core-7.34.3.jar:/root/.m2/repository/io/cucumber/cucumber-gherkin/7.34.3/cucumber-gherkin-7.34.3.jar:/root/.m2/repository/io/cucumber/cucumber-gherkin-messages/7.34.3/cucumber-gherkin-messages-7.34.3.jar:/root/.m2/repository/io/cucumber/gherkin/36.1.0/gherkin-36.1.0.jar:/root/.m2/repository/io/cucumber/messages/30.1.0/messages-30.1.0.jar:/root/.m2/repository/io/cucumber/messages-ndjson/0.3.2/messages-ndjson-0.3.2.jar:/root/.m2/repository/io/cucumber/pretty-formatter/2.4.1/pretty-formatter-2.4.1.jar:/root/.m2/repository/io/cucumber/query/14.7.0/query-14.7.0.jar:/root/.m2/repository/io/cucumber/teamcity-formatter/0.2.0/teamcity-formatter-0.2.0.jar:/root/.m2/repository/io/cucumber/testng-xml-formatter/0.7.0/testng-xml-formatter-0.7.0.jar:/root/.m2/repository/io/cucumber/usage-formatter/0.1.0/usage-formatter-0.1.0.jar:/root/.m2/repository/io/cucumber/tag-expressions/8.1.0/tag-expressions-8.1.0.jar:/root/.m2/repository/io/cucumber/cucumber-expressions/18.1.0/cucumber-expressions-18.1.0.jar:/root/.m2/repository/io/cucumber/cucumber-json-formatter/0.3.2/cucumber-json-formatter-0.3.2.jar:/root/.m2/repository/io/cucumber/datatable/7.34.3/datatable-7.34.3.jar:/root/.m2/repository/io/cucumber/cucumber-plugin/7.34.3/cucumber-plugin-7.34.3.jar:/root/.m2/repository/io/cucumber/docstring/7.34.3/docstring-7.34.3.jar:/root/.m2/repository/io/cucumber/html-formatter/22.3.0/html-formatter-22.3.0.jar:/root/.m2/repository/io/cucumber/junit-xml-formatter/0.11.0/junit-xml-formatter-0.11.0.jar:/root/.m2/repository/io/cucumber/ci-environment/12.0.0/ci-environment-12.0.0.jar:/root/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/root/.m2/repository/io/cucumber/cucumber-junit-platform-engine/7.34.3/cucumber-junit-platform-engine-7.34.3.jar:/root/.m2/repository/org/junit/platform/junit-platform-engine/6.1.0/junit-platform-engine-6.1.0.jar:/root/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/root/.m2/repository/org/junit/platform/junit-platform-commons/6.1.0/junit-platform-commons-6.1.0.jar:/root/.m2/repository/org/junit/platform/junit-platform-suite/6.1.0/junit-platform-suite-6.1.0.jar:/root/.m2/repository/org/junit/platform/junit-platform-suite-api/6.1.0/junit-platform-suite-api-6.1.0.jar:/root/.m2/repository/org/junit/platform/junit-platform-suite-engine/6.1.0/junit-platform-suite-engine-6.1.0.jar:/root/.m2/repository/org/junit/platform/junit-platform-launcher/6.1.0/junit-platform-launcher-6.1.0.jar:/root/.m2/repository/org/slf4j/slf4j-jdk14/2.0.18/slf4j-jdk14-2.0.18.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter/6.1.0/junit-jupiter-6.1.0.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-api/6.1.0/junit-jupiter-api-6.1.0.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-params/6.1.0/junit-jupiter-params-6.1.0.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-engine/6.1.0/junit-jupiter-engine-6.1.0.jar:/root/.m2/repository/org/assertj/assertj-core/3.27.7/assertj-core-3.27.7.jar:/root/.m2/repository/net/bytebuddy/byte-buddy/1.18.3/byte-buddy-1.18.3.jar:/root/.m2/repository/org/mockito/mockito-core/5.23.0/mockito-core-5.23.0.jar:/root/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.7/byte-buddy-agent-1.17.7.jar:/root/.m2/repository/org/objenesis/objenesis/3.3/objenesis-3.3.jar:/root/.m2/repository/org/awaitility/awaitility/4.3.0/awaitility-4.3.0.jar:/root/.m2/repository/org/hamcrest/hamcrest/2.1/hamcrest-2.1.jar:/root/.m2/repository/com/jayway/jsonpath/json-path/3.0.0/json-path-3.0.0.jar:/root/.m2/repository/net/minidev/json-smart/2.6.0/json-smart-2.6.0.jar:/root/.m2/repository/net/minidev/accessors-smart/2.6.0/accessors-smart-2.6.0.jar:/root/.m2/repository/org/ow2/asm/asm/9.7.1/asm-9.7.1.jar:"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="/root"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="surefire.useFile" value="false"/>
+    <property name="java.version.date" value="2026-04-21"/>
+    <property name="java.home" value="/opt/java/openjdk"/>
+    <property name="file.separator" value="/"/>
+    <property name="basedir" value="/arcadedb/engine"/>
+    <property name="java.vm.compressedOopsMode" value="32-bit"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="surefire.real.class.path" value="/arcadedb/engine/target/surefire/surefirebooter-20261212074325133_3.jar"/>
+    <property name="polyglot.engine.WarnInterpreterOnly" value="false"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="25.0.3+9-LTS"/>
+    <property name="user.name" value="root"/>
+    <property name="stdout.encoding" value="UTF-8"/>
+    <property name="path.separator" value=":"/>
+    <property name="os.version" value="7.0.0-27-generic"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="Temurin-25.0.3+9"/>
+    <property name="localRepository" value="/root/.m2/repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/adoptium/adoptium-support/issues"/>
+    <property name="java.io.tmpdir" value="/tmp"/>
+    <property name="java.version" value="25.0.3"/>
+    <property name="user.dir" value="/arcadedb/engine"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="native.encoding" value="UTF-8"/>
+    <property name="trimStackTrace" value="false"/>
+    <property name="java.library.path" value="/usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib"/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="UTF-8"/>
+    <property name="java.vendor" value="Eclipse Adoptium"/>
+    <property name="java.vm.version" value="25.0.3+9-LTS"/>
+    <property name="stdin.encoding" value="UTF-8"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="69.0"/>
+  </properties>
+  <testcase name="shouldExpandNonExistentField" classname="com.arcadedb.query.sql.executor.ExpandStepTest" time="4.105"/>
+  <testcase name="expandWithAliasUsesAliasAsPropertyName" classname="com.arcadedb.query.sql.executor.ExpandStepTest" time="0.211">
+    <failure message="&#10;Expecting actual:&#10;  [&quot;value&quot;]&#10;to contain exactly (and in same order):&#10;  [&quot;test&quot;]&#10;but some elements were not found:&#10;  [&quot;test&quot;]&#10;and others were not expected:&#10;  [&quot;value&quot;]&#10;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: 
+
+Expecting actual:
+  ["value"]
+to contain exactly (and in same order):
+  ["test"]
+but some elements were not found:
+  ["test"]
+and others were not expected:
+  ["value"]
+
+	at com.arcadedb.query.sql.executor.ExpandStepTest.expandWithAliasUsesAliasAsPropertyName(ExpandStepTest.java:268)
+]]></failure>
+  </testcase>
+  <testcase name="shouldExpandSingleValue" classname="com.arcadedb.query.sql.executor.ExpandStepTest" time="0.107"/>
+  <testcase name="shouldExpandEmptyCollection" classname="com.arcadedb.query.sql.executor.ExpandStepTest" time="0.101"/>
+  <testcase name="shouldExpandMultipleCollections" classname="com.arcadedb.query.sql.executor.ExpandStepTest" time="0.104"/>
+  <testcase name="expandStringListWithAliasUsesAliasAsPropertyName" classname="com.arcadedb.query.sql.executor.ExpandStepTest" time="0.186">
+    <failure message="&#10;Expecting actual:&#10;  [&quot;value&quot;]&#10;to contain exactly (and in same order):&#10;  [&quot;tag&quot;]&#10;but some elements were not found:&#10;  [&quot;tag&quot;]&#10;and others were not expected:&#10;  [&quot;value&quot;]&#10;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: 
+
+Expecting actual:
+  ["value"]
+to contain exactly (and in same order):
+  ["tag"]
+but some elements were not found:
+  ["tag"]
+and others were not expected:
+  ["value"]
+
+	at com.arcadedb.query.sql.executor.ExpandStepTest.expandStringListWithAliasUsesAliasAsPropertyName(ExpandStepTest.java:305)
+]]></failure>
+  </testcase>
+  <testcase name="shouldExpandNestedDocuments" classname="com.arcadedb.query.sql.executor.ExpandStepTest" time="0.118"/>
+  <testcase name="shouldExpandCollection" classname="com.arcadedb.query.sql.executor.ExpandStepTest" time="0.101"/>
+  <testcase name="shouldExpandStrings" classname="com.arcadedb.query.sql.executor.ExpandStepTest" time="0.099"/>
+  <testcase name="shouldExpandWithLimit" classname="com.arcadedb.query.sql.executor.ExpandStepTest" time="0.113"/>
+  <testcase name="shouldExpandWithWhereClause" classname="com.arcadedb.query.sql.executor.ExpandStepTest" time="0.3"/>
+  <testcase name="expandWithoutAliasUsesValueAsPropertyName" classname="com.arcadedb.query.sql.executor.ExpandStepTest" time="0.016"/>
+  <testcase name="shouldExpandLargeCollection" classname="com.arcadedb.query.sql.executor.ExpandStepTest" time="0.021"/>
+  <testcase name="expandDocumentListWithAliasPreservesDocumentProperties" classname="com.arcadedb.query.sql.executor.ExpandStepTest" time="0.105"/>
+</testsuite>/arcadedb/engine/target/surefire-reports/TEST-com.arcadedb.query.sql.executor.ResultInternalTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.arcadedb.query.sql.executor.ResultInternalTest" time="2.486" tests="8" errors="0" skipped="0" failures="0" flakes="0">
+  <properties>
+    <property name="java.specification.version" value="25"/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="java.class.path" value="/arcadedb/engine/target/test-classes:/arcadedb/engine/target/classes:/root/.m2/repository/com/conversantmedia/disruptor/1.2.21/disruptor-1.2.21.jar:/root/.m2/repository/at/yawk/lz4/lz4-java/1.11.0/lz4-java-1.11.0.jar:/root/.m2/repository/org/apache/lucene/lucene-analysis-common/10.4.0/lucene-analysis-common-10.4.0.jar:/root/.m2/repository/org/apache/lucene/lucene-core/10.4.0/lucene-core-10.4.0.jar:/root/.m2/repository/org/apache/lucene/lucene-spatial-extras/10.4.0/lucene-spatial-extras-10.4.0.jar:/root/.m2/repository/org/apache/lucene/lucene-spatial3d/10.4.0/lucene-spatial3d-10.4.0.jar:/root/.m2/repository/io/sgr/s2-geometry-library-java/1.0.0/s2-geometry-library-java-1.0.0.jar:/root/.m2/repository/org/apache/lucene/lucene-queryparser/10.4.0/lucene-queryparser-10.4.0.jar:/root/.m2/repository/org/apache/lucene/lucene-queries/10.4.0/lucene-queries-10.4.0.jar:/root/.m2/repository/org/apache/lucene/lucene-sandbox/10.4.0/lucene-sandbox-10.4.0.jar:/root/.m2/repository/org/apache/lucene/lucene-facet/10.4.0/lucene-facet-10.4.0.jar:/root/.m2/repository/org/locationtech/spatial4j/spatial4j/0.8/spatial4j-0.8.jar:/root/.m2/repository/org/locationtech/jts/jts-core/1.20.0/jts-core-1.20.0.jar:/root/.m2/repository/com/google/code/gson/gson/2.14.0/gson-2.14.0.jar:/root/.m2/repository/com/google/errorprone/error_prone_annotations/2.48.0/error_prone_annotations-2.48.0.jar:/root/.m2/repository/io/github/jbellis/jvector/4.0.0-rc.8/jvector-4.0.0-rc.8.jar:/root/.m2/repository/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar:/root/.m2/repository/org/agrona/agrona/1.20.0/agrona-1.20.0.jar:/root/.m2/repository/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar:/root/.m2/repository/org/yaml/snakeyaml/2.4/snakeyaml-2.4.jar:/root/.m2/repository/org/antlr/antlr4-runtime/4.9.1/antlr4-runtime-4.9.1.jar:/root/.m2/repository/org/graalvm/sdk/graal-sdk/25.0.3/graal-sdk-25.0.3.jar:/root/.m2/repository/org/graalvm/sdk/collections/25.0.3/collections-25.0.3.jar:/root/.m2/repository/org/graalvm/sdk/nativeimage/25.0.3/nativeimage-25.0.3.jar:/root/.m2/repository/org/graalvm/sdk/word/25.0.3/word-25.0.3.jar:/root/.m2/repository/org/graalvm/polyglot/polyglot/25.0.3/polyglot-25.0.3.jar:/root/.m2/repository/org/graalvm/js/js-language/25.0.3/js-language-25.0.3.jar:/root/.m2/repository/org/graalvm/regex/regex/25.0.3/regex-25.0.3.jar:/root/.m2/repository/org/graalvm/truffle/truffle-api/25.0.3/truffle-api-25.0.3.jar:/root/.m2/repository/org/graalvm/shadowed/icu4j/25.0.3/icu4j-25.0.3.jar:/root/.m2/repository/org/graalvm/shadowed/xz/25.0.3/xz-25.0.3.jar:/root/.m2/repository/org/graalvm/truffle/truffle-runtime/25.0.3/truffle-runtime-25.0.3.jar:/root/.m2/repository/org/graalvm/sdk/jniutils/25.0.3/jniutils-25.0.3.jar:/root/.m2/repository/org/graalvm/truffle/truffle-compiler/25.0.3/truffle-compiler-25.0.3.jar:/root/.m2/repository/org/openjdk/jmh/jmh-core/1.37/jmh-core-1.37.jar:/root/.m2/repository/net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.jar:/root/.m2/repository/org/openjdk/jmh/jmh-generator-annprocess/1.37/jmh-generator-annprocess-1.37.jar:/root/.m2/repository/io/micrometer/micrometer-core/1.16.5/micrometer-core-1.16.5.jar:/root/.m2/repository/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar:/root/.m2/repository/io/micrometer/micrometer-commons/1.16.5/micrometer-commons-1.16.5.jar:/root/.m2/repository/io/micrometer/micrometer-observation/1.16.5/micrometer-observation-1.16.5.jar:/root/.m2/repository/org/hdrhistogram/HdrHistogram/2.2.2/HdrHistogram-2.2.2.jar:/root/.m2/repository/org/latencyutils/LatencyUtils/2.0.3/LatencyUtils-2.0.3.jar:/root/.m2/repository/io/cucumber/cucumber-java/7.34.3/cucumber-java-7.34.3.jar:/root/.m2/repository/io/cucumber/cucumber-core/7.34.3/cucumber-core-7.34.3.jar:/root/.m2/repository/io/cucumber/cucumber-gherkin/7.34.3/cucumber-gherkin-7.34.3.jar:/root/.m2/repository/io/cucumber/cucumber-gherkin-messages/7.34.3/cucumber-gherkin-messages-7.34.3.jar:/root/.m2/repository/io/cucumber/gherkin/36.1.0/gherkin-36.1.0.jar:/root/.m2/repository/io/cucumber/messages/30.1.0/messages-30.1.0.jar:/root/.m2/repository/io/cucumber/messages-ndjson/0.3.2/messages-ndjson-0.3.2.jar:/root/.m2/repository/io/cucumber/pretty-formatter/2.4.1/pretty-formatter-2.4.1.jar:/root/.m2/repository/io/cucumber/query/14.7.0/query-14.7.0.jar:/root/.m2/repository/io/cucumber/teamcity-formatter/0.2.0/teamcity-formatter-0.2.0.jar:/root/.m2/repository/io/cucumber/testng-xml-formatter/0.7.0/testng-xml-formatter-0.7.0.jar:/root/.m2/repository/io/cucumber/usage-formatter/0.1.0/usage-formatter-0.1.0.jar:/root/.m2/repository/io/cucumber/tag-expressions/8.1.0/tag-expressions-8.1.0.jar:/root/.m2/repository/io/cucumber/cucumber-expressions/18.1.0/cucumber-expressions-18.1.0.jar:/root/.m2/repository/io/cucumber/cucumber-json-formatter/0.3.2/cucumber-json-formatter-0.3.2.jar:/root/.m2/repository/io/cucumber/datatable/7.34.3/datatable-7.34.3.jar:/root/.m2/repository/io/cucumber/cucumber-plugin/7.34.3/cucumber-plugin-7.34.3.jar:/root/.m2/repository/io/cucumber/docstring/7.34.3/docstring-7.34.3.jar:/root/.m2/repository/io/cucumber/html-formatter/22.3.0/html-formatter-22.3.0.jar:/root/.m2/repository/io/cucumber/junit-xml-formatter/0.11.0/junit-xml-formatter-0.11.0.jar:/root/.m2/repository/io/cucumber/ci-environment/12.0.0/ci-environment-12.0.0.jar:/root/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/root/.m2/repository/io/cucumber/cucumber-junit-platform-engine/7.34.3/cucumber-junit-platform-engine-7.34.3.jar:/root/.m2/repository/org/junit/platform/junit-platform-engine/6.1.0/junit-platform-engine-6.1.0.jar:/root/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/root/.m2/repository/org/junit/platform/junit-platform-commons/6.1.0/junit-platform-commons-6.1.0.jar:/root/.m2/repository/org/junit/platform/junit-platform-suite/6.1.0/junit-platform-suite-6.1.0.jar:/root/.m2/repository/org/junit/platform/junit-platform-suite-api/6.1.0/junit-platform-suite-api-6.1.0.jar:/root/.m2/repository/org/junit/platform/junit-platform-suite-engine/6.1.0/junit-platform-suite-engine-6.1.0.jar:/root/.m2/repository/org/junit/platform/junit-platform-launcher/6.1.0/junit-platform-launcher-6.1.0.jar:/root/.m2/repository/org/slf4j/slf4j-jdk14/2.0.18/slf4j-jdk14-2.0.18.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter/6.1.0/junit-jupiter-6.1.0.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-api/6.1.0/junit-jupiter-api-6.1.0.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-params/6.1.0/junit-jupiter-params-6.1.0.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-engine/6.1.0/junit-jupiter-engine-6.1.0.jar:/root/.m2/repository/org/assertj/assertj-core/3.27.7/assertj-core-3.27.7.jar:/root/.m2/repository/net/bytebuddy/byte-buddy/1.18.3/byte-buddy-1.18.3.jar:/root/.m2/repository/org/mockito/mockito-core/5.23.0/mockito-core-5.23.0.jar:/root/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.7/byte-buddy-agent-1.17.7.jar:/root/.m2/repository/org/objenesis/objenesis/3.3/objenesis-3.3.jar:/root/.m2/repository/org/awaitility/awaitility/4.3.0/awaitility-4.3.0.jar:/root/.m2/repository/org/hamcrest/hamcrest/2.1/hamcrest-2.1.jar:/root/.m2/repository/com/jayway/jsonpath/json-path/3.0.0/json-path-3.0.0.jar:/root/.m2/repository/net/minidev/json-smart/2.6.0/json-smart-2.6.0.jar:/root/.m2/repository/net/minidev/accessors-smart/2.6.0/accessors-smart-2.6.0.jar:/root/.m2/repository/org/ow2/asm/asm/9.7.1/asm-9.7.1.jar:"/>
+    <property name="forkCount" value="1"/>
+    <property name="java.vm.vendor" value="Eclipse Adoptium"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="java.vendor.url" value="https://adoptium.net/"/>
+    <property name="user.timezone" value="Etc/UTC"/>
+    <property name="os.name" value="Linux"/>
+    <property name="java.vm.specification.version" value="25"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="java.net.preferIPv6Addresses" value="false"/>
+    <property name="user.country" value="US"/>
+    <property name="sun.boot.library.path" value="/opt/java/openjdk/lib"/>
+    <property name="sun.java.command" value="/arcadedb/engine/target/surefire/surefirebooter-20261212074325133_3.jar /arcadedb/engine/target/surefire 2026-12-12T07-43-24_422-jvmRun1 surefire-20261212074325133_1tmp surefire_0-20261212074325133_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="test" value="com.arcadedb.query.sql.executor.ExpandStepTest,com.arcadedb.query.sql.executor.ResultInternalTest,com.arcadedb.query.sql.executor.UnwindExpandStepTest"/>
+    <property name="surefire.test.class.path" value="/arcadedb/engine/target/test-classes:/arcadedb/engine/target/classes:/root/.m2/repository/com/conversantmedia/disruptor/1.2.21/disruptor-1.2.21.jar:/root/.m2/repository/at/yawk/lz4/lz4-java/1.11.0/lz4-java-1.11.0.jar:/root/.m2/repository/org/apache/lucene/lucene-analysis-common/10.4.0/lucene-analysis-common-10.4.0.jar:/root/.m2/repository/org/apache/lucene/lucene-core/10.4.0/lucene-core-10.4.0.jar:/root/.m2/repository/org/apache/lucene/lucene-spatial-extras/10.4.0/lucene-spatial-extras-10.4.0.jar:/root/.m2/repository/org/apache/lucene/lucene-spatial3d/10.4.0/lucene-spatial3d-10.4.0.jar:/root/.m2/repository/io/sgr/s2-geometry-library-java/1.0.0/s2-geometry-library-java-1.0.0.jar:/root/.m2/repository/org/apache/lucene/lucene-queryparser/10.4.0/lucene-queryparser-10.4.0.jar:/root/.m2/repository/org/apache/lucene/lucene-queries/10.4.0/lucene-queries-10.4.0.jar:/root/.m2/repository/org/apache/lucene/lucene-sandbox/10.4.0/lucene-sandbox-10.4.0.jar:/root/.m2/repository/org/apache/lucene/lucene-facet/10.4.0/lucene-facet-10.4.0.jar:/root/.m2/repository/org/locationtech/spatial4j/spatial4j/0.8/spatial4j-0.8.jar:/root/.m2/repository/org/locationtech/jts/jts-core/1.20.0/jts-core-1.20.0.jar:/root/.m2/repository/com/google/code/gson/gson/2.14.0/gson-2.14.0.jar:/root/.m2/repository/com/google/errorprone/error_prone_annotations/2.48.0/error_prone_annotations-2.48.0.jar:/root/.m2/repository/io/github/jbellis/jvector/4.0.0-rc.8/jvector-4.0.0-rc.8.jar:/root/.m2/repository/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar:/root/.m2/repository/org/agrona/agrona/1.20.0/agrona-1.20.0.jar:/root/.m2/repository/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar:/root/.m2/repository/org/yaml/snakeyaml/2.4/snakeyaml-2.4.jar:/root/.m2/repository/org/antlr/antlr4-runtime/4.9.1/antlr4-runtime-4.9.1.jar:/root/.m2/repository/org/graalvm/sdk/graal-sdk/25.0.3/graal-sdk-25.0.3.jar:/root/.m2/repository/org/graalvm/sdk/collections/25.0.3/collections-25.0.3.jar:/root/.m2/repository/org/graalvm/sdk/nativeimage/25.0.3/nativeimage-25.0.3.jar:/root/.m2/repository/org/graalvm/sdk/word/25.0.3/word-25.0.3.jar:/root/.m2/repository/org/graalvm/polyglot/polyglot/25.0.3/polyglot-25.0.3.jar:/root/.m2/repository/org/graalvm/js/js-language/25.0.3/js-language-25.0.3.jar:/root/.m2/repository/org/graalvm/regex/regex/25.0.3/regex-25.0.3.jar:/root/.m2/repository/org/graalvm/truffle/truffle-api/25.0.3/truffle-api-25.0.3.jar:/root/.m2/repository/org/graalvm/shadowed/icu4j/25.0.3/icu4j-25.0.3.jar:/root/.m2/repository/org/graalvm/shadowed/xz/25.0.3/xz-25.0.3.jar:/root/.m2/repository/org/graalvm/truffle/truffle-runtime/25.0.3/truffle-runtime-25.0.3.jar:/root/.m2/repository/org/graalvm/sdk/jniutils/25.0.3/jniutils-25.0.3.jar:/root/.m2/repository/org/graalvm/truffle/truffle-compiler/25.0.3/truffle-compiler-25.0.3.jar:/root/.m2/repository/org/openjdk/jmh/jmh-core/1.37/jmh-core-1.37.jar:/root/.m2/repository/net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.jar:/root/.m2/repository/org/openjdk/jmh/jmh-generator-annprocess/1.37/jmh-generator-annprocess-1.37.jar:/root/.m2/repository/io/micrometer/micrometer-core/1.16.5/micrometer-core-1.16.5.jar:/root/.m2/repository/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar:/root/.m2/repository/io/micrometer/micrometer-commons/1.16.5/micrometer-commons-1.16.5.jar:/root/.m2/repository/io/micrometer/micrometer-observation/1.16.5/micrometer-observation-1.16.5.jar:/root/.m2/repository/org/hdrhistogram/HdrHistogram/2.2.2/HdrHistogram-2.2.2.jar:/root/.m2/repository/org/latencyutils/LatencyUtils/2.0.3/LatencyUtils-2.0.3.jar:/root/.m2/repository/io/cucumber/cucumber-java/7.34.3/cucumber-java-7.34.3.jar:/root/.m2/repository/io/cucumber/cucumber-core/7.34.3/cucumber-core-7.34.3.jar:/root/.m2/repository/io/cucumber/cucumber-gherkin/7.34.3/cucumber-gherkin-7.34.3.jar:/root/.m2/repository/io/cucumber/cucumber-gherkin-messages/7.34.3/cucumber-gherkin-messages-7.34.3.jar:/root/.m2/repository/io/cucumber/gherkin/36.1.0/gherkin-36.1.0.jar:/root/.m2/repository/io/cucumber/messages/30.1.0/messages-30.1.0.jar:/root/.m2/repository/io/cucumber/messages-ndjson/0.3.2/messages-ndjson-0.3.2.jar:/root/.m2/repository/io/cucumber/pretty-formatter/2.4.1/pretty-formatter-2.4.1.jar:/root/.m2/repository/io/cucumber/query/14.7.0/query-14.7.0.jar:/root/.m2/repository/io/cucumber/teamcity-formatter/0.2.0/teamcity-formatter-0.2.0.jar:/root/.m2/repository/io/cucumber/testng-xml-formatter/0.7.0/testng-xml-formatter-0.7.0.jar:/root/.m2/repository/io/cucumber/usage-formatter/0.1.0/usage-formatter-0.1.0.jar:/root/.m2/repository/io/cucumber/tag-expressions/8.1.0/tag-expressions-8.1.0.jar:/root/.m2/repository/io/cucumber/cucumber-expressions/18.1.0/cucumber-expressions-18.1.0.jar:/root/.m2/repository/io/cucumber/cucumber-json-formatter/0.3.2/cucumber-json-formatter-0.3.2.jar:/root/.m2/repository/io/cucumber/datatable/7.34.3/datatable-7.34.3.jar:/root/.m2/repository/io/cucumber/cucumber-plugin/7.34.3/cucumber-plugin-7.34.3.jar:/root/.m2/repository/io/cucumber/docstring/7.34.3/docstring-7.34.3.jar:/root/.m2/repository/io/cucumber/html-formatter/22.3.0/html-formatter-22.3.0.jar:/root/.m2/repository/io/cucumber/junit-xml-formatter/0.11.0/junit-xml-formatter-0.11.0.jar:/root/.m2/repository/io/cucumber/ci-environment/12.0.0/ci-environment-12.0.0.jar:/root/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/root/.m2/repository/io/cucumber/cucumber-junit-platform-engine/7.34.3/cucumber-junit-platform-engine-7.34.3.jar:/root/.m2/repository/org/junit/platform/junit-platform-engine/6.1.0/junit-platform-engine-6.1.0.jar:/root/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/root/.m2/repository/org/junit/platform/junit-platform-commons/6.1.0/junit-platform-commons-6.1.0.jar:/root/.m2/repository/org/junit/platform/junit-platform-suite/6.1.0/junit-platform-suite-6.1.0.jar:/root/.m2/repository/org/junit/platform/junit-platform-suite-api/6.1.0/junit-platform-suite-api-6.1.0.jar:/root/.m2/repository/org/junit/platform/junit-platform-suite-engine/6.1.0/junit-platform-suite-engine-6.1.0.jar:/root/.m2/repository/org/junit/platform/junit-platform-launcher/6.1.0/junit-platform-launcher-6.1.0.jar:/root/.m2/repository/org/slf4j/slf4j-jdk14/2.0.18/slf4j-jdk14-2.0.18.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter/6.1.0/junit-jupiter-6.1.0.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-api/6.1.0/junit-jupiter-api-6.1.0.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-params/6.1.0/junit-jupiter-params-6.1.0.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-engine/6.1.0/junit-jupiter-engine-6.1.0.jar:/root/.m2/repository/org/assertj/assertj-core/3.27.7/assertj-core-3.27.7.jar:/root/.m2/repository/net/bytebuddy/byte-buddy/1.18.3/byte-buddy-1.18.3.jar:/root/.m2/repository/org/mockito/mockito-core/5.23.0/mockito-core-5.23.0.jar:/root/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.7/byte-buddy-agent-1.17.7.jar:/root/.m2/repository/org/objenesis/objenesis/3.3/objenesis-3.3.jar:/root/.m2/repository/org/awaitility/awaitility/4.3.0/awaitility-4.3.0.jar:/root/.m2/repository/org/hamcrest/hamcrest/2.1/hamcrest-2.1.jar:/root/.m2/repository/com/jayway/jsonpath/json-path/3.0.0/json-path-3.0.0.jar:/root/.m2/repository/net/minidev/json-smart/2.6.0/json-smart-2.6.0.jar:/root/.m2/repository/net/minidev/accessors-smart/2.6.0/accessors-smart-2.6.0.jar:/root/.m2/repository/org/ow2/asm/asm/9.7.1/asm-9.7.1.jar:"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="/root"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="surefire.useFile" value="false"/>
+    <property name="java.version.date" value="2026-04-21"/>
+    <property name="java.home" value="/opt/java/openjdk"/>
+    <property name="file.separator" value="/"/>
+    <property name="basedir" value="/arcadedb/engine"/>
+    <property name="java.vm.compressedOopsMode" value="32-bit"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="surefire.real.class.path" value="/arcadedb/engine/target/surefire/surefirebooter-20261212074325133_3.jar"/>
+    <property name="polyglot.engine.WarnInterpreterOnly" value="false"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="25.0.3+9-LTS"/>
+    <property name="user.name" value="root"/>
+    <property name="stdout.encoding" value="UTF-8"/>
+    <property name="path.separator" value=":"/>
+    <property name="os.version" value="7.0.0-27-generic"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="Temurin-25.0.3+9"/>
+    <property name="localRepository" value="/root/.m2/repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/adoptium/adoptium-support/issues"/>
+    <property name="java.io.tmpdir" value="/tmp"/>
+    <property name="java.version" value="25.0.3"/>
+    <property name="user.dir" value="/arcadedb/engine"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="native.encoding" value="UTF-8"/>
+    <property name="trimStackTrace" value="false"/>
+    <property name="java.library.path" value="/usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib"/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="UTF-8"/>
+    <property name="java.vendor" value="Eclipse Adoptium"/>
+    <property name="java.vm.version" value="25.0.3+9-LTS"/>
+    <property name="stdin.encoding" value="UTF-8"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="69.0"/>
+  </properties>
+  <testcase name="getPropertyFallsThroughToElementWhenContentDoesNotContainKey" classname="com.arcadedb.query.sql.executor.ResultInternalTest" time="1.8"/>
+  <testcase name="similarityBoundaryValues" classname="com.arcadedb.query.sql.executor.ResultInternalTest" time="0.111"/>
+  <testcase name="getPropertyAfterRemoveDoesNotFallThroughToElement" classname="com.arcadedb.query.sql.executor.ResultInternalTest" time="0.091"/>
+  <testcase name="getPropertyDoesNotFallThroughWhenContentHasOtherKeys" classname="com.arcadedb.query.sql.executor.ResultInternalTest" time="0.09"/>
+  <testcase name="similarityProperty" classname="com.arcadedb.query.sql.executor.ResultInternalTest" time="0.004"/>
+  <testcase name="similarityDefaultsToZero" classname="com.arcadedb.query.sql.executor.ResultInternalTest" time="0.069"/>
+  <testcase name="getPropertyUsesContentWhenKeyPresent" classname="com.arcadedb.query.sql.executor.ResultInternalTest" time="0.039"/>
+  <testcase name="similarityNotInPropertyNamesWhenZero" classname="com.arcadedb.query.sql.executor.ResultInternalTest" time="0.005"/>
+</testsuite>/arcadedb/engine/target/surefire-reports/TEST-com.arcadedb.query.sql.executor.UnwindExpandStepTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.arcadedb.query.sql.executor.UnwindExpandStepTest" time="3.786" tests="17" errors="0" skipped="0" failures="0" flakes="0">
+  <properties>
+    <property name="java.specification.version" value="25"/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="java.class.path" value="/arcadedb/engine/target/test-classes:/arcadedb/engine/target/classes:/root/.m2/repository/com/conversantmedia/disruptor/1.2.21/disruptor-1.2.21.jar:/root/.m2/repository/at/yawk/lz4/lz4-java/1.11.0/lz4-java-1.11.0.jar:/root/.m2/repository/org/apache/lucene/lucene-analysis-common/10.4.0/lucene-analysis-common-10.4.0.jar:/root/.m2/repository/org/apache/lucene/lucene-core/10.4.0/lucene-core-10.4.0.jar:/root/.m2/repository/org/apache/lucene/lucene-spatial-extras/10.4.0/lucene-spatial-extras-10.4.0.jar:/root/.m2/repository/org/apache/lucene/lucene-spatial3d/10.4.0/lucene-spatial3d-10.4.0.jar:/root/.m2/repository/io/sgr/s2-geometry-library-java/1.0.0/s2-geometry-library-java-1.0.0.jar:/root/.m2/repository/org/apache/lucene/lucene-queryparser/10.4.0/lucene-queryparser-10.4.0.jar:/root/.m2/repository/org/apache/lucene/lucene-queries/10.4.0/lucene-queries-10.4.0.jar:/root/.m2/repository/org/apache/lucene/lucene-sandbox/10.4.0/lucene-sandbox-10.4.0.jar:/root/.m2/repository/org/apache/lucene/lucene-facet/10.4.0/lucene-facet-10.4.0.jar:/root/.m2/repository/org/locationtech/spatial4j/spatial4j/0.8/spatial4j-0.8.jar:/root/.m2/repository/org/locationtech/jts/jts-core/1.20.0/jts-core-1.20.0.jar:/root/.m2/repository/com/google/code/gson/gson/2.14.0/gson-2.14.0.jar:/root/.m2/repository/com/google/errorprone/error_prone_annotations/2.48.0/error_prone_annotations-2.48.0.jar:/root/.m2/repository/io/github/jbellis/jvector/4.0.0-rc.8/jvector-4.0.0-rc.8.jar:/root/.m2/repository/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar:/root/.m2/repository/org/agrona/agrona/1.20.0/agrona-1.20.0.jar:/root/.m2/repository/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar:/root/.m2/repository/org/yaml/snakeyaml/2.4/snakeyaml-2.4.jar:/root/.m2/repository/org/antlr/antlr4-runtime/4.9.1/antlr4-runtime-4.9.1.jar:/root/.m2/repository/org/graalvm/sdk/graal-sdk/25.0.3/graal-sdk-25.0.3.jar:/root/.m2/repository/org/graalvm/sdk/collections/25.0.3/collections-25.0.3.jar:/root/.m2/repository/org/graalvm/sdk/nativeimage/25.0.3/nativeimage-25.0.3.jar:/root/.m2/repository/org/graalvm/sdk/word/25.0.3/word-25.0.3.jar:/root/.m2/repository/org/graalvm/polyglot/polyglot/25.0.3/polyglot-25.0.3.jar:/root/.m2/repository/org/graalvm/js/js-language/25.0.3/js-language-25.0.3.jar:/root/.m2/repository/org/graalvm/regex/regex/25.0.3/regex-25.0.3.jar:/root/.m2/repository/org/graalvm/truffle/truffle-api/25.0.3/truffle-api-25.0.3.jar:/root/.m2/repository/org/graalvm/shadowed/icu4j/25.0.3/icu4j-25.0.3.jar:/root/.m2/repository/org/graalvm/shadowed/xz/25.0.3/xz-25.0.3.jar:/root/.m2/repository/org/graalvm/truffle/truffle-runtime/25.0.3/truffle-runtime-25.0.3.jar:/root/.m2/repository/org/graalvm/sdk/jniutils/25.0.3/jniutils-25.0.3.jar:/root/.m2/repository/org/graalvm/truffle/truffle-compiler/25.0.3/truffle-compiler-25.0.3.jar:/root/.m2/repository/org/openjdk/jmh/jmh-core/1.37/jmh-core-1.37.jar:/root/.m2/repository/net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.jar:/root/.m2/repository/org/openjdk/jmh/jmh-generator-annprocess/1.37/jmh-generator-annprocess-1.37.jar:/root/.m2/repository/io/micrometer/micrometer-core/1.16.5/micrometer-core-1.16.5.jar:/root/.m2/repository/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar:/root/.m2/repository/io/micrometer/micrometer-commons/1.16.5/micrometer-commons-1.16.5.jar:/root/.m2/repository/io/micrometer/micrometer-observation/1.16.5/micrometer-observation-1.16.5.jar:/root/.m2/repository/org/hdrhistogram/HdrHistogram/2.2.2/HdrHistogram-2.2.2.jar:/root/.m2/repository/org/latencyutils/LatencyUtils/2.0.3/LatencyUtils-2.0.3.jar:/root/.m2/repository/io/cucumber/cucumber-java/7.34.3/cucumber-java-7.34.3.jar:/root/.m2/repository/io/cucumber/cucumber-core/7.34.3/cucumber-core-7.34.3.jar:/root/.m2/repository/io/cucumber/cucumber-gherkin/7.34.3/cucumber-gherkin-7.34.3.jar:/root/.m2/repository/io/cucumber/cucumber-gherkin-messages/7.34.3/cucumber-gherkin-messages-7.34.3.jar:/root/.m2/repository/io/cucumber/gherkin/36.1.0/gherkin-36.1.0.jar:/root/.m2/repository/io/cucumber/messages/30.1.0/messages-30.1.0.jar:/root/.m2/repository/io/cucumber/messages-ndjson/0.3.2/messages-ndjson-0.3.2.jar:/root/.m2/repository/io/cucumber/pretty-formatter/2.4.1/pretty-formatter-2.4.1.jar:/root/.m2/repository/io/cucumber/query/14.7.0/query-14.7.0.jar:/root/.m2/repository/io/cucumber/teamcity-formatter/0.2.0/teamcity-formatter-0.2.0.jar:/root/.m2/repository/io/cucumber/testng-xml-formatter/0.7.0/testng-xml-formatter-0.7.0.jar:/root/.m2/repository/io/cucumber/usage-formatter/0.1.0/usage-formatter-0.1.0.jar:/root/.m2/repository/io/cucumber/tag-expressions/8.1.0/tag-expressions-8.1.0.jar:/root/.m2/repository/io/cucumber/cucumber-expressions/18.1.0/cucumber-expressions-18.1.0.jar:/root/.m2/repository/io/cucumber/cucumber-json-formatter/0.3.2/cucumber-json-formatter-0.3.2.jar:/root/.m2/repository/io/cucumber/datatable/7.34.3/datatable-7.34.3.jar:/root/.m2/repository/io/cucumber/cucumber-plugin/7.34.3/cucumber-plugin-7.34.3.jar:/root/.m2/repository/io/cucumber/docstring/7.34.3/docstring-7.34.3.jar:/root/.m2/repository/io/cucumber/html-formatter/22.3.0/html-formatter-22.3.0.jar:/root/.m2/repository/io/cucumber/junit-xml-formatter/0.11.0/junit-xml-formatter-0.11.0.jar:/root/.m2/repository/io/cucumber/ci-environment/12.0.0/ci-environment-12.0.0.jar:/root/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/root/.m2/repository/io/cucumber/cucumber-junit-platform-engine/7.34.3/cucumber-junit-platform-engine-7.34.3.jar:/root/.m2/repository/org/junit/platform/junit-platform-engine/6.1.0/junit-platform-engine-6.1.0.jar:/root/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/root/.m2/repository/org/junit/platform/junit-platform-commons/6.1.0/junit-platform-commons-6.1.0.jar:/root/.m2/repository/org/junit/platform/junit-platform-suite/6.1.0/junit-platform-suite-6.1.0.jar:/root/.m2/repository/org/junit/platform/junit-platform-suite-api/6.1.0/junit-platform-suite-api-6.1.0.jar:/root/.m2/repository/org/junit/platform/junit-platform-suite-engine/6.1.0/junit-platform-suite-engine-6.1.0.jar:/root/.m2/repository/org/junit/platform/junit-platform-launcher/6.1.0/junit-platform-launcher-6.1.0.jar:/root/.m2/repository/org/slf4j/slf4j-jdk14/2.0.18/slf4j-jdk14-2.0.18.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter/6.1.0/junit-jupiter-6.1.0.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-api/6.1.0/junit-jupiter-api-6.1.0.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-params/6.1.0/junit-jupiter-params-6.1.0.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-engine/6.1.0/junit-jupiter-engine-6.1.0.jar:/root/.m2/repository/org/assertj/assertj-core/3.27.7/assertj-core-3.27.7.jar:/root/.m2/repository/net/bytebuddy/byte-buddy/1.18.3/byte-buddy-1.18.3.jar:/root/.m2/repository/org/mockito/mockito-core/5.23.0/mockito-core-5.23.0.jar:/root/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.7/byte-buddy-agent-1.17.7.jar:/root/.m2/repository/org/objenesis/objenesis/3.3/objenesis-3.3.jar:/root/.m2/repository/org/awaitility/awaitility/4.3.0/awaitility-4.3.0.jar:/root/.m2/repository/org/hamcrest/hamcrest/2.1/hamcrest-2.1.jar:/root/.m2/repository/com/jayway/jsonpath/json-path/3.0.0/json-path-3.0.0.jar:/root/.m2/repository/net/minidev/json-smart/2.6.0/json-smart-2.6.0.jar:/root/.m2/repository/net/minidev/accessors-smart/2.6.0/accessors-smart-2.6.0.jar:/root/.m2/repository/org/ow2/asm/asm/9.7.1/asm-9.7.1.jar:"/>
+    <property name="forkCount" value="1"/>
+    <property name="java.vm.vendor" value="Eclipse Adoptium"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="java.vendor.url" value="https://adoptium.net/"/>
+    <property name="user.timezone" value="Etc/UTC"/>
+    <property name="os.name" value="Linux"/>
+    <property name="java.vm.specification.version" value="25"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="java.net.preferIPv6Addresses" value="false"/>
+    <property name="user.country" value="US"/>
+    <property name="sun.boot.library.path" value="/opt/java/openjdk/lib"/>
+    <property name="sun.java.command" value="/arcadedb/engine/target/surefire/surefirebooter-20261212074325133_3.jar /arcadedb/engine/target/surefire 2026-12-12T07-43-24_422-jvmRun1 surefire-20261212074325133_1tmp surefire_0-20261212074325133_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="test" value="com.arcadedb.query.sql.executor.ExpandStepTest,com.arcadedb.query.sql.executor.ResultInternalTest,com.arcadedb.query.sql.executor.UnwindExpandStepTest"/>
+    <property name="surefire.test.class.path" value="/arcadedb/engine/target/test-classes:/arcadedb/engine/target/classes:/root/.m2/repository/com/conversantmedia/disruptor/1.2.21/disruptor-1.2.21.jar:/root/.m2/repository/at/yawk/lz4/lz4-java/1.11.0/lz4-java-1.11.0.jar:/root/.m2/repository/org/apache/lucene/lucene-analysis-common/10.4.0/lucene-analysis-common-10.4.0.jar:/root/.m2/repository/org/apache/lucene/lucene-core/10.4.0/lucene-core-10.4.0.jar:/root/.m2/repository/org/apache/lucene/lucene-spatial-extras/10.4.0/lucene-spatial-extras-10.4.0.jar:/root/.m2/repository/org/apache/lucene/lucene-spatial3d/10.4.0/lucene-spatial3d-10.4.0.jar:/root/.m2/repository/io/sgr/s2-geometry-library-java/1.0.0/s2-geometry-library-java-1.0.0.jar:/root/.m2/repository/org/apache/lucene/lucene-queryparser/10.4.0/lucene-queryparser-10.4.0.jar:/root/.m2/repository/org/apache/lucene/lucene-queries/10.4.0/lucene-queries-10.4.0.jar:/root/.m2/repository/org/apache/lucene/lucene-sandbox/10.4.0/lucene-sandbox-10.4.0.jar:/root/.m2/repository/org/apache/lucene/lucene-facet/10.4.0/lucene-facet-10.4.0.jar:/root/.m2/repository/org/locationtech/spatial4j/spatial4j/0.8/spatial4j-0.8.jar:/root/.m2/repository/org/locationtech/jts/jts-core/1.20.0/jts-core-1.20.0.jar:/root/.m2/repository/com/google/code/gson/gson/2.14.0/gson-2.14.0.jar:/root/.m2/repository/com/google/errorprone/error_prone_annotations/2.48.0/error_prone_annotations-2.48.0.jar:/root/.m2/repository/io/github/jbellis/jvector/4.0.0-rc.8/jvector-4.0.0-rc.8.jar:/root/.m2/repository/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar:/root/.m2/repository/org/agrona/agrona/1.20.0/agrona-1.20.0.jar:/root/.m2/repository/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar:/root/.m2/repository/org/yaml/snakeyaml/2.4/snakeyaml-2.4.jar:/root/.m2/repository/org/antlr/antlr4-runtime/4.9.1/antlr4-runtime-4.9.1.jar:/root/.m2/repository/org/graalvm/sdk/graal-sdk/25.0.3/graal-sdk-25.0.3.jar:/root/.m2/repository/org/graalvm/sdk/collections/25.0.3/collections-25.0.3.jar:/root/.m2/repository/org/graalvm/sdk/nativeimage/25.0.3/nativeimage-25.0.3.jar:/root/.m2/repository/org/graalvm/sdk/word/25.0.3/word-25.0.3.jar:/root/.m2/repository/org/graalvm/polyglot/polyglot/25.0.3/polyglot-25.0.3.jar:/root/.m2/repository/org/graalvm/js/js-language/25.0.3/js-language-25.0.3.jar:/root/.m2/repository/org/graalvm/regex/regex/25.0.3/regex-25.0.3.jar:/root/.m2/repository/org/graalvm/truffle/truffle-api/25.0.3/truffle-api-25.0.3.jar:/root/.m2/repository/org/graalvm/shadowed/icu4j/25.0.3/icu4j-25.0.3.jar:/root/.m2/repository/org/graalvm/shadowed/xz/25.0.3/xz-25.0.3.jar:/root/.m2/repository/org/graalvm/truffle/truffle-runtime/25.0.3/truffle-runtime-25.0.3.jar:/root/.m2/repository/org/graalvm/sdk/jniutils/25.0.3/jniutils-25.0.3.jar:/root/.m2/repository/org/graalvm/truffle/truffle-compiler/25.0.3/truffle-compiler-25.0.3.jar:/root/.m2/repository/org/openjdk/jmh/jmh-core/1.37/jmh-core-1.37.jar:/root/.m2/repository/net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.jar:/root/.m2/repository/org/openjdk/jmh/jmh-generator-annprocess/1.37/jmh-generator-annprocess-1.37.jar:/root/.m2/repository/io/micrometer/micrometer-core/1.16.5/micrometer-core-1.16.5.jar:/root/.m2/repository/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar:/root/.m2/repository/io/micrometer/micrometer-commons/1.16.5/micrometer-commons-1.16.5.jar:/root/.m2/repository/io/micrometer/micrometer-observation/1.16.5/micrometer-observation-1.16.5.jar:/root/.m2/repository/org/hdrhistogram/HdrHistogram/2.2.2/HdrHistogram-2.2.2.jar:/root/.m2/repository/org/latencyutils/LatencyUtils/2.0.3/LatencyUtils-2.0.3.jar:/root/.m2/repository/io/cucumber/cucumber-java/7.34.3/cucumber-java-7.34.3.jar:/root/.m2/repository/io/cucumber/cucumber-core/7.34.3/cucumber-core-7.34.3.jar:/root/.m2/repository/io/cucumber/cucumber-gherkin/7.34.3/cucumber-gherkin-7.34.3.jar:/root/.m2/repository/io/cucumber/cucumber-gherkin-messages/7.34.3/cucumber-gherkin-messages-7.34.3.jar:/root/.m2/repository/io/cucumber/gherkin/36.1.0/gherkin-36.1.0.jar:/root/.m2/repository/io/cucumber/messages/30.1.0/messages-30.1.0.jar:/root/.m2/repository/io/cucumber/messages-ndjson/0.3.2/messages-ndjson-0.3.2.jar:/root/.m2/repository/io/cucumber/pretty-formatter/2.4.1/pretty-formatter-2.4.1.jar:/root/.m2/repository/io/cucumber/query/14.7.0/query-14.7.0.jar:/root/.m2/repository/io/cucumber/teamcity-formatter/0.2.0/teamcity-formatter-0.2.0.jar:/root/.m2/repository/io/cucumber/testng-xml-formatter/0.7.0/testng-xml-formatter-0.7.0.jar:/root/.m2/repository/io/cucumber/usage-formatter/0.1.0/usage-formatter-0.1.0.jar:/root/.m2/repository/io/cucumber/tag-expressions/8.1.0/tag-expressions-8.1.0.jar:/root/.m2/repository/io/cucumber/cucumber-expressions/18.1.0/cucumber-expressions-18.1.0.jar:/root/.m2/repository/io/cucumber/cucumber-json-formatter/0.3.2/cucumber-json-formatter-0.3.2.jar:/root/.m2/repository/io/cucumber/datatable/7.34.3/datatable-7.34.3.jar:/root/.m2/repository/io/cucumber/cucumber-plugin/7.34.3/cucumber-plugin-7.34.3.jar:/root/.m2/repository/io/cucumber/docstring/7.34.3/docstring-7.34.3.jar:/root/.m2/repository/io/cucumber/html-formatter/22.3.0/html-formatter-22.3.0.jar:/root/.m2/repository/io/cucumber/junit-xml-formatter/0.11.0/junit-xml-formatter-0.11.0.jar:/root/.m2/repository/io/cucumber/ci-environment/12.0.0/ci-environment-12.0.0.jar:/root/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/root/.m2/repository/io/cucumber/cucumber-junit-platform-engine/7.34.3/cucumber-junit-platform-engine-7.34.3.jar:/root/.m2/repository/org/junit/platform/junit-platform-engine/6.1.0/junit-platform-engine-6.1.0.jar:/root/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/root/.m2/repository/org/junit/platform/junit-platform-commons/6.1.0/junit-platform-commons-6.1.0.jar:/root/.m2/repository/org/junit/platform/junit-platform-suite/6.1.0/junit-platform-suite-6.1.0.jar:/root/.m2/repository/org/junit/platform/junit-platform-suite-api/6.1.0/junit-platform-suite-api-6.1.0.jar:/root/.m2/repository/org/junit/platform/junit-platform-suite-engine/6.1.0/junit-platform-suite-engine-6.1.0.jar:/root/.m2/repository/org/junit/platform/junit-platform-launcher/6.1.0/junit-platform-launcher-6.1.0.jar:/root/.m2/repository/org/slf4j/slf4j-jdk14/2.0.18/slf4j-jdk14-2.0.18.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter/6.1.0/junit-jupiter-6.1.0.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-api/6.1.0/junit-jupiter-api-6.1.0.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-params/6.1.0/junit-jupiter-params-6.1.0.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-engine/6.1.0/junit-jupiter-engine-6.1.0.jar:/root/.m2/repository/org/assertj/assertj-core/3.27.7/assertj-core-3.27.7.jar:/root/.m2/repository/net/bytebuddy/byte-buddy/1.18.3/byte-buddy-1.18.3.jar:/root/.m2/repository/org/mockito/mockito-core/5.23.0/mockito-core-5.23.0.jar:/root/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.7/byte-buddy-agent-1.17.7.jar:/root/.m2/repository/org/objenesis/objenesis/3.3/objenesis-3.3.jar:/root/.m2/repository/org/awaitility/awaitility/4.3.0/awaitility-4.3.0.jar:/root/.m2/repository/org/hamcrest/hamcrest/2.1/hamcrest-2.1.jar:/root/.m2/repository/com/jayway/jsonpath/json-path/3.0.0/json-path-3.0.0.jar:/root/.m2/repository/net/minidev/json-smart/2.6.0/json-smart-2.6.0.jar:/root/.m2/repository/net/minidev/accessors-smart/2.6.0/accessors-smart-2.6.0.jar:/root/.m2/repository/org/ow2/asm/asm/9.7.1/asm-9.7.1.jar:"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="/root"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="surefire.useFile" value="false"/>
+    <property name="java.version.date" value="2026-04-21"/>
+    <property name="java.home" value="/opt/java/openjdk"/>
+    <property name="file.separator" value="/"/>
+    <property name="basedir" value="/arcadedb/engine"/>
+    <property name="java.vm.compressedOopsMode" value="32-bit"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="surefire.real.class.path" value="/arcadedb/engine/target/surefire/surefirebooter-20261212074325133_3.jar"/>
+    <property name="polyglot.engine.WarnInterpreterOnly" value="false"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="25.0.3+9-LTS"/>
+    <property name="user.name" value="root"/>
+    <property name="stdout.encoding" value="UTF-8"/>
+    <property name="path.separator" value=":"/>
+    <property name="os.version" value="7.0.0-27-generic"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="Temurin-25.0.3+9"/>
+    <property name="localRepository" value="/root/.m2/repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/adoptium/adoptium-support/issues"/>
+    <property name="java.io.tmpdir" value="/tmp"/>
+    <property name="java.version" value="25.0.3"/>
+    <property name="user.dir" value="/arcadedb/engine"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="native.encoding" value="UTF-8"/>
+    <property name="trimStackTrace" value="false"/>
+    <property name="java.library.path" value="/usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib"/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="UTF-8"/>
+    <property name="java.vendor" value="Eclipse Adoptium"/>
+    <property name="java.vm.version" value="25.0.3+9-LTS"/>
+    <property name="stdin.encoding" value="UTF-8"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="69.0"/>
+  </properties>
+  <testcase name="unwindWithoutProjection" classname="com.arcadedb.query.sql.executor.UnwindExpandStepTest" time="0.412"/>
+  <testcase name="shouldHandleUnwindWithGroupBy" classname="com.arcadedb.query.sql.executor.UnwindExpandStepTest" time="0.197"/>
+  <testcase name="unwindWithMultipleProjections" classname="com.arcadedb.query.sql.executor.UnwindExpandStepTest" time="0.201"/>
+  <testcase name="expandWithLetVariable" classname="com.arcadedb.query.sql.executor.UnwindExpandStepTest" time="1.003"/>
+  <testcase name="shouldExpandSingleValue" classname="com.arcadedb.query.sql.executor.UnwindExpandStepTest" time="0.108"/>
+  <testcase name="shouldExpandEmptyCollection" classname="com.arcadedb.query.sql.executor.UnwindExpandStepTest" time="0.093"/>
+  <testcase name="unwindWithRidProjection" classname="com.arcadedb.query.sql.executor.UnwindExpandStepTest" time="0.094"/>
+  <testcase name="shouldUnwindArray" classname="com.arcadedb.query.sql.executor.UnwindExpandStepTest" time="0.1"/>
+  <testcase name="shouldExpandCollection" classname="com.arcadedb.query.sql.executor.UnwindExpandStepTest" time="0.101"/>
+  <testcase name="shouldUnwindMultipleFields" classname="com.arcadedb.query.sql.executor.UnwindExpandStepTest" time="0.09"/>
+  <testcase name="shouldUnwindWithFilter" classname="com.arcadedb.query.sql.executor.UnwindExpandStepTest" time="0.202"/>
+  <testcase name="shouldUnwindNullValues" classname="com.arcadedb.query.sql.executor.UnwindExpandStepTest" time="0.093"/>
+  <testcase name="unwindWithLetVariable" classname="com.arcadedb.query.sql.executor.UnwindExpandStepTest" time="0.324"/>
+  <testcase name="unwindWithCustomProjection" classname="com.arcadedb.query.sql.executor.UnwindExpandStepTest" time="0.024"/>
+  <testcase name="shouldUnwindEmptyArray" classname="com.arcadedb.query.sql.executor.UnwindExpandStepTest" time="0.021"/>
+  <testcase name="shouldUnwindNestedArrays" classname="com.arcadedb.query.sql.executor.UnwindExpandStepTest" time="0.078"/>
+  <testcase name="unwindWithUnwindFieldInProjection" classname="com.arcadedb.query.sql.executor.UnwindExpandStepTest" time="0.084"/>
+</testsuite>Updated 1 path from a68066895
+SWE-rebench parser: parse_java_mvn
+SWE-rebench results:
+FAILED

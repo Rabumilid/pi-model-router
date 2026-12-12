@@ -28,8 +28,9 @@ import { Type } from "typebox";
 
 import { LlmJudgeEngine } from "./engines/llm.ts";
 import { RulesEngine } from "./engines/rules.ts";
+import { patchForeignFunctionCalls } from "./crossmodel.ts";
 import { computeFeatures, taskTextOf, type Msg } from "./features.ts";
-import { decide, loadPolicy, type Policy } from "./policy.ts";
+import { decide, lastingRefusal, loadPolicy, type Policy } from "./policy.ts";
 import { priceFromCatalog, rateFor, writeRate, type CatalogModel } from "./prices.ts";
 import { buildReceipt, explainDecision, receiptText } from "./receipt.ts";
 import { childArgs, parseChildOutput, renderSpec, type SubtaskSpec } from "./subtask.ts";
@@ -37,7 +38,7 @@ import { estimateSwitch } from "./switchcost.ts";
 import { SCHEMA, Tracer, checkEstimate, engineInputsOf, type ActualUsage, type DecisionRecord } from "./trace.ts";
 import { TIERS, initialState, type Choice, type DecisionEngine, type Effort, type Price, type RouterState, type Tier } from "./types.ts";
 
-export const PLUGIN_VERSION = "2.0.0";
+export const PLUGIN_VERSION = "2.3.1";
 // The router appears as a model of a provider so Pi (and Harbor, which forwards the key of
 // the selected model's provider) treat it like any model. By default that is the pinned
 // model's provider (read from the policy, so no model or provider name is hard-coded here);
@@ -100,6 +101,14 @@ export default function copperlineRouter(pi: ExtensionAPI) {
 	let taskStartedAt: number | null = null;
 	let routingOn = !startOff;
 	let lastState: RouterState = initialState();
+	// Lasting refusals seen at message_end (Pi does not retry them, so route() never sees them as a
+	// retry). Merged into the state on the next route() call; agent_before_settle asks Pi to go on.
+	const refusedTiers = new Set<Tier>();
+	let refusalToResume: { tier: Tier; model: string; phrase: string } | null = null;
+	let resumes = 0;
+	// The choice that was refused, handed to the first route() of the resumed run: Pi passes no
+	// `previous` after an errored call, and without it the move would be recorded as a first call.
+	let resumeFrom: Choice | null = null;
 	let subtaskCounter = 0;
 	const prices = new Map<string, Price>();
 
@@ -280,11 +289,13 @@ export default function copperlineRouter(pi: ExtensionAPI) {
 			}
 
 			const st: RouterState = { ...initialState(), ...((request.state as RouterState | undefined) ?? {}) };
+			if (refusedTiers.size) st.unavailableTiers = [...new Set([...(st.unavailableTiers ?? []), ...refusedTiers])];
 			const messages = request.messages as unknown as Msg[];
 			const features = computeFeatures(messages, { anchorCall: st.anchorCall, now });
 			features.spentUsd += sideSpentUsd;
 			const src = request.reason === "retry" ? (request.failed ?? request.previous) : request.previous;
-			const previous = src ? choiceOf(src.model.provider, src.model.id, src.thinkingLevel) : null;
+			const previous = src ? choiceOf(src.model.provider, src.model.id, src.thinkingLevel) : resumeFrom;
+			resumeFrom = null;
 			const compacted = compactedSinceLastCall;
 			const estimate = (from: Choice | null, to: Choice) => estimateSwitch({
 				prefixTokens: features.lastPromptTokens,
@@ -364,6 +375,21 @@ export default function copperlineRouter(pi: ExtensionAPI) {
 		if (m.role !== "assistant" || !pending) return;
 		const a = actualOf(m);
 		pending.actual = a;
+		if (a.stopReason === "error" && pending.mode === "routed") {
+			const phrase = lastingRefusal(policy, (m as { errorMessage?: string }).errorMessage);
+			const tier = TIERS.find((t) => tierModel(t) === `${a.provider}/${a.model}`);
+			if (phrase && tier) {
+				refusedTiers.add(tier);
+				refusalToResume = { tier, model: `${a.provider}/${a.model}`, phrase };
+			}
+		}
+		// Pi 1.8.0's Google adapter never calls onResponse, so a successful Gemini call fires no
+		// after_provider_response (KNOWN_GAPS.md). Count that one attempt as inferred, under its own
+		// label, so receipts show it was not observed.
+		if (a.stopReason !== "error" && a.stopReason !== "aborted" && !(pending.attempts ?? []).some((st) => st >= 200 && st < 300)) {
+			attempts.total += 1;
+			attempts.byStatus["200_inferred"] = (attempts.byStatus["200_inferred"] ?? 0) + 1;
+		}
 		if (a.stopReason !== "error" && a.stopReason !== "aborted") {
 			lastCallByModel.set(`${a.provider}/${a.model}`, { at: Date.now(), promptTokens: a.input + a.cacheRead + a.cacheWrite });
 		}
@@ -381,6 +407,16 @@ export default function copperlineRouter(pi: ExtensionAPI) {
 		lastHttpStatus = event.status;
 		if (pending) (pending.attempts ??= []).push(event.status);
 		if (event.status >= 400) ensureTracer(ctx).event("provider_response", { attempt: attempts.total, status: event.status });
+	});
+
+	// Gemini refuses a history whose function calls carry no thought signature, and Pi strips the
+	// signatures of tool calls another model made: without this, every switch from Nemotron to Hydrogen
+	// ends the session on a 400 (crossmodel.ts). Only Gemini-shaped payloads with such turns change.
+	pi.on("before_provider_request", (event, ctx) => {
+		const fixed = patchForeignFunctionCalls(event.payload);
+		if (!fixed) return undefined;
+		ensureTracer(ctx).event("signature_patch", { turns: fixed.patched, signature: "skip_thought_signature_validator" });
+		return fixed.payload;
 	});
 
 	// Compaction rewrites the prefix: the next call is a cache miss whatever the model.
@@ -418,6 +454,30 @@ export default function copperlineRouter(pi: ExtensionAPI) {
 				process.stderr.write(`copperline-router: COPPERLINE_ROUTER=off, but ${policy.pinned_model} could not be pinned (no credentials); routing stays ON\n`);
 			}
 		}
+	});
+
+	// A lasting refusal ends the run: Pi does not retry quota or billing errors. Ask for one more
+	// run; the next route() avoids the refused tier (policy section 9, resume_after_lasting_refusal).
+	pi.on("agent_before_settle", (event, ctx) => {
+		const r = refusalToResume;
+		refusalToResume = null;
+		if (!r || !virtualSelected(ctx)) return undefined;
+		const max = policy.provider_errors.resume_after_lasting_refusal ?? 0;
+		const t = ensureTracer(ctx);
+		if (resumes >= max) {
+			t.event("failover_continue", { refused_tier: r.tier, model: r.model, phrase: r.phrase, resumed: false, why: `limit ${max} reached` });
+			return undefined;
+		}
+		resumes += 1;
+		resumeFrom = { tier: r.tier, effort: lastState.choice?.tier === r.tier ? lastState.choice.effort : policy.tiers[r.tier].default_effort };
+		t.event("failover_continue", { refused_tier: r.tier, model: r.model, phrase: r.phrase, resumed: true, resume: resumes, of: max });
+		return {
+			entries: [...event.entries, {
+				type: "custom_message", customType: "copperline-failover", display: false,
+				content: `The model provider refused the last request ("${r.phrase}"); the router has moved to another model. Continue the task from where you left off.`,
+			}],
+			continue: true,
+		};
 	});
 
 	pi.on("agent_settled", (_event, ctx) => {

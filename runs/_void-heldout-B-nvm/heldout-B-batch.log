@@ -1,0 +1,122 @@
+2026-12-11 19:31:47 UTC  batch plan=B:1 tasks=10 split=heldout parallel=1 task_parallel=1 max_usd=15.0
+2026-12-11 19:31:47 UTC  task 1/10 Gentleman-Programming__gentle-ai-595: Bx1
+2026-12-11 19:33:05 UTC  pulled docker.io/swerebenchv2/gentleman-programming__gentle-ai-595:v0.3.0@sha256:9f535ff196936422eaad2df405b89587b96254ae9b8b27a813f63eb096b5cdfc in 77 s
+2026-12-11 19:34:36 UTC  done heldout-B-Gentleman-Programming__gentle-ai-595: exit 0, rewards [] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-11 19:34:36 UTC  NOT COUNTED (rerun, do not score): heldout-B-Gentleman-Programming__gentle-ai-595/Gentleman-Programming__gentle-ai__Bd4PsSR: agent never ran (NonZeroAgentExitCodeError)
+2026-12-11 19:34:36 UTC  heldout-B-Gentleman-Programming__gentle-ai-595: 0/1 trials count; running 1 more as heldout-B-Gentleman-Programming__gentle-ai-595-fill1
+2026-12-11 19:35:58 UTC  done heldout-B-Gentleman-Programming__gentle-ai-595-fill1: exit 0, rewards [] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-11 19:35:58 UTC  NOT COUNTED (rerun, do not score): heldout-B-Gentleman-Programming__gentle-ai-595-fill1/Gentleman-Programming__gentle-ai__jfwF7or: agent never ran (NonZeroAgentExitCodeError)
+2026-12-11 19:35:58 UTC  heldout-B-Gentleman-Programming__gentle-ai-595: 0/1 trials count; running 1 more as heldout-B-Gentleman-Programming__gentle-ai-595-fill2
+2026-12-11 19:37:32 UTC  done heldout-B-Gentleman-Programming__gentle-ai-595-fill2: exit 0, rewards [] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-11 19:37:32 UTC  NOT COUNTED (rerun, do not score): heldout-B-Gentleman-Programming__gentle-ai-595-fill2/Gentleman-Programming__gentle-ai__UcvpTdE: agent never ran (NonZeroAgentExitCodeError)
+2026-12-11 19:37:32 UTC  heldout-B-Gentleman-Programming__gentle-ai-595: still 1 short after 2 fills
+2026-12-11 19:37:32 UTC  removed image docker.io/swerebenchv2/gentleman-programming__gentle-ai-595:v0.3.0@sha256:9f535ff196936422eaad2df405b89587b96254ae9b8b27a813f63eb096b5cdfc
+2026-12-11 19:37:32 UTC  task 2/10 tailscale__tailscale-19847: Bx1
+2026-12-11 19:43:18 UTC  pulled docker.io/swerebenchv2/tailscale__tailscale-19847:v0.3.0@sha256:10b96c921b4950f77ac323421c4937b02d0736cf7f50ca353b7213f5a0d97b40 in 346 s
+2026-12-11 19:44:48 UTC  done heldout-B-tailscale__tailscale-19847: exit 0, rewards [] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-11 19:44:48 UTC  NOT COUNTED (rerun, do not score): heldout-B-tailscale__tailscale-19847/tailscale__tailscale-19847__mKmTHVj: agent never ran (NonZeroAgentExitCodeError)
+2026-12-11 19:44:48 UTC  heldout-B-tailscale__tailscale-19847: 0/1 trials count; running 1 more as heldout-B-tailscale__tailscale-19847-fill1
+2026-12-11 19:46:07 UTC  done heldout-B-tailscale__tailscale-19847-fill1: exit 0, rewards [] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-11 19:46:07 UTC  NOT COUNTED (rerun, do not score): heldout-B-tailscale__tailscale-19847-fill1/tailscale__tailscale-19847__GD8gPPt: agent never ran (NonZeroAgentExitCodeError)
+2026-12-11 19:46:07 UTC  heldout-B-tailscale__tailscale-19847: 0/1 trials count; running 1 more as heldout-B-tailscale__tailscale-19847-fill2
+2026-12-11 19:47:34 UTC  done heldout-B-tailscale__tailscale-19847-fill2: exit 0, rewards [] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-11 19:47:34 UTC  NOT COUNTED (rerun, do not score): heldout-B-tailscale__tailscale-19847-fill2/tailscale__tailscale-19847__rPUmpMM: agent never ran (NonZeroAgentExitCodeError)
+2026-12-11 19:47:34 UTC  heldout-B-tailscale__tailscale-19847: still 1 short after 2 fills
+2026-12-11 19:47:34 UTC  removed image docker.io/swerebenchv2/tailscale__tailscale-19847:v0.3.0@sha256:10b96c921b4950f77ac323421c4937b02d0736cf7f50ca353b7213f5a0d97b40
+2026-12-11 19:47:35 UTC  task 3/10 kestra-io__kestra-16067: Bx1
+2026-12-11 19:50:03 UTC  pulled docker.io/swerebenchv2/kestra-io__kestra-16067:v0.3.2@sha256:651d869dd310a9572cff55f2c0eb173c3094efe90a22a785f418cf36d6a02556 in 148 s
+2026-12-11 19:51:49 UTC  done heldout-B-kestra-io__kestra-16067: exit 0, rewards [] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-11 19:51:49 UTC  NOT COUNTED (rerun, do not score): heldout-B-kestra-io__kestra-16067/kestra-io__kestra-16067__5i2P5Dm: agent never ran (NonZeroAgentExitCodeError)
+2026-12-11 19:51:49 UTC  heldout-B-kestra-io__kestra-16067: 0/1 trials count; running 1 more as heldout-B-kestra-io__kestra-16067-fill1
+2026-12-11 19:53:05 UTC  done heldout-B-kestra-io__kestra-16067-fill1: exit 0, rewards [] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-11 19:53:05 UTC  NOT COUNTED (rerun, do not score): heldout-B-kestra-io__kestra-16067-fill1/kestra-io__kestra-16067__5iowBey: agent never ran (NonZeroAgentExitCodeError)
+2026-12-11 19:53:05 UTC  heldout-B-kestra-io__kestra-16067: 0/1 trials count; running 1 more as heldout-B-kestra-io__kestra-16067-fill2
+2026-12-11 19:54:29 UTC  done heldout-B-kestra-io__kestra-16067-fill2: exit 0, rewards [] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-11 19:54:29 UTC  NOT COUNTED (rerun, do not score): heldout-B-kestra-io__kestra-16067-fill2/kestra-io__kestra-16067__287FDDz: agent never ran (NonZeroAgentExitCodeError)
+2026-12-11 19:54:29 UTC  heldout-B-kestra-io__kestra-16067: still 1 short after 2 fills
+2026-12-11 19:54:29 UTC  removed image docker.io/swerebenchv2/kestra-io__kestra-16067:v0.3.2@sha256:651d869dd310a9572cff55f2c0eb173c3094efe90a22a785f418cf36d6a02556
+2026-12-11 19:54:29 UTC  task 4/10 ArcadeData__arcadedb-4411: Bx1
+2026-12-11 19:56:10 UTC  pulled docker.io/swerebenchv2/arcadedata__arcadedb-4411:v0.3.0@sha256:03f402532cf75bbb8f145d0d72468e41359f7a3dc2d59badb019d42f75f5f1ee in 100 s
+2026-12-11 19:57:39 UTC  done heldout-B-ArcadeData__arcadedb-4411: exit 0, rewards [] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-11 19:57:39 UTC  NOT COUNTED (rerun, do not score): heldout-B-ArcadeData__arcadedb-4411/ArcadeData__arcadedb-4411__tybd6f5: agent never ran (NonZeroAgentExitCodeError)
+2026-12-11 19:57:39 UTC  heldout-B-ArcadeData__arcadedb-4411: 0/1 trials count; running 1 more as heldout-B-ArcadeData__arcadedb-4411-fill1
+2026-12-11 19:58:56 UTC  done heldout-B-ArcadeData__arcadedb-4411-fill1: exit 0, rewards [] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-11 19:58:56 UTC  NOT COUNTED (rerun, do not score): heldout-B-ArcadeData__arcadedb-4411-fill1/ArcadeData__arcadedb-4411__jxomprn: agent never ran (NonZeroAgentExitCodeError)
+2026-12-11 19:58:56 UTC  heldout-B-ArcadeData__arcadedb-4411: 0/1 trials count; running 1 more as heldout-B-ArcadeData__arcadedb-4411-fill2
+2026-12-11 20:00:26 UTC  done heldout-B-ArcadeData__arcadedb-4411-fill2: exit 0, rewards [] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-11 20:00:26 UTC  NOT COUNTED (rerun, do not score): heldout-B-ArcadeData__arcadedb-4411-fill2/ArcadeData__arcadedb-4411__zLvNiSn: agent never ran (NonZeroAgentExitCodeError)
+2026-12-11 20:00:26 UTC  heldout-B-ArcadeData__arcadedb-4411: still 1 short after 2 fills
+2026-12-11 20:00:26 UTC  removed image docker.io/swerebenchv2/arcadedata__arcadedb-4411:v0.3.0@sha256:03f402532cf75bbb8f145d0d72468e41359f7a3dc2d59badb019d42f75f5f1ee
+2026-12-11 20:00:27 UTC  task 5/10 marimo-team__marimo-9754: Bx1
+2026-12-11 20:05:05 UTC  pulled docker.io/swerebenchv2/marimo-team__marimo-9754:v0.3.2@sha256:5583bc63f92e87994a329dbfcf77593367ac3c722dd3380b29dd6218ec6369bb in 278 s
+2026-12-11 20:06:29 UTC  done heldout-B-marimo-team__marimo-9754: exit 0, rewards [] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-11 20:06:29 UTC  NOT COUNTED (rerun, do not score): heldout-B-marimo-team__marimo-9754/marimo-team__marimo-9754__yD4dbCd: agent never ran (NonZeroAgentExitCodeError)
+2026-12-11 20:06:29 UTC  heldout-B-marimo-team__marimo-9754: 0/1 trials count; running 1 more as heldout-B-marimo-team__marimo-9754-fill1
+2026-12-11 20:07:52 UTC  done heldout-B-marimo-team__marimo-9754-fill1: exit 0, rewards [] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-11 20:07:52 UTC  NOT COUNTED (rerun, do not score): heldout-B-marimo-team__marimo-9754-fill1/marimo-team__marimo-9754__LinQcfi: agent never ran (NonZeroAgentExitCodeError)
+2026-12-11 20:07:52 UTC  heldout-B-marimo-team__marimo-9754: 0/1 trials count; running 1 more as heldout-B-marimo-team__marimo-9754-fill2
+2026-12-11 20:09:10 UTC  done heldout-B-marimo-team__marimo-9754-fill2: exit 0, rewards [] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-11 20:09:10 UTC  NOT COUNTED (rerun, do not score): heldout-B-marimo-team__marimo-9754-fill2/marimo-team__marimo-9754__9zyuTbH: agent never ran (NonZeroAgentExitCodeError)
+2026-12-11 20:09:10 UTC  heldout-B-marimo-team__marimo-9754: still 1 short after 2 fills
+2026-12-11 20:09:10 UTC  removed image docker.io/swerebenchv2/marimo-team__marimo-9754:v0.3.2@sha256:5583bc63f92e87994a329dbfcf77593367ac3c722dd3380b29dd6218ec6369bb
+2026-12-11 20:09:10 UTC  task 6/10 nesquena__hermes-webui-3069: Bx1
+2026-12-11 20:10:58 UTC  pulled docker.io/swerebenchv2/nesquena__hermes-webui-3069:v0.3.2@sha256:7244f0c4cd2e8e76ff2420ef58b987876b69865370211588eef1ebf8f351a7c3 in 108 s
+2026-12-11 20:12:23 UTC  done heldout-B-nesquena__hermes-webui-3069: exit 0, rewards [] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-11 20:12:23 UTC  NOT COUNTED (rerun, do not score): heldout-B-nesquena__hermes-webui-3069/nesquena__hermes-webui-3069__9AmjLpQ: agent never ran (NonZeroAgentExitCodeError)
+2026-12-11 20:12:23 UTC  heldout-B-nesquena__hermes-webui-3069: 0/1 trials count; running 1 more as heldout-B-nesquena__hermes-webui-3069-fill1
+2026-12-11 20:13:49 UTC  done heldout-B-nesquena__hermes-webui-3069-fill1: exit 0, rewards [] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-11 20:13:49 UTC  NOT COUNTED (rerun, do not score): heldout-B-nesquena__hermes-webui-3069-fill1/nesquena__hermes-webui-3069__ycENgJ3: agent never ran (NonZeroAgentExitCodeError)
+2026-12-11 20:13:49 UTC  heldout-B-nesquena__hermes-webui-3069: 0/1 trials count; running 1 more as heldout-B-nesquena__hermes-webui-3069-fill2
+2026-12-11 20:15:07 UTC  done heldout-B-nesquena__hermes-webui-3069-fill2: exit 0, rewards [] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-11 20:15:07 UTC  NOT COUNTED (rerun, do not score): heldout-B-nesquena__hermes-webui-3069-fill2/nesquena__hermes-webui-3069__y57fZKw: agent never ran (NonZeroAgentExitCodeError)
+2026-12-11 20:15:07 UTC  heldout-B-nesquena__hermes-webui-3069: still 1 short after 2 fills
+2026-12-11 20:15:07 UTC  removed image docker.io/swerebenchv2/nesquena__hermes-webui-3069:v0.3.2@sha256:7244f0c4cd2e8e76ff2420ef58b987876b69865370211588eef1ebf8f351a7c3
+2026-12-11 20:15:08 UTC  task 7/10 fallow-rs__fallow-821: Bx1
+2026-12-11 20:21:05 UTC  pulled docker.io/swerebenchv2/fallow-rs__fallow-821:v0.3.0@sha256:1d04a75c22ecb7efc3958c20abe8c00b4de5093591971c52ffee49f55544d0d0 in 357 s
+2026-12-11 20:22:31 UTC  done heldout-B-fallow-rs__fallow-821: exit 0, rewards [] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-11 20:22:31 UTC  NOT COUNTED (rerun, do not score): heldout-B-fallow-rs__fallow-821/fallow-rs__fallow-821__xE4242s: agent never ran (NonZeroAgentExitCodeError)
+2026-12-11 20:22:31 UTC  heldout-B-fallow-rs__fallow-821: 0/1 trials count; running 1 more as heldout-B-fallow-rs__fallow-821-fill1
+2026-12-11 20:23:53 UTC  done heldout-B-fallow-rs__fallow-821-fill1: exit 0, rewards [] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-11 20:23:53 UTC  NOT COUNTED (rerun, do not score): heldout-B-fallow-rs__fallow-821-fill1/fallow-rs__fallow-821__dB6bvZK: agent never ran (NonZeroAgentExitCodeError)
+2026-12-11 20:23:53 UTC  heldout-B-fallow-rs__fallow-821: 0/1 trials count; running 1 more as heldout-B-fallow-rs__fallow-821-fill2
+2026-12-11 20:25:11 UTC  done heldout-B-fallow-rs__fallow-821-fill2: exit 0, rewards [] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-11 20:25:11 UTC  NOT COUNTED (rerun, do not score): heldout-B-fallow-rs__fallow-821-fill2/fallow-rs__fallow-821__wb8NK8M: agent never ran (NonZeroAgentExitCodeError)
+2026-12-11 20:25:11 UTC  heldout-B-fallow-rs__fallow-821: still 1 short after 2 fills
+2026-12-11 20:25:11 UTC  removed image docker.io/swerebenchv2/fallow-rs__fallow-821:v0.3.0@sha256:1d04a75c22ecb7efc3958c20abe8c00b4de5093591971c52ffee49f55544d0d0
+2026-12-11 20:25:11 UTC  task 8/10 gleam-lang__gleam-5798: Bx1
+2026-12-11 20:27:31 UTC  pulled docker.io/swerebenchv2/gleam-lang__gleam-5798:v0.3.0@sha256:a17ce636b5b6e197e29c83a8e89e417173ba5fe5d1f24ed88950631165a2a23b in 140 s
+2026-12-11 20:29:06 UTC  done heldout-B-gleam-lang__gleam-5798: exit 0, rewards [] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-11 20:29:06 UTC  NOT COUNTED (rerun, do not score): heldout-B-gleam-lang__gleam-5798/gleam-lang__gleam-5798__ZBheqaU: agent never ran (NonZeroAgentExitCodeError)
+2026-12-11 20:29:06 UTC  heldout-B-gleam-lang__gleam-5798: 0/1 trials count; running 1 more as heldout-B-gleam-lang__gleam-5798-fill1
+2026-12-11 20:30:22 UTC  done heldout-B-gleam-lang__gleam-5798-fill1: exit 0, rewards [] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-11 20:30:22 UTC  NOT COUNTED (rerun, do not score): heldout-B-gleam-lang__gleam-5798-fill1/gleam-lang__gleam-5798__VKQHkQf: agent never ran (NonZeroAgentExitCodeError)
+2026-12-11 20:30:22 UTC  heldout-B-gleam-lang__gleam-5798: 0/1 trials count; running 1 more as heldout-B-gleam-lang__gleam-5798-fill2
+2026-12-11 20:31:56 UTC  done heldout-B-gleam-lang__gleam-5798-fill2: exit 0, rewards [] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-11 20:31:56 UTC  NOT COUNTED (rerun, do not score): heldout-B-gleam-lang__gleam-5798-fill2/gleam-lang__gleam-5798__eXsiBnu: agent never ran (NonZeroAgentExitCodeError)
+2026-12-11 20:31:56 UTC  heldout-B-gleam-lang__gleam-5798: still 1 short after 2 fills
+2026-12-11 20:31:56 UTC  removed image docker.io/swerebenchv2/gleam-lang__gleam-5798:v0.3.0@sha256:a17ce636b5b6e197e29c83a8e89e417173ba5fe5d1f24ed88950631165a2a23b
+2026-12-11 20:31:56 UTC  task 9/10 cloudflare__vinext-1574: Bx1
+2026-12-11 20:38:24 UTC  pulled docker.io/swerebenchv2/cloudflare__vinext-1574:v0.3.2@sha256:56f810b0330394721e73699c6f78b6f958034eb335574ab2f9029b4d55584ee8 in 387 s
+2026-12-11 20:39:54 UTC  done heldout-B-cloudflare__vinext-1574: exit 0, rewards [] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-11 20:39:54 UTC  NOT COUNTED (rerun, do not score): heldout-B-cloudflare__vinext-1574/cloudflare__vinext-1574__wGDvf4r: agent never ran (NonZeroAgentExitCodeError)
+2026-12-11 20:39:54 UTC  heldout-B-cloudflare__vinext-1574: 0/1 trials count; running 1 more as heldout-B-cloudflare__vinext-1574-fill1
+2026-12-11 20:41:22 UTC  done heldout-B-cloudflare__vinext-1574-fill1: exit 0, rewards [] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-11 20:41:22 UTC  NOT COUNTED (rerun, do not score): heldout-B-cloudflare__vinext-1574-fill1/cloudflare__vinext-1574__xDp9jBD: agent never ran (NonZeroAgentExitCodeError)
+2026-12-11 20:41:22 UTC  heldout-B-cloudflare__vinext-1574: 0/1 trials count; running 1 more as heldout-B-cloudflare__vinext-1574-fill2
+2026-12-11 20:42:48 UTC  done heldout-B-cloudflare__vinext-1574-fill2: exit 0, rewards [] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-11 20:42:48 UTC  NOT COUNTED (rerun, do not score): heldout-B-cloudflare__vinext-1574-fill2/cloudflare__vinext-1574__KDF235j: agent never ran (NonZeroAgentExitCodeError)
+2026-12-11 20:42:48 UTC  heldout-B-cloudflare__vinext-1574: still 1 short after 2 fills
+2026-12-11 20:42:48 UTC  removed image docker.io/swerebenchv2/cloudflare__vinext-1574:v0.3.2@sha256:56f810b0330394721e73699c6f78b6f958034eb335574ab2f9029b4d55584ee8
+2026-12-11 20:42:51 UTC  task 10/10 intellectronica__ruler-556: Bx1
+2026-12-11 20:44:27 UTC  pulled docker.io/swerebenchv2/intellectronica__ruler-556:v0.3.2@sha256:9c75a0b92e3709d7b1acf70deef6cc6bb23f4e50f5a3c7b142c51ff344847fc6 in 97 s
+2026-12-11 20:45:56 UTC  done heldout-B-intellectronica__ruler-556: exit 0, rewards [] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-11 20:45:56 UTC  NOT COUNTED (rerun, do not score): heldout-B-intellectronica__ruler-556/intellectronica__ruler-556__xmsg92y: agent never ran (NonZeroAgentExitCodeError)
+2026-12-11 20:45:56 UTC  heldout-B-intellectronica__ruler-556: 0/1 trials count; running 1 more as heldout-B-intellectronica__ruler-556-fill1
+2026-12-11 20:47:19 UTC  done heldout-B-intellectronica__ruler-556-fill1: exit 0, rewards [] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-11 20:47:19 UTC  NOT COUNTED (rerun, do not score): heldout-B-intellectronica__ruler-556-fill1/intellectronica__ruler-556__imWvk3k: agent never ran (NonZeroAgentExitCodeError)
+2026-12-11 20:47:19 UTC  heldout-B-intellectronica__ruler-556: 0/1 trials count; running 1 more as heldout-B-intellectronica__ruler-556-fill2
+2026-12-11 20:48:52 UTC  done heldout-B-intellectronica__ruler-556-fill2: exit 0, rewards [] errors 1, cost $0.0000 (batch $0.0000)
+2026-12-11 20:48:52 UTC  NOT COUNTED (rerun, do not score): heldout-B-intellectronica__ruler-556-fill2/intellectronica__ruler-556__2D9tAcf: agent never ran (NonZeroAgentExitCodeError)
+2026-12-11 20:48:52 UTC  heldout-B-intellectronica__ruler-556: still 1 short after 2 fills
+2026-12-11 20:48:52 UTC  removed image docker.io/swerebenchv2/intellectronica__ruler-556:v0.3.2@sha256:9c75a0b92e3709d7b1acf70deef6cc6bb23f4e50f5a3c7b142c51ff344847fc6
+2026-12-11 20:48:58 UTC  batch finished, cost $0.0000

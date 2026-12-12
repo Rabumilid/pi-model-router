@@ -1,0 +1,143 @@
+{
+    "schema_version": 1,
+    "id": "0dd075c9-0387-4680-8bf6-3b889c69af1a",
+    "task_name": "swe-rebench/scrapy__scrapy-7255",
+    "trial_name": "scrapy__scrapy-7255__rpoSTDh",
+    "trial_uri": "file:///home/rabuma/Projects/pi-model-router/jobs/tuning-E-scrapy__scrapy-7255/scrapy__scrapy-7255__rpoSTDh",
+    "task_id": {
+        "org": "swe-rebench",
+        "name": "scrapy__scrapy-7255",
+        "ref": "sha256:05e509ec329f60a786371b73e61f2168b7393cfc739b754afac2c5d7e2fe936b"
+    },
+    "source": "swe-rebench/swe-rebench-leaderboard",
+    "task_checksum": "fe150feed9e4b63483adab86bacea3221ca0448d2ba9cc1d30deecb0b6c577b0",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": null,
+            "git_url": null,
+            "git_commit_id": null,
+            "name": "swe-rebench/scrapy__scrapy-7255",
+            "ref": "sha256:05e509ec329f60a786371b73e61f2168b7393cfc739b754afac2c5d7e2fe936b",
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench/swe-rebench-leaderboard"
+        },
+        "trial_name": "scrapy__scrapy-7255__rpoSTDh",
+        "trials_dir": "/home/rabuma/Projects/pi-model-router/jobs/tuning-E-scrapy__scrapy-7255",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": 5.0,
+        "environment_build_timeout_multiplier": 2.0,
+        "agent": {
+            "name": "harbor_adapter.routed_pi:RoutedPi",
+            "import_path": null,
+            "model_name": "google/copperline-router",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "1.8.0"
+            },
+            "env": {
+                "COPPERLINE_ENGINE": "llm",
+                "COPPERLINE_CONFIG": "E"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "d70add5d-e6b3-40df-9799-b43f736d1c1e",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "pi",
+        "version": "1.8.0",
+        "model_info": {
+            "name": "google/copperline-router",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 0,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 0,
+        "cost_usd": null,
+        "model_usage": {
+            "google/copperline-router": {
+                "n_input_tokens": 0,
+                "n_cache_tokens": 0,
+                "n_output_tokens": 0,
+                "cost_usd": null
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-11T19:17:33.598833Z",
+    "finished_at": "2026-12-11T19:20:15.062934Z",
+    "environment_setup": {
+        "started_at": "2026-12-11T19:17:33.649670Z",
+        "finished_at": "2026-12-11T19:17:38.202079Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-11T19:17:38.202189Z",
+        "finished_at": "2026-12-11T19:19:29.176964Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-11T19:19:29.177603Z",
+        "finished_at": "2026-12-11T19:19:54.061709Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-11T19:19:55.046075Z",
+        "finished_at": "2026-12-11T19:20:02.793512Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

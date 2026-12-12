@@ -1,0 +1,158 @@
+Updated 2 paths from 429e16f
+Building project for tests...
+
+> @intellectronica/ruler@0.3.42 build
+> tsc
+
+Build completed.
+  console.log
+    [ruler] Reverting Crush...
+
+      at revertAllAgentConfigs (src/revert.ts:130:13)
+
+  console.log
+    [ruler] Revert completed successfully.
+
+      at revertAllAgentConfigs (src/revert.ts:176:13)
+
+  console.log
+      Files processed: 2
+
+      at revertAllAgentConfigs (src/revert.ts:179:11)
+
+  console.log
+      Files restored from backup: 0
+
+      at revertAllAgentConfigs (src/revert.ts:180:11)
+
+  console.log
+      Generated files removed: 2
+
+      at revertAllAgentConfigs (src/revert.ts:181:11)
+
+  console.log
+      Backup files removed: 0
+
+      at revertAllAgentConfigs (src/revert.ts:182:11)
+
+  console.log
+    [ruler] Reverting Crush...
+
+      at revertAllAgentConfigs (src/revert.ts:130:13)
+
+  console.log
+    [ruler] Revert completed successfully.
+
+      at revertAllAgentConfigs (src/revert.ts:176:13)
+
+  console.log
+      Files processed: 2
+
+      at revertAllAgentConfigs (src/revert.ts:179:11)
+
+  console.log
+      Files restored from backup: 2
+
+      at revertAllAgentConfigs (src/revert.ts:180:11)
+
+  console.log
+      Generated files removed: 0
+
+      at revertAllAgentConfigs (src/revert.ts:181:11)
+
+  console.log
+      Backup files removed: 2
+
+      at revertAllAgentConfigs (src/revert.ts:182:11)
+
+FAIL tests/unit/agents/CrushAgent.test.ts (16.719 s)
+  CrushAgent
+    ✓ should return the correct identifier (67 ms)
+    ✓ should return the correct name (3 ms)
+    ✓ should return the correct output paths (5 ms)
+    ✓ should create CRUSH.md and .crush.json with ruler config (15 ms)
+    ✓ should update .crush.json with new mcp servers (9 ms)
+    ✓ should overwrite .crush.json mcp servers when configured (10 ms)
+    ✓ should not create .crush.json if no MCP config provided (80 ms)
+    ✓ should use outputPath as the instructions path when provided (7 ms)
+    ✓ should transform MCP server type from "remote" to "http" (7 ms)
+    ✓ should transform MCP server type from "remote" to "sse" for SSE URLs (56 ms)
+    ✓ should preserve non-remote MCP server types (7 ms)
+    ✓ should back up existing generated files before overwriting (10 ms)
+    ✓ should not create backups when backup is disabled (11 ms)
+    ✕ should resolve relative output paths against projectRoot (9 ms)
+    ✓ should not create backup files on first write when files do not exist (11 ms)
+    backup and revert functionality
+      ✓ should be properly reverted by revertAllAgentConfigs (124 ms)
+      ✓ should restore both files from backup when revert is called (26 ms)
+      ✓ should handle custom output paths correctly (10 ms)
+      ✓ should properly merge existing MCP configuration (18 ms)
+
+  ● CrushAgent › should resolve relative output paths against projectRoot
+
+    expect(received).resolves.toBe()
+
+    Received promise rejected instead of resolved
+    Rejected to value: [Error: ENOENT: no such file or directory, open '/tmp/test-project/nested/dir/custom-crush.md']
+
+      289 |     const expectedMcpPath = path.join(projectRoot, 'nested', 'dir', 'custom-crush.json');
+      290 |
+    > 291 |     await expect(fs.readFile(expectedInstructionsPath, 'utf8')).resolves.toBe(rules);
+          |           ^
+      292 |     const mcpContent2 = JSON.parse(await fs.readFile(expectedMcpPath, 'utf8'));
+      293 |     expect(mcpContent2).toEqual({ mcp: mcpJson.mcpServers });
+      294 |   });
+
+      at expect (node_modules/expect/build/index.js:113:15)
+      at Object.<anonymous> (tests/unit/agents/CrushAgent.test.ts:291:11)
+
+  console.log
+    [ruler] Applying rules for OpenCode...
+
+      at logInfo (src/constants.ts:31:11)
+
+  console.log
+    [ruler] Applying rules for OpenCode...
+
+      at logInfo (src/constants.ts:31:11)
+
+  console.log
+    [ruler] Applying rules for OpenCode...
+
+      at logInfo (src/constants.ts:31:11)
+
+  console.log
+    [ruler] Applying rules for OpenCode...
+
+      at logInfo (src/constants.ts:31:11)
+
+  console.log
+    [ruler] Applying rules for OpenCode...
+
+      at logInfo (src/constants.ts:31:11)
+
+  console.log
+    [ruler] Applying rules for OpenCode...
+
+      at logInfo (src/constants.ts:31:11)
+
+PASS tests/integration/opencode-agent.test.ts
+  OpenCode Agent Integration
+    ✓ should not create opencode.json file when running ruler apply without MCP config (202 ms)
+    ✓ should create opencode.json with MCP servers when MCP config exists (77 ms)
+    ✓ should back up existing OpenCode instructions before overwriting (16 ms)
+    ✓ should not back up existing OpenCode instructions when backup is disabled (15 ms)
+    ✓ should back up existing OpenCode config before overwriting (20 ms)
+    ✓ should not back up existing OpenCode config when backup is disabled (23 ms)
+
+Test Suites: 1 failed, 1 passed, 2 total
+Tests:       1 failed, 24 passed, 25 total
+Snapshots:   0 total
+Time:        18.333 s, estimated 24 s
+Ran all test suites matching /tests\/integration\/opencode-agent.test.ts|tests\/unit\/agents\/CrushAgent.test.ts/i.
+Test results written to: ../tmp/rebench-test-results.json
+{"numFailedTestSuites":1,"numFailedTests":1,"numPassedTestSuites":1,"numPassedTests":24,"numPendingTestSuites":0,"numPendingTests":0,"numRuntimeErrorTestSuites":0,"numTodoTests":0,"numTotalTestSuites":2,"numTotalTests":25,"openHandles":[],"snapshot":{"added":0,"didUpdate":false,"failure":false,"filesAdded":0,"filesRemoved":0,"filesRemovedList":[],"filesUnmatched":0,"filesUpdated":0,"matched":0,"total":0,"unchecked":0,"uncheckedKeysByFile":[],"unmatched":0,"updated":0},"startTime":1797075813799,"success":false,"testResults":[{"assertionResults":[{"ancestorTitles":["CrushAgent"],"duration":67,"failureDetails":[],"failureMessages":[],"fullName":"CrushAgent should return the correct identifier","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"status":"passed","title":"should return the correct identifier"},{"ancestorTitles":["CrushAgent"],"duration":3,"failureDetails":[],"failureMessages":[],"fullName":"CrushAgent should return the correct name","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"status":"passed","title":"should return the correct name"},{"ancestorTitles":["CrushAgent"],"duration":5,"failureDetails":[],"failureMessages":[],"fullName":"CrushAgent should return the correct output paths","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"status":"passed","title":"should return the correct output paths"},{"ancestorTitles":["CrushAgent"],"duration":15,"failureDetails":[],"failureMessages":[],"fullName":"CrushAgent should create CRUSH.md and .crush.json with ruler config","invocations":1,"location":null,"numPassingAsserts":2,"retryReasons":[],"status":"passed","title":"should create CRUSH.md and .crush.json with ruler config"},{"ancestorTitles":["CrushAgent"],"duration":9,"failureDetails":[],"failureMessages":[],"fullName":"CrushAgent should update .crush.json with new mcp servers","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"status":"passed","title":"should update .crush.json with new mcp servers"},{"ancestorTitles":["CrushAgent"],"duration":10,"failureDetails":[],"failureMessages":[],"fullName":"CrushAgent should overwrite .crush.json mcp servers when configured","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"status":"passed","title":"should overwrite .crush.json mcp servers when configured"},{"ancestorTitles":["CrushAgent"],"duration":80,"failureDetails":[],"failureMessages":[],"fullName":"CrushAgent should not create .crush.json if no MCP config provided","invocations":1,"location":null,"numPassingAsserts":2,"retryReasons":[],"status":"passed","title":"should not create .crush.json if no MCP config provided"},{"ancestorTitles":["CrushAgent"],"duration":7,"failureDetails":[],"failureMessages":[],"fullName":"CrushAgent should use outputPath as the instructions path when provided","invocations":1,"location":null,"numPassingAsserts":2,"retryReasons":[],"status":"passed","title":"should use outputPath as the instructions path when provided"},{"ancestorTitles":["CrushAgent"],"duration":7,"failureDetails":[],"failureMessages":[],"fullName":"CrushAgent should transform MCP server type from \"remote\" to \"http\"","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"status":"passed","title":"should transform MCP server type from \"remote\" to \"http\""},{"ancestorTitles":["CrushAgent"],"duration":56,"failureDetails":[],"failureMessages":[],"fullName":"CrushAgent should transform MCP server type from \"remote\" to \"sse\" for SSE URLs","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"status":"passed","title":"should transform MCP server type from \"remote\" to \"sse\" for SSE URLs"},{"ancestorTitles":["CrushAgent"],"duration":7,"failureDetails":[],"failureMessages":[],"fullName":"CrushAgent should preserve non-remote MCP server types","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"status":"passed","title":"should preserve non-remote MCP server types"},{"ancestorTitles":["CrushAgent"],"duration":10,"failureDetails":[],"failureMessages":[],"fullName":"CrushAgent should back up existing generated files before overwriting","invocations":1,"location":null,"numPassingAsserts":2,"retryReasons":[],"status":"passed","title":"should back up existing generated files before overwriting"},{"ancestorTitles":["CrushAgent"],"duration":11,"failureDetails":[],"failureMessages":[],"fullName":"CrushAgent should not create backups when backup is disabled","invocations":1,"location":null,"numPassingAsserts":4,"retryReasons":[],"status":"passed","title":"should not create backups when backup is disabled"},{"ancestorTitles":["CrushAgent"],"duration":9,"failureDetails":[{"message":"expect(received).resolves.toBe()\n\nReceived promise rejected instead of resolved\nRejected to value: [Error: ENOENT: no such file or directory, open '/tmp/test-project/nested/dir/custom-crush.md']"}],"failureMessages":["Error: expect(received).resolves.toBe()\n\nReceived promise rejected instead of resolved\nRejected to value: [Error: ENOENT: no such file or directory, open '/tmp/test-project/nested/dir/custom-crush.md']\n    at expect (/ruler/node_modules/expect/build/index.js:113:15)\n    at Object.<anonymous> (/ruler/tests/unit/agents/CrushAgent.test.ts:291:11)"],"fullName":"CrushAgent should resolve relative output paths against projectRoot","invocations":1,"location":null,"numPassingAsserts":0,"retryReasons":[],"status":"failed","title":"should resolve relative output paths against projectRoot"},{"ancestorTitles":["CrushAgent"],"duration":11,"failureDetails":[],"failureMessages":[],"fullName":"CrushAgent should not create backup files on first write when files do not exist","invocations":1,"location":null,"numPassingAsserts":4,"retryReasons":[],"status":"passed","title":"should not create backup files on first write when files do not exist"},{"ancestorTitles":["CrushAgent","backup and revert functionality"],"duration":124,"failureDetails":[],"failureMessages":[],"fullName":"CrushAgent backup and revert functionality should be properly reverted by revertAllAgentConfigs","invocations":1,"location":null,"numPassingAsserts":4,"retryReasons":[],"status":"passed","title":"should be properly reverted by revertAllAgentConfigs"},{"ancestorTitles":["CrushAgent","backup and revert functionality"],"duration":26,"failureDetails":[],"failureMessages":[],"fullName":"CrushAgent backup and revert functionality should restore both files from backup when revert is called","invocations":1,"location":null,"numPassingAsserts":6,"retryReasons":[],"status":"passed","title":"should restore both files from backup when revert is called"},{"ancestorTitles":["CrushAgent","backup and revert functionality"],"duration":10,"failureDetails":[],"failureMessages":[],"fullName":"CrushAgent backup and revert functionality should handle custom output paths correctly","invocations":1,"location":null,"numPassingAsserts":2,"retryReasons":[],"status":"passed","title":"should handle custom output paths correctly"},{"ancestorTitles":["CrushAgent","backup and revert functionality"],"duration":18,"failureDetails":[],"failureMessages":[],"fullName":"CrushAgent backup and revert functionality should properly merge existing MCP configuration","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"status":"passed","title":"should properly merge existing MCP configuration"}],"endTime":1797075830747,"message":"  ● CrushAgent › should resolve relative output paths against projectRoot\n\n    expect(received).resolves.toBe()\n\n    Received promise rejected instead of resolved\n    Rejected to value: [Error: ENOENT: no such file or directory, open '/tmp/test-project/nested/dir/custom-crush.md']\n\n      289 |     const expectedMcpPath = path.join(projectRoot, 'nested', 'dir', 'custom-crush.json');\n      290 |\n    > 291 |     await expect(fs.readFile(expectedInstructionsPath, 'utf8')).resolves.toBe(rules);\n          |           ^\n      292 |     const mcpContent2 = JSON.parse(await fs.readFile(expectedMcpPath, 'utf8'));\n      293 |     expect(mcpContent2).toEqual({ mcp: mcpJson.mcpServers });\n      294 |   });\n\n      at expect (node_modules/expect/build/index.js:113:15)\n      at Object.<anonymous> (tests/unit/agents/CrushAgent.test.ts:291:11)\n","name":"/ruler/tests/unit/agents/CrushAgent.test.ts","startTime":1797075814028,"status":"failed","summary":""},{"assertionResults":[{"ancestorTitles":["OpenCode Agent Integration"],"duration":202,"failureDetails":[],"failureMessages":[],"fullName":"OpenCode Agent Integration should not create opencode.json file when running ruler apply without MCP config","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"status":"passed","title":"should not create opencode.json file when running ruler apply without MCP config"},{"ancestorTitles":["OpenCode Agent Integration"],"duration":77,"failureDetails":[],"failureMessages":[],"fullName":"OpenCode Agent Integration should create opencode.json with MCP servers when MCP config exists","invocations":1,"location":null,"numPassingAsserts":2,"retryReasons":[],"status":"passed","title":"should create opencode.json with MCP servers when MCP config exists"},{"ancestorTitles":["OpenCode Agent Integration"],"duration":16,"failureDetails":[],"failureMessages":[],"fullName":"OpenCode Agent Integration should back up existing OpenCode instructions before overwriting","invocations":1,"location":null,"numPassingAsserts":2,"retryReasons":[],"status":"passed","title":"should back up existing OpenCode instructions before overwriting"},{"ancestorTitles":["OpenCode Agent Integration"],"duration":15,"failureDetails":[],"failureMessages":[],"fullName":"OpenCode Agent Integration should not back up existing OpenCode instructions when backup is disabled","invocations":1,"location":null,"numPassingAsserts":2,"retryReasons":[],"status":"passed","title":"should not back up existing OpenCode instructions when backup is disabled"},{"ancestorTitles":["OpenCode Agent Integration"],"duration":20,"failureDetails":[],"failureMessages":[],"fullName":"OpenCode Agent Integration should back up existing OpenCode config before overwriting","invocations":1,"location":null,"numPassingAsserts":2,"retryReasons":[],"status":"passed","title":"should back up existing OpenCode config before overwriting"},{"ancestorTitles":["OpenCode Agent Integration"],"duration":23,"failureDetails":[],"failureMessages":[],"fullName":"OpenCode Agent Integration should not back up existing OpenCode config when backup is disabled","invocations":1,"location":null,"numPassingAsserts":2,"retryReasons":[],"status":"passed","title":"should not back up existing OpenCode config when backup is disabled"}],"endTime":1797075832125,"message":"","name":"/ruler/tests/integration/opencode-agent.test.ts","startTime":1797075830767,"status":"passed","summary":""}],"wasInterrupted":false}
+Updated 2 paths from 429e16f
+SWE-rebench parser: parse_log_js_4
+SWE-rebench results:
+FAILED

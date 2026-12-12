@@ -1,0 +1,2058 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "01a26922-d93f-75d8-b7c8-cd95b898a222",
+  "agent": {
+    "name": "pi",
+    "version": "1.8.0",
+    "model_name": "nvidia/copperline-router"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-12T07:23:45.911Z",
+      "source": "user",
+      "message": "[SQL] \"expand\" projection is always named \"value\" ignoring \"AS\"\n`ArcadeDB Server v26.5.1 (build b6d08fee549dd5930303b362223869901aab0fac/1778533954349/main)`\n\n`Running on Linux 6.17.0-29-generic - OpenJDK 64-Bit Server VM 25.0.3-ea`\n\nUsing `expand` in a projection, the result-set contains an property named `value` inspite an alias of the form `AS x`:\n\n```sql\nSELECT expand([1,2,3,4]) AS test\n```\n\nresults in:\n\n```json\n{\"result\":[{\"value\":1},{\"value\":2},{\"value\":3},{\"value\":4}]}\n```\n\n## Interface\n\nNo new interfaces are introduced.",
+      "extra": {
+        "pi_event_id": "2ce7c416",
+        "pi_parent_id": "f3c9f8d4"
+      }
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-12T07:23:54.633Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "9be7734d",
+        "pi_parent_id": "ade8686c",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2026-12-12T07:24:00.342Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "0a665550",
+        "pi_parent_id": "fdf7fb1c",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 4,
+      "timestamp": "2026-12-12T07:24:13.980Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "reasoning_content": "Let me understand the issue. When using `expand` in a projection with an alias (AS), the result still shows \"value\" instead of the alias name. This seems like a bug in the SQL projection handling for the `expand` function.\n\nLet me first explore the codebase to understand how `expand` is handled in projections.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-d1ad2b72-d5b4-4566-9587-8cb3e8dd3162",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /arcadedb && find . -type f -name \"*.java\" | xargs grep -l \"expand\" | head -30"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-d1ad2b72-d5b4-4566-9587-8cb3e8dd3162",
+            "content": "./network/src/main/java/com/arcadedb/remote/RemoteVertex.java\n./network/src/main/java/com/arcadedb/network/HostUtil.java\n./server/src/test/java/com/arcadedb/remote/RemoteGraphBatchIT.java\n./server/src/test/java/com/arcadedb/server/HTTPGraphIT.java\n./server/src/test/java/com/arcadedb/server/http/handler/AbstractQueryHandlerIT.java\n./server/src/test/java/com/arcadedb/server/http/handler/Int8VectorHttpIT.java\n./e2e/src/test/java/com/arcadedb/e2e/RemoteDatabaseJavaApiTest.java\n./graphql/src/test/java/com/arcadedb/graphql/GraphQLSQLMatchDirectivesTest.java\n./graphql/src/main/java/com/arcadedb/graphql/parser/AbstractCharStream.java\n./engine/src/test/java/performance/QueryLanguageBenchmark.java\n./engine/src/test/java/performance/GraphBenchmark.java\n./engine/src/test/java/com/arcadedb/function/sql/vector/SQLFunctionVectorRecommendTest.java\n./engine/src/test/java/com/arcadedb/function/sql/vector/SQLFunctionVectorGroupByTest.java\n./engine/src/test/java/com/arcadedb/function/sql/vector/VectorRangeSearchTest.java\n./engine/src/test/java/com/arcadedb/function/sql/vector/SQLFunctionVectorBoostTest.java\n./engine/src/test/java/com/arcadedb/function/sql/vector/SQLFunctionVectorFuseTest.java\n./engine/src/test/java/com/arcadedb/function/sql/vector/VectorFuseUnquotedNameTest.java\n./engine/src/test/java/com/arcadedb/function/sql/vector/SQLFunctionVectorNestedGroupByTest.java\n./engine/src/test/java/com/arcadedb/function/sql/vector/SQLFunctionVectorRerankTest.java\n./engine/src/test/java/com/arcadedb/function/sql/vector/SQLFunctionVectorNeighborsTest.java\n./engine/src/test/java/com/arcadedb/function/sql/vector/SparseVectorParallelFanoutTest.java\n./engine/src/test/java/com/arcadedb/function/sql/vector/Discussion4044HybridSearchE2ETest.java\n./engine/src/test/java/com/arcadedb/function/sql/vector/SQLFunctionVectorDiscoverTest.java\n./engine/src/test/java/com/arcadedb/function/sql/vector/SQLFunctionVectorMmrTest.java\n./engine/src/test/java/com/arcadedb/function/sql/graph/SQLFunctionAstarTest.java\n./engine/src/test/java/com/arcadedb/function/sql/sql/SQLFunctionsTest.java\n./engine/src/test/java/com/arcadedb/graph/olap/GraphAnalyticalViewTest.java\n./engine/src/test/java/com/arcadedb/graph/TxGraphTest.java\n./engine/src/test/java/com/arcadedb/query/opencypher/PhysicalOperatorTest.java\n./engine/src/test/java/com/arcadedb/query/opencypher/optimizer/statistics/CostModelTest.java\nxargs: grep: terminated by signal 13",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 7770,
+        "completion_tokens": 123,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 68,
+          "pi_total_tokens": 7893
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "ca9d9262",
+        "pi_parent_id": "0f641c1c",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-2fbe7471-0c23-452f-9b34-1d42a7356a90",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 5,
+      "timestamp": "2026-12-12T07:24:15.146Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "5190fa7e",
+        "pi_parent_id": "bb247421",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 6,
+      "timestamp": "2026-12-12T07:24:21.086Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "5e53f331",
+        "pi_parent_id": "a44abca1",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 7,
+      "timestamp": "2026-12-12T07:24:32.070Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "322fc927",
+        "pi_parent_id": "4f7bec24",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 8,
+      "timestamp": "2026-12-12T07:24:52.822Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "f919a91e",
+        "pi_parent_id": "7bd8bc3f",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 9,
+      "timestamp": "2026-12-12T07:25:35.301Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "reasoning_content": "Let me search more specifically for the expand function in SQL.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-351235ed-3c7d-45fd-b88d-4f369154cf43",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /arcadedb && find . -type f -name \"*.java\" | xargs grep -l \"expand\" | grep -i sql | head -20"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-351235ed-3c7d-45fd-b88d-4f369154cf43",
+            "content": "./graphql/src/test/java/com/arcadedb/graphql/GraphQLSQLMatchDirectivesTest.java\n./engine/src/test/java/com/arcadedb/function/sql/vector/SQLFunctionVectorRecommendTest.java\n./engine/src/test/java/com/arcadedb/function/sql/vector/SQLFunctionVectorGroupByTest.java\n./engine/src/test/java/com/arcadedb/function/sql/vector/VectorRangeSearchTest.java\n./engine/src/test/java/com/arcadedb/function/sql/vector/SQLFunctionVectorBoostTest.java\n./engine/src/test/java/com/arcadedb/function/sql/vector/SQLFunctionVectorFuseTest.java\n./engine/src/test/java/com/arcadedb/function/sql/vector/VectorFuseUnquotedNameTest.java\n./engine/src/test/java/com/arcadedb/function/sql/vector/SQLFunctionVectorNestedGroupByTest.java\n./engine/src/test/java/com/arcadedb/function/sql/vector/SQLFunctionVectorRerankTest.java\n./engine/src/test/java/com/arcadedb/function/sql/vector/SQLFunctionVectorNeighborsTest.java\n./engine/src/test/java/com/arcadedb/function/sql/vector/SparseVectorParallelFanoutTest.java\n./engine/src/test/java/com/arcadedb/function/sql/vector/Discussion4044HybridSearchE2ETest.java\n./engine/src/test/java/com/arcadedb/function/sql/vector/SQLFunctionVectorDiscoverTest.java\n./engine/src/test/java/com/arcadedb/function/sql/vector/SQLFunctionVectorMmrTest.java\n./engine/src/test/java/com/arcadedb/function/sql/graph/SQLFunctionAstarTest.java\n./engine/src/test/java/com/arcadedb/function/sql/sql/SQLFunctionsTest.java\n./engine/src/test/java/com/arcadedb/query/sql/QueryTest.java\n./engine/src/test/java/com/arcadedb/query/sql/executor/SQLExecutorAdditionalCoverageTest.java\n./engine/src/test/java/com/arcadedb/query/sql/executor/UnwindExpandStepTest.java\n./engine/src/test/java/com/arcadedb/query/sql/executor/SelectStatementExecutionTest.java",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 8559,
+        "completion_tokens": 72,
+        "cached_tokens": 4384,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 12,
+          "pi_total_tokens": 8631
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "842dbe78",
+        "pi_parent_id": "5f0b6168",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-ab9ca6ec-4d22-4edc-bb14-cb1b995c00d1",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 10,
+      "timestamp": "2026-12-12T07:25:38.447Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "reasoning_content": "Let me look at the SQL executor tests related to expand and the actual implementation of the expand function.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-36fa35a7-fdca-4b37-bb2a-b0761f4fa461",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /arcadedb && find . -type f -name \"*.java\" -path \"*/engine/*\" | xargs grep -l \"expand\" | grep -v test | head -20"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-36fa35a7-fdca-4b37-bb2a-b0761f4fa461",
+            "content": "./engine/src/main/java/com/arcadedb/serializer/JsonSerializer.java\n./engine/src/main/java/com/arcadedb/serializer/JsonGraphSerializer.java\n./engine/src/main/java/com/arcadedb/function/sql/vector/SQLFunctionVectorRecommend.java\n./engine/src/main/java/com/arcadedb/function/sql/vector/SQLFunctionVectorBoost.java\n./engine/src/main/java/com/arcadedb/function/sql/vector/SQLFunctionVectorDiscover.java\n./engine/src/main/java/com/arcadedb/function/sql/vector/SQLFunctionVectorRerank.java\n./engine/src/main/java/com/arcadedb/function/sql/vector/SQLFunctionVectorNeighbors.java\n./engine/src/main/java/com/arcadedb/graph/olap/GraphAlgorithms.java\n./engine/src/main/java/com/arcadedb/engine/LocalBucket.java\n./engine/src/main/java/com/arcadedb/log/DefaultLogger.java\n./engine/src/main/java/com/arcadedb/query/opencypher/optimizer/statistics/CostModel.java\n./engine/src/main/java/com/arcadedb/query/opencypher/optimizer/CypherOptimizer.java\n./engine/src/main/java/com/arcadedb/query/opencypher/optimizer/rules/FilterPushdownRule.java\n./engine/src/main/java/com/arcadedb/query/opencypher/optimizer/rules/JoinOrderRule.java\n./engine/src/main/java/com/arcadedb/query/opencypher/optimizer/AnchorSelector.java\n./engine/src/main/java/com/arcadedb/query/opencypher/procedures/path/PathExpandConfig.java\n./engine/src/main/java/com/arcadedb/query/opencypher/procedures/path/PathExpand.java\n./engine/src/main/java/com/arcadedb/query/opencypher/procedures/algo/AlgoMinSpanningArborescence.java\n./engine/src/main/java/com/arcadedb/query/opencypher/traversal/BreadthFirstTraverser.java\n./engine/src/main/java/com/arcadedb/query/opencypher/executor/operators/ExpandInto.java",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 9098,
+        "completion_tokens": 87,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 20,
+          "pi_total_tokens": 9185
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "5e5bff19",
+        "pi_parent_id": "198a1d71",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-22dc409a-26e8-4483-aabb-cf674fd453c7",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 11,
+      "timestamp": "2026-12-12T07:25:39.696Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "e40a77ea",
+        "pi_parent_id": "5299c502",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 12,
+      "timestamp": "2026-12-12T07:25:45.773Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "4fc956d9",
+        "pi_parent_id": "73630245",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 13,
+      "timestamp": "2026-12-12T07:25:58.444Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "reasoning_content": "Let me search for the SQL expand function specifically, which might be in the function directory.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-17b01176-a821-4b23-937e-02dd9eef0910",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /arcadedb && find . -type f -name \"*.java\" -path \"*/engine/src/main/*\" | xargs grep -l \"class.*Expand\" | head -20"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-17b01176-a821-4b23-937e-02dd9eef0910",
+            "content": "./engine/src/main/java/com/arcadedb/query/opencypher/optimizer/rules/ExpandIntoRule.java\n./engine/src/main/java/com/arcadedb/query/opencypher/procedures/path/PathExpandConfig.java\n./engine/src/main/java/com/arcadedb/query/opencypher/procedures/path/PathExpand.java\n./engine/src/main/java/com/arcadedb/query/opencypher/executor/operators/ExpandInto.java\n./engine/src/main/java/com/arcadedb/query/opencypher/executor/operators/GAVExpandInto.java\n./engine/src/main/java/com/arcadedb/query/opencypher/executor/operators/GAVExpandAll.java\n./engine/src/main/java/com/arcadedb/query/opencypher/executor/operators/ExpandAll.java\n./engine/src/main/java/com/arcadedb/query/opencypher/executor/steps/ExpandPathStep.java\n./engine/src/main/java/com/arcadedb/query/opencypher/executor/steps/ExpandIntoStep.java\n./engine/src/main/java/com/arcadedb/query/sql/executor/ExpandStep.java",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 9664,
+        "completion_tokens": 84,
+        "cached_tokens": 8768,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 18,
+          "pi_total_tokens": 9748
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "20027b96",
+        "pi_parent_id": "f4cd8bd4",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-021f0c7e-f9be-44ea-bfa3-8e4de9243cfd",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 14,
+      "timestamp": "2026-12-12T07:26:00.976Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "reasoning_content": "Let me look at the SQL ExpandStep.java since this is a SQL issue.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-83933421-2ac6-4e28-bcb0-da1f99260847",
+          "function_name": "read",
+          "arguments": {
+            "path": "/arcadedb/engine/src/main/java/com/arcadedb/query/sql/executor/ExpandStep.java"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-83933421-2ac6-4e28-bcb0-da1f99260847",
+            "content": "/*\n * Copyright \u00a9 2021-present Arcade Data Ltd (info@arcadedata.com)\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *     http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n *\n * SPDX-FileCopyrightText: 2021-present Arcade Data Ltd (info@arcadedata.com)\n * SPDX-License-Identifier: Apache-2.0\n */\npackage com.arcadedb.query.sql.executor;\n\nimport com.arcadedb.database.Document;\nimport com.arcadedb.database.Identifiable;\nimport com.arcadedb.database.Record;\nimport com.arcadedb.exception.CommandExecutionException;\nimport com.arcadedb.exception.TimeoutException;\n\nimport java.util.Iterator;\nimport java.util.Map;\nimport java.util.NoSuchElementException;\nimport java.util.Set;\n\n/**\n * Expands a result-set.\n * The pre-requisite is that the input element contains only one field (no matter the name)\n */\npublic class ExpandStep extends AbstractExecutionStep {\n  ResultSet lastResult      = null;\n  Iterator  nextSubsequence = null;\n  Result    nextElement     = null;\n  Result    sourceResult    = null; // Source result from which we're expanding, used to preserve metadata\n\n  public ExpandStep(final CommandContext context) {\n    super(context);\n  }\n\n  @Override\n  public ResultSet syncPull(final CommandContext context, final int nRecords) throws TimeoutException {\n    if (prev == null)\n      throw new CommandExecutionException(\"Cannot expand without a target\");\n\n    return new ResultSet() {\n      long localCount = 0;\n\n      @Override\n      public boolean hasNext() {\n        if (localCount >= nRecords)\n          return false;\n\n        if (nextElement == null)\n          fetchNext(context, nRecords);\n\n        return nextElement != null;\n      }\n\n      @Override\n      public Result next() {\n        if (localCount >= nRecords)\n          throw new NoSuchElementException();\n\n        if (nextElement == null)\n          fetchNext(context, nRecords);\n\n        if (nextElement == null)\n          throw new NoSuchElementException();\n\n        final Result result = nextElement;\n        localCount++;\n        nextElement = null;\n        fetchNext(context, nRecords);\n        return result;\n      }\n\n    };\n  }\n\n  private void fetchNext(final CommandContext context, final int n) {\n    do {\n      if (nextSubsequence != null && nextSubsequence.hasNext()) {\n        final long begin = context.isProfiling() ? System.nanoTime() : 0;\n        try {\n          final Object nextElementObj = nextSubsequence.next();\n          if (nextElementObj instanceof Result result) {\n            nextElement = result;\n          } else if (nextElementObj instanceof Identifiable identifiable) {\n            final Record record = identifiable.getRecord();\n            if (record == null) {\n              continue;\n            }\n            nextElement = new ResultInternal(record);\n          } else if (nextElementObj instanceof Map map) {\n            nextElement = new ResultInternal(map);\n          } else {\n            nextElement = new ResultInternal(context.getDatabase());\n            ((ResultInternal) nextElement).setProperty(\"value\", nextElementObj);\n          }\n          // Copy metadata from source result to the expanded result (e.g., LET variables like $nrid)\n          if (sourceResult != null && nextElement instanceof ResultInternal resultInternal) {\n            for (final String key : sourceResult.getMetadataKeys()) {\n              resultInternal.setMetadata(key, sourceResult.getMetadata(key));\n            }\n          }\n          break;\n        } finally {\n          if (context.isProfiling()) {\n            cost += (System.nanoTime() - begin);\n          }\n        }\n      }\n\n      if (nextSubsequence == null || !nextSubsequence.hasNext()) {\n        if (lastResult == null || !lastResult.hasNext()) {\n          lastResult = getPrev().syncPull(context, n);\n        }\n      }\n\n      if (!lastResult.hasNext())\n        return;\n\n      final Result nextAggregateItem = lastResult.next();\n      sourceResult = nextAggregateItem; // Store source to copy metadata to expanded results\n      final long begin = context.isProfiling() ? System.nanoTime() : 0;\n      try {\n        if (nextAggregateItem.getPropertyNames().size() == 0) {\n          continue;\n        }\n        if (nextAggregateItem.getPropertyNames().size() > 1) {\n          throw new IllegalStateException(\"Invalid EXPAND on record \" + nextAggregateItem);\n        }\n\n        final String propName = nextAggregateItem.getPropertyNames().iterator().next();\n        final Object projValue = nextAggregateItem.getProperty(propName);\n        if (projValue == null) {\n          continue;\n        }\n        if (projValue instanceof Identifiable identifiable) {\n          final Record rec = identifiable.getRecord();\n          if (rec == null) {\n            continue;\n          }\n          final ResultInternal res = new ResultInternal();\n          res.setElement((Document) rec);\n\n          nextSubsequence = Set.of(res).iterator();\n        } else if (projValue instanceof Result result) {\n          nextSubsequence = Set.of(result).iterator();\n        } else if (projValue instanceof Iterator iterator) {\n          nextSubsequence = iterator;\n        } else if (projValue instanceof Iterable iterable) {\n          nextSubsequence = iterable.iterator();\n        }\n      } finally {\n        if (context.isProfiling())\n          cost += (System.nanoTime() - begin);\n      }\n    } while (true);\n  }\n\n  @Override\n  public String prettyPrint(final int depth, final int indent) {\n    final String spaces = ExecutionStepInternal.getIndent(depth, indent);\n    String result = spaces + \"+ EXPAND\";\n    if (context.isProfiling())\n      result += \" (\" + getCostFormatted() + \")\";\n\n    return result;\n  }\n}",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 10016,
+        "completion_tokens": 63,
+        "cached_tokens": 8768,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 17,
+          "pi_total_tokens": 10079
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "9462ed83",
+        "pi_parent_id": "628f668f",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-84e67b02-5d4f-440c-9798-def78dc190c2",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 15,
+      "timestamp": "2026-12-12T07:26:04.249Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "reasoning_content": "Now I can see the issue. In the `fetchNext` method, when the expanded element is not a Result, Identifiable, or Map, it creates a new `ResultInternal` and sets the property as \"value\" hardcoded:\n\n```java\n} else {\n  nextElement = new ResultInternal(context.getDatabase());\n  ((ResultInternal) nextElement).setProperty(\"value\", nextElementObj);\n}\n```\n\nThis ignores the alias (AS clause) that was specified in the projection. Let me also check how the projection is handled to understand where the alias is supposed to be applied.\n\nLet me look at the projection calculation step and how aliases are applied.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-29cf44ed-f8fd-4475-aa68-4978210adecd",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /arcadedb && find . -type f -name \"*.java\" -path \"*/engine/src/main/*\" | xargs grep -l \"ProjectionCalculationStep\" | head -5"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-29cf44ed-f8fd-4475-aa68-4978210adecd",
+            "content": "./engine/src/main/java/com/arcadedb/query/sql/executor/UpdateExecutionPlanner.java\n./engine/src/main/java/com/arcadedb/query/sql/executor/AggregateProjectionCalculationStep.java\n./engine/src/main/java/com/arcadedb/query/sql/executor/ProjectionCalculationStep.java\n./engine/src/main/java/com/arcadedb/query/sql/executor/InsertExecutionPlanner.java\n./engine/src/main/java/com/arcadedb/query/sql/executor/SelectExecutionPlanner.java",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 11437,
+        "completion_tokens": 201,
+        "cached_tokens": 8768,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 135,
+          "pi_total_tokens": 11638
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "688ccfa9",
+        "pi_parent_id": "69452262",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-7d85f024-e5d0-42d0-9b71-df58903add18",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 16,
+      "timestamp": "2026-12-12T07:26:05.481Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "643f2a62",
+        "pi_parent_id": "7a7a78d2",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 17,
+      "timestamp": "2026-12-12T07:26:11.481Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "5b6a16a8",
+        "pi_parent_id": "c52208bc",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 18,
+      "timestamp": "2026-12-12T07:26:22.330Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "52b2f9b2",
+        "pi_parent_id": "9f3ac0a7",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 19,
+      "timestamp": "2026-12-12T07:26:43.571Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "23cd29af",
+        "pi_parent_id": "5fc8d2df",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 20,
+      "timestamp": "2026-12-12T07:27:24.786Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "84cc7b5d",
+        "pi_parent_id": "c5e3d1f6",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 21,
+      "timestamp": "2026-12-12T07:28:25.838Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "02315675",
+        "pi_parent_id": "9a48c0d9",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 22,
+      "timestamp": "2026-12-12T07:29:27.259Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "b771589d",
+        "pi_parent_id": "96978051",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 23,
+      "timestamp": "2026-12-12T07:29:27.266Z",
+      "source": "system",
+      "message": "The model provider refused the last request (\"\"title\":\"too many requests\"\"); the router has moved to another model. Continue the task from where you left off.",
+      "extra": {
+        "pi_event_id": "14d40955",
+        "pi_parent_id": "b771589d",
+        "pi_event_type": "custom_message",
+        "custom_type": "copperline-failover",
+        "display": false,
+        "details": null
+      }
+    },
+    {
+      "step_id": 24,
+      "timestamp": "2026-12-12T07:29:28.179Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "9b54a45a",
+        "pi_parent_id": "14d40955",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 25,
+      "timestamp": "2026-12-12T07:29:34.500Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "ddce5588",
+        "pi_parent_id": "8eb94a7f",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 26,
+      "timestamp": "2026-12-12T07:29:47.306Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "reasoning_content": "Let me continue by reading the ProjectionCalculationStep to understand how projections are handled, especially with AS alias.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-23654cc0-1cbd-4012-86ef-34501aedd41b",
+          "function_name": "read",
+          "arguments": {
+            "path": "/arcadedb/engine/src/main/java/com/arcadedb/query/sql/executor/ProjectionCalculationStep.java"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-23654cc0-1cbd-4012-86ef-34501aedd41b",
+            "content": "/*\n * Copyright \u00a9 2021-present Arcade Data Ltd (info@arcadedata.com)\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *     http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n *\n * SPDX-FileCopyrightText: 2021-present Arcade Data Ltd (info@arcadedata.com)\n * SPDX-License-Identifier: Apache-2.0\n */\npackage com.arcadedb.query.sql.executor;\n\nimport com.arcadedb.exception.TimeoutException;\nimport com.arcadedb.query.sql.parser.Projection;\n\n/**\n * Created by luigidellaquila on 12/07/16.\n */\npublic class ProjectionCalculationStep extends AbstractExecutionStep {\n  protected final Projection projection;\n\n  public ProjectionCalculationStep(final Projection projection, final CommandContext context) {\n    super(context);\n    this.projection = projection;\n  }\n\n  @Override\n  public ResultSet syncPull(final CommandContext context, final int nRecords) throws TimeoutException {\n    checkForPrevious();\n\n    final ResultSet parentRs = prev.syncPull(context, nRecords);\n    return new ResultSet() {\n      @Override\n      public boolean hasNext() {\n        return parentRs.hasNext();\n      }\n\n      @Override\n      public Result next() {\n        final Result item = parentRs.next();\n        final Object oldCurrent = context.getVariable(\"current\");\n        context.setVariable(\"current\", item);\n        final Result result = calculateProjections(context, item);\n        context.setVariable(\"current\", oldCurrent);\n        return result;\n      }\n\n      @Override\n      public void close() {\n        parentRs.close();\n      }\n    };\n  }\n\n  private Result calculateProjections(final CommandContext context, final Result next) {\n    final long begin = context.isProfiling() ? System.nanoTime() : 0;\n    try {\n      return this.projection.calculateSingle(context, next);\n    } finally {\n      if( context.isProfiling() ) {\n        cost += (System.nanoTime() - begin);\n      }\n    }\n  }\n\n  @Override\n  public String prettyPrint(final int depth, final int indent) {\n    final String spaces = ExecutionStepInternal.getIndent(depth, indent);\n    String result = spaces + \"+ CALCULATE PROJECTIONS\";\n    if ( context.isProfiling() )\n      result += \" (\" + getCostFormatted() + \")\";\n\n    result += (\"\\n\" + spaces + \"  \" + projection.toString());\n    return result;\n  }\n\n  @Override\n  public boolean canBeCached() {\n    return true;\n  }\n\n  @Override\n  public ExecutionStep copy(final CommandContext context) {\n    return new ProjectionCalculationStep(projection.copy(), context);\n  }\n}",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 11522,
+        "completion_tokens": 71,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 23,
+          "pi_total_tokens": 11593
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "951ded44",
+        "pi_parent_id": "089a6a85",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-e63db91b-35b5-4d8b-b453-c0e0f0125a79",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 27,
+      "timestamp": "2026-12-12T07:29:48.505Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "be47f7e6",
+        "pi_parent_id": "654213e2",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 28,
+      "timestamp": "2026-12-12T07:29:56.882Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "reasoning_content": "Now let me look at the Projection class to see how calculateSingle works and handles the AS alias.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-3f772559-ad0e-41bb-be00-5710b2a91766",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /arcadedb && find . -type f -name \"Projection.java\" -path \"*/engine/src/main/*\""
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-3f772559-ad0e-41bb-be00-5710b2a91766",
+            "content": "./engine/src/main/java/com/arcadedb/query/sql/parser/Projection.java",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 12300,
+        "completion_tokens": 70,
+        "cached_tokens": 8768,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 21,
+          "pi_total_tokens": 12370
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "9c83d0c1",
+        "pi_parent_id": "19bfe056",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-0ca5ceaa-5d38-4efa-8ad0-c3336b67439b",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 29,
+      "timestamp": "2026-12-12T07:29:57.874Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "f61adb62",
+        "pi_parent_id": "8d62a0e4",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 30,
+      "timestamp": "2026-12-12T07:30:04.278Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "837bc452",
+        "pi_parent_id": "2ad2ac8f",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 31,
+      "timestamp": "2026-12-12T07:30:17.003Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "reasoning_content": "Let me read the Projection class to understand how it handles the AS alias.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-2198fedc-79c7-47c4-9cc8-a1e58b39ad9c",
+          "function_name": "read",
+          "arguments": {
+            "path": "/arcadedb/engine/src/main/java/com/arcadedb/query/sql/parser/Projection.java"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-2198fedc-79c7-47c4-9cc8-a1e58b39ad9c",
+            "content": "/*\n * Copyright \u00a9 2021-present Arcade Data Ltd (info@arcadedata.com)\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *     http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n *\n * SPDX-FileCopyrightText: 2021-present Arcade Data Ltd (info@arcadedata.com)\n * SPDX-License-Identifier: Apache-2.0\n */\n/* Generated By:JJTree: Do not edit this line. OProjection.java Version 4.3 */\n/* JavaCCOptions:MULTI=true,NODE_USES_PARSER=false,VISITOR=true,TRACK_TOKENS=true,NODE_PREFIX=O,NODE_EXTENDS=,NODE_FACTORY=,SUPPORT_USERTYPE_VISIBILITY_PUBLIC=true */\npackage com.arcadedb.query.sql.parser;\n\nimport com.arcadedb.database.Document;\nimport com.arcadedb.exception.CommandSQLParsingException;\nimport com.arcadedb.query.sql.executor.CommandContext;\nimport com.arcadedb.query.sql.executor.Result;\nimport com.arcadedb.query.sql.executor.ResultInternal;\nimport com.arcadedb.schema.Property;\n\nimport java.util.ArrayList;\nimport java.util.Collections;\nimport java.util.HashSet;\nimport java.util.List;\nimport java.util.Map;\nimport java.util.Objects;\nimport java.util.Set;\nimport java.util.stream.Collectors;\n\nimport static com.arcadedb.schema.Property.RID_PROPERTY;\n\npublic class Projection extends SimpleNode {\n\n  public boolean distinct = false;\n\n  public List<ProjectionItem> items;\n  // runtime\n  private Set<String> excludes;\n\n  public Projection(final List<ProjectionItem> items, final boolean distinct) {\n    super(-1);\n    this.items = items;\n    this.distinct = distinct;\n    //TODO make the whole class immutable!\n  }\n\n  public Projection(final int id) {\n    super(id);\n  }\n\n  public List<ProjectionItem> getItems() {\n    return items;\n  }\n\n  public void setItems(final List<ProjectionItem> items) {\n    this.items = items;\n  }\n\n  @Override\n  public void toString(final Map<String, Object> params, final StringBuilder builder) {\n    if (items == null)\n      return;\n\n    boolean first = true;\n\n    if (distinct)\n      builder.append(\"DISTINCT \");\n\n    // print * before\n    for (final ProjectionItem item : items) {\n      if (item.isAll()) {\n        if (!first)\n          builder.append(\", \");\n\n        item.toString(params, builder);\n        first = false;\n      }\n    }\n\n    // and then the rest of the projections\n    for (final ProjectionItem item : items) {\n      if (!item.isAll()) {\n        if (!first)\n          builder.append(\", \");\n\n        item.toString(params, builder);\n        first = false;\n      }\n    }\n  }\n\n  public Result calculateSingle(final CommandContext context, final Result record) {\n    initExcludes();\n    if (isExpand())\n      throw new IllegalStateException(\"This is an expand projection, it cannot be calculated as a single result\" + this);\n\n    if (items.size() == 1 &&\n        items.getFirst().getExpression() != null &&\n        items.getFirst().getExpression().toString().equals(Property.THIS_PROPERTY) &&\n        items.getFirst().nestedProjection == null)\n      return record;\n\n    final ResultInternal result = new ResultInternal(context.getDatabase());\n    for (final ProjectionItem item : items) {\n      if (item.exclude)\n        continue;\n\n      if (item.isAll()) {\n        result.setElement(record.toElement());\n\n        for (final String alias : record.getPropertyNames()) {\n          if (excludes.contains(alias)) {\n            continue;\n          } else if (record.getElement().isPresent()) {\n            final Document doc = record.getElement().get();\n            if (excludes.contains(alias) ||\n                (doc.getType().existsProperty(alias) &&\n                    doc.getType().getProperty(alias).isHidden())) {\n              continue;\n            }\n          }\n          Object value = item.convert(record.getProperty(alias));\n          if (item.nestedProjection != null) {\n            value = item.nestedProjection.apply(item.expression, value, context);\n          }\n          result.setProperty(alias, value);\n        }\n\n        record.getElement().ifPresent(doc -> {\n          if (!excludes.contains(RID_PROPERTY) && doc.getIdentity() != null) {\n            result.setProperty(RID_PROPERTY, doc.getIdentity());\n          }\n          if (!excludes.contains(Property.TYPE_PROPERTY)) {\n            result.setProperty(Property.TYPE_PROPERTY, doc.getType().getName());\n          }\n\n        });\n      } else {\n        result.setProperty(item.getProjectionAliasAsString(), item.execute(record, context));\n      }\n    }\n\n    for (final String key : record.getMetadataKeys()) {\n      if (!result.getMetadataKeys().contains(key))\n        result.setMetadata(key, record.getMetadata(key));\n    }\n    return result;\n  }\n\n  private void initExcludes() {\n    if (excludes == null) {\n      for (final ProjectionItem item : items) {\n        if (item.exclude) {\n          if (excludes == null)\n            excludes = new HashSet<>();\n\n          excludes.add(item.getProjectionAliasAsString());\n        }\n      }\n\n      if (excludes == null)\n        excludes = Collections.emptySet();\n    }\n  }\n\n  public boolean isExpand() {\n    return items != null && items.size() == 1 && items.getFirst().isExpand();\n  }\n\n  public void validate() {\n    if (items != null && items.size() > 1) {\n      for (final ProjectionItem item : items) {\n        if (item.isExpand())\n          throw new CommandSQLParsingException(\"Cannot execute a query with expand() together with other projections\");\n      }\n    }\n  }\n\n  public Projection getExpandContent() {\n    final Projection result = new Projection(-1);\n    result.setItems(new ArrayList<>());\n    result.getItems().add(this.getItems().getFirst().getExpandContent());\n    return result;\n  }\n\n  public List<String> getAllAliases() {\n    return items.stream().map(ProjectionItem::getProjectionAliasAsString).collect(Collectors.toList());\n  }\n\n  public Projection copy() {\n    final Projection result = new Projection(-1);\n    if (items != null)\n      result.items = items.stream().map(ProjectionItem::copy).collect(Collectors.toList());\n\n    result.distinct = distinct;\n    return result;\n  }\n\n  @Override\n  public boolean equals(final Object o) {\n    if (this == o)\n      return true;\n    if (o == null || getClass() != o.getClass())\n      return false;\n\n    final Projection that = (Projection) o;\n\n    return Objects.equals(items, that.items);\n  }\n\n  @Override\n  public int hashCode() {\n    return items != null ? items.hashCode() : 0;\n  }\n\n  public boolean isDistinct() {\n    return distinct;\n  }\n\n  public void setDistinct(final boolean distinct) {\n    this.distinct = distinct;\n  }\n\n  public void extractSubQueries(final SubQueryCollector collector) {\n    if (items != null) {\n      for (final ProjectionItem item : items) {\n        item.extractSubQueries(collector);\n      }\n    }\n  }\n\n  public boolean refersToParent() {\n    for (final ProjectionItem item : items) {\n      if (item.refersToParent())\n        return true;\n    }\n    return false;\n  }\n\n  @Override\n  protected SimpleNode[] getCacheableElements() {\n    return items.toArray(new ProjectionItem[items.size()]);\n  }\n  @Override\n  public Map<String, Object> toJSON() {\n    final Map<String, Object> json = super.toJSON();\n\n    json.put(\"distinct\", distinct);\n    if (items != null) {\n      json.put(\"items\", items);\n    }\n\n    return json;\n  }\n\n}\n/* JavaCC - OriginalChecksum=3a650307b53bae626dc063c4b35e62c3 (do not edit this line) */",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 12404,
+        "completion_tokens": 61,
+        "cached_tokens": 8768,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 16,
+          "pi_total_tokens": 12465
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "6df946f5",
+        "pi_parent_id": "5ec23f3f",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-ba21eb18-cd0c-487a-992b-beedb4409a8a",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 32,
+      "timestamp": "2026-12-12T07:30:18.520Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "f55a9203",
+        "pi_parent_id": "11f21c50",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 33,
+      "timestamp": "2026-12-12T07:30:24.701Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "3d87b620",
+        "pi_parent_id": "c33b9526",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 34,
+      "timestamp": "2026-12-12T07:30:35.714Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "ef8a887e",
+        "pi_parent_id": "ffb7b9b4",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 35,
+      "timestamp": "2026-12-12T07:30:56.907Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "db18afcc",
+        "pi_parent_id": "054be66c",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 36,
+      "timestamp": "2026-12-12T07:31:37.851Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "7e44587f",
+        "pi_parent_id": "1ba75a96",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 37,
+      "timestamp": "2026-12-12T07:32:38.887Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "121e0c0c",
+        "pi_parent_id": "0ffe5907",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 38,
+      "timestamp": "2026-12-12T07:33:40.542Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "dcebe1e6",
+        "pi_parent_id": "ea936d1d",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 39,
+      "timestamp": "2026-12-12T07:33:40.547Z",
+      "source": "system",
+      "message": "The model provider refused the last request (\"\"title\":\"too many requests\"\"); the router has moved to another model. Continue the task from where you left off.",
+      "extra": {
+        "pi_event_id": "5f34e704",
+        "pi_parent_id": "dcebe1e6",
+        "pi_event_type": "custom_message",
+        "custom_type": "copperline-failover",
+        "display": false,
+        "details": null
+      }
+    },
+    {
+      "step_id": 40,
+      "timestamp": "2026-12-12T07:33:43.598Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "reasoning_content": "Now I need to look at the ProjectionItem class to understand how expand is handled and how aliases work.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-2b8df672-a009-49f8-9947-2eace3a94603",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /arcadedb && find . -type f -name \"ProjectionItem.java\" -path \"*/engine/src/main/*\""
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-2b8df672-a009-49f8-9947-2eace3a94603",
+            "content": "./engine/src/main/java/com/arcadedb/query/sql/parser/ProjectionItem.java",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 14303,
+        "completion_tokens": 72,
+        "cached_tokens": 8768,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 22,
+          "pi_total_tokens": 14375
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "1ef22720",
+        "pi_parent_id": "5f34e704",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-ad9be746-a0cb-4d56-a038-06c92468dd13",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 41,
+      "timestamp": "2026-12-12T07:33:51.530Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "reasoning_content": "Let me read the ProjectionItem.java file.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-9e76c34c-a89a-4805-af1f-d883b00da129",
+          "function_name": "read",
+          "arguments": {
+            "path": "/arcadedb/engine/src/main/java/com/arcadedb/query/sql/parser/ProjectionItem.java"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-9e76c34c-a89a-4805-af1f-d883b00da129",
+            "content": "/*\n * Copyright \u00a9 2021-present Arcade Data Ltd (info@arcadedata.com)\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *     http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n *\n * SPDX-FileCopyrightText: 2021-present Arcade Data Ltd (info@arcadedata.com)\n * SPDX-License-Identifier: Apache-2.0\n */\n/* Generated By:JJTree: Do not edit this line. OProjectionItem.java Version 4.3 */\n/* JavaCCOptions:MULTI=true,NODE_USES_PARSER=false,VISITOR=true,TRACK_TOKENS=true,NODE_PREFIX=O,NODE_EXTENDS=,NODE_FACTORY=,SUPPORT_USERTYPE_VISIBILITY_PUBLIC=true */\npackage com.arcadedb.query.sql.parser;\n\nimport com.arcadedb.database.Document;\nimport com.arcadedb.database.Identifiable;\nimport com.arcadedb.database.Record;\nimport com.arcadedb.exception.CommandExecutionException;\nimport com.arcadedb.query.sql.executor.AggregationContext;\nimport com.arcadedb.query.sql.executor.CommandContext;\nimport com.arcadedb.query.sql.executor.InternalResultSet;\nimport com.arcadedb.query.sql.executor.Result;\n\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class ProjectionItem extends SimpleNode {\n  public boolean          exclude = false;\n  public boolean          all     = false;\n  public Identifier       alias;\n  public Expression       expression;\n  public Boolean          aggregate;\n  public NestedProjection nestedProjection;\n\n  public ProjectionItem(final Expression expression, final Identifier alias, final NestedProjection nestedProjection) {\n    super(-1);\n    this.expression = expression;\n    this.alias = alias;\n    this.nestedProjection = nestedProjection;\n  }\n\n  public ProjectionItem(final int id) {\n    super(id);\n  }\n\n  public boolean isAll() {\n    if (all)\n      return true;\n\n    return expression != null && \"*\".equals(expression.toString());\n  }\n\n  public void setAll(final boolean all) {\n    this.all = all;\n  }\n\n  public Identifier getAlias() {\n    return alias;\n  }\n\n  public void setAlias(final Identifier alias) {\n    this.alias = alias;\n  }\n\n  public Expression getExpression() {\n    return expression;\n  }\n\n  public void setExpression(final Expression expression) {\n    this.expression = expression;\n  }\n\n  public void toString(final Map<String, Object> params, final StringBuilder builder) {\n    if (all) {\n      builder.append(\"*\");\n    } else {\n      if (exclude) {\n        builder.append(\"!\");\n      }\n      if (expression != null) {\n        expression.toString(params, builder);\n      }\n      if (nestedProjection != null) {\n        builder.append(\" \");\n        nestedProjection.toString(params, builder);\n      }\n      if (alias != null) {\n\n        builder.append(\" AS \");\n        alias.toString(params, builder);\n      }\n    }\n  }\n\n  public Object execute(final Record currentRecord, final CommandContext context) {\n    Object result;\n    if (all) {\n      result = currentRecord;\n    } else {\n      result = expression.execute(currentRecord, context);\n    }\n    if (nestedProjection != null) {\n      result = nestedProjection.apply(expression, result, context);\n    }\n    return convert(result);\n  }\n\n  public Object convert(Object value) {\n    if (value instanceof InternalResultSet set) {\n      set.reset();\n      value = set.stream().collect(Collectors.toList());\n    }\n    if (value instanceof Iterator iter && !(value instanceof Identifiable)) {\n      value = new ArrayList<>();\n      while (iter.hasNext()) {\n        ((List) value).add(iter.next());\n      }\n    }\n\n    return value;\n  }\n\n  public Object execute(final Result currentRecord, final CommandContext context) {\n    Object result;\n    if (all) {\n      result = currentRecord;\n    } else {\n      result = expression.execute(currentRecord, context);\n    }\n    if (nestedProjection != null) {\n      if (result instanceof Document document && document.getPropertyNames().isEmpty()) {\n        document.reload();\n      }\n      result = nestedProjection.apply(expression, result, context);\n    }\n    return convert(result);\n  }\n\n  /**\n   * returns the final alias for this projection item (the explicit alias, if defined, or the default alias)\n   *\n   * @return the final alias for this projection item\n   */\n  public String getProjectionAliasAsString() {\n    return getProjectionAlias().getStringValue();\n  }\n\n  public Identifier getProjectionAlias() {\n    if (alias != null) {\n      return alias;\n    }\n    final Identifier result;\n    if (all) {\n      result = new Identifier(\"*\");\n    } else {\n      result = new Identifier(expression.toString());\n    }\n    return result;\n  }\n\n  public boolean isExpand() {\n    return expression != null && expression.isExpand();\n  }\n\n  public ProjectionItem getExpandContent() {\n    final ProjectionItem result = new ProjectionItem(-1);\n    result.setExpression(expression.getExpandContent());\n    // Ad-hoc support for issue #2965: preserve nested projection when expanding\n    result.nestedProjection = this.nestedProjection;\n    return result;\n  }\n\n  public boolean isAggregate(final CommandContext context) {\n    if (aggregate != null) {\n      return aggregate;\n    }\n    if (all) {\n      aggregate = false;\n      return false;\n    }\n    if (expression.isAggregate(context)) {\n      aggregate = true;\n      return true;\n    }\n    aggregate = false;\n    return false;\n  }\n\n  /**\n   * INTERNAL USE ONLY this has to be invoked ONLY if the item is aggregate!!!\n   *\n   * @param aggregateSplit\n   */\n  public ProjectionItem splitForAggregation(final AggregateProjectionSplit aggregateSplit, final CommandContext context) {\n    if (isAggregate(context)) {\n      final ProjectionItem result = new ProjectionItem(-1);\n      result.alias = getProjectionAlias();\n      result.expression = expression.splitForAggregation(aggregateSplit, context);\n      result.nestedProjection = nestedProjection;\n      return result;\n    } else {\n      return this;\n    }\n  }\n\n  public AggregationContext getAggregationContext(final CommandContext context) {\n    if (expression == null) {\n      throw new CommandExecutionException(\"Cannot aggregate on this projection: \" + this);\n    }\n    return expression.getAggregationContext(context);\n  }\n\n  public ProjectionItem copy() {\n    final ProjectionItem result = new ProjectionItem(-1);\n    result.exclude = this.exclude;\n    result.all = all;\n    result.alias = alias == null ? null : alias.copy();\n    result.expression = expression == null ? null : expression.copy();\n    result.nestedProjection = nestedProjection == null ? null : nestedProjection.copy();\n    result.aggregate = aggregate;\n    return result;\n  }\n\n  @Override\n  public boolean equals(final Object o) {\n    if (this == o)\n      return true;\n    if (o == null || getClass() != o.getClass())\n      return false;\n    final ProjectionItem that = (ProjectionItem) o;\n    return exclude == that.exclude && all == that.all && Objects.equals(alias, that.alias) && Objects.equals(expression,\n        that.expression) && Objects.equals(\n        aggregate, that.aggregate) && Objects.equals(nestedProjection, that.nestedProjection);\n  }\n\n  @Override\n  public int hashCode() {\n    return Objects.hash(exclude, all, alias, expression, aggregate, nestedProjection);\n  }\n\n  public void extractSubQueries(final SubQueryCollector collector) {\n    if (expression != null) {\n      expression.extractSubQueries(collector);\n    }\n  }\n\n  public boolean refersToParent() {\n    if (expression != null) {\n      return expression.refersToParent();\n    }\n    return false;\n  }\n\n  public void setNestedProjection(final NestedProjection nestedProjection) {\n    this.nestedProjection = nestedProjection;\n  }\n\n  @Override\n  protected SimpleNode[] getCacheableElements() {\n    return new SimpleNode[] { expression };\n  }\n  @Override\n  public Map<String, Object> toJSON() {\n    final Map<String, Object> json = super.toJSON();\n\n    json.put(\"exclude\", exclude);\n    json.put(\"all\", all);\n    if (alias != null) {\n      json.put(\"alias\", alias.toJSON());\n    }\n    if (expression != null) {\n      json.put(\"expression\", expression.toJSON());\n    }\n    if (aggregate != null) {\n      json.put(\"aggregate\", aggregate);\n    }\n    if (nestedProjection != null) {\n      json.put(\"nestedProjection\", nestedProjection.toString());\n    }\n\n    return json;\n  }\n\n}\n/* JavaCC - OriginalChecksum=6d6010734c7434a6f516e2eac308e9ce (do not edit this line) */",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 14410,
+        "completion_tokens": 56,
+        "cached_tokens": 13152,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 10,
+          "pi_total_tokens": 14466
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "28648c4e",
+        "pi_parent_id": "138b501d",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-43a7df08-bb26-4a16-b9bb-9b20db1f8148",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 42,
+      "timestamp": "2026-12-12T07:33:59.308Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "reasoning_content": "Now I understand the issue better. Looking at `getProjectionAliasAsString()`, it returns the explicit alias if defined, or the default alias which is either `*` or the expression's string representation.\n\nThe issue is that when using `expand()`, the result is being generated in `ExpandStep.java`, which is using the hardcoded \"value\" key when the element is a simple value (not a Record, Result, Map, or Iterator).\n\nLet me trace through the code:\n1. When using `SELECT expand([1,2,3,4]) AS test`, the parser creates a Projection with a ProjectionItem that has `expand([1,2,3,4])` as expression and `test` as alias.\n2. The `ProjectionCalculationStep` calculates the projections and calls `projection.calculateSingle()` which eventually calls `item.execute(record, context)`.\n3. For an expand projection, `Projection.isExpand()` returns true, and `Projection.getExpandContent()` is used to get the inner content.\n4. The `ExpandStep` is what actually expands the result.\n\nLooking at the `ExpandStep.fetchNext()` method, I can see:\n```java\n} else {\n    nextElement = new ResultInternal(context.getDatabase());\n    ((ResultInternal) nextElement).setProperty(\"value\", nextElementObj);\n}\n```\n\nThis is where the hardcoded \"value\" is being set. The issue is that when expanding a simple value (not a Record, Result, Map, or Iterator), it's using \"value\" as the property name instead of the alias from the projection.\n\nI need to understand how the alias is passed to the ExpandStep. Let me look at how ExpandStep is created and where the alias information would be available.\n\nLet me check how the SelectExecutionPlanner creates the ExpandStep.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-3a714703-8e01-4a79-aab0-939004d90a73",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /arcadedb && grep -r \"ExpandStep\" --include=\"*.java\" engine/src/main/java/com/arcadedb/query/sql/executor/ | head -30"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-3a714703-8e01-4a79-aab0-939004d90a73",
+            "content": "engine/src/main/java/com/arcadedb/query/sql/executor/ExpandStep.java:public class ExpandStep extends AbstractExecutionStep {\nengine/src/main/java/com/arcadedb/query/sql/executor/ExpandStep.java:  public ExpandStep(final CommandContext context) {\nengine/src/main/java/com/arcadedb/query/sql/executor/SelectExecutionPlanner.java:      result.chain(new ExpandStep(context));",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 16499,
+        "completion_tokens": 440,
+        "cached_tokens": 13152,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 378,
+          "pi_total_tokens": 16939
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "408efe96",
+        "pi_parent_id": "bb5d5c02",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-1e15d571-fc46-4aa8-ab8f-2ef4502e15f7",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 43,
+      "timestamp": "2026-12-12T07:34:02.122Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "reasoning_content": "Let me check the SelectExecutionPlanner to see how the ExpandStep is created and where the alias could be passed.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-ae02b4de-e5e8-47bb-a4a6-96b6cfc4e523",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /arcadedb && grep -n \"ExpandStep\" engine/src/main/java/com/arcadedb/query/sql/executor/SelectExecutionPlanner.java"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-ae02b4de-e5e8-47bb-a4a6-96b6cfc4e523",
+            "content": "1615:      result.chain(new ExpandStep(context));",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 17042,
+        "completion_tokens": 81,
+        "cached_tokens": 13152,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 25,
+          "pi_total_tokens": 17123
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "6f30dfc0",
+        "pi_parent_id": "2cded6d0",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-2aaf9da7-d04f-4428-b306-29dcdcec9a76",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 44,
+      "timestamp": "2026-12-12T07:34:03.288Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "9bf27cd0",
+        "pi_parent_id": "34e4494c",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 45,
+      "timestamp": "2026-12-12T07:34:11.185Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "reasoning_content": "Let me look at the SelectExecutionPlanner around that line to understand the context.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-a3181038-eac8-47cc-987e-1d85e909ba13",
+          "function_name": "read",
+          "arguments": {
+            "path": "/arcadedb/engine/src/main/java/com/arcadedb/query/sql/executor/SelectExecutionPlanner.java",
+            "offset": 1590,
+            "limit": 80
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-a3181038-eac8-47cc-987e-1d85e909ba13",
+            "content": "case \"continuousaggregates\" -> plan.chain(new FetchFromSchemaContinuousAggregatesStep(context));\n    case \"stats\" -> plan.chain(new FetchFromSchemaStatsStep(context));\n    case \"dictionary\" -> plan.chain(new FetchFromSchemaDictionaryStep(context));\n    default -> {\n      final String name = metadata.getName().toLowerCase();\n      if (name.startsWith(\"bucket:\"))\n        plan.chain(new FetchFromSchemaBucketDetailStep(metadata.getName().substring(\"bucket:\".length()), context));\n      else if (name.startsWith(\"index:\"))\n        plan.chain(new FetchFromSchemaIndexDetailStep(metadata.getName().substring(\"index:\".length()), context));\n      else\n        throw new UnsupportedOperationException(\"Invalid metadata: \" + metadata.getName());\n    }\n    }\n  }\n\n  private void handleRidsAsTarget(final SelectExecutionPlan plan, final List<Rid> rids, final CommandContext context) {\n    final List<RID> actualRids = new ArrayList<>();\n    for (final Rid rid : rids)\n      actualRids.add(rid.toRecordId((Result) null, context));\n\n    plan.chain(new FetchFromRidsStep(actualRids, context));\n  }\n\n  private static void handleExpand(final SelectExecutionPlan result, final QueryPlanningInfo info, final CommandContext context) {\n    if (info.expand) {\n      result.chain(new ExpandStep(context));\n    }\n  }\n\n  private void handleGlobalLet(final SelectExecutionPlan result, final QueryPlanningInfo info, final CommandContext context) {\n    if (info.globalLetClause != null) {\n      List<LetItem> items = info.globalLetClause.getItems();\n      items = sortLet(items, this.statement.getLetClause());\n      List<String> scriptVars = new ArrayList<>();\n      for (LetItem item : items) {\n        context.declareScriptVariable(item.getVarName().getStringValue());\n        if (item.getExpression() != null) {\n          result.chain(new GlobalLetExpressionStep(item.getVarName(), item.getExpression(), context));\n        } else {\n          result.chain(new GlobalLetQueryStep(item.getVarName(), item.getQuery(), context, scriptVars));\n        }\n        scriptVars.add(item.getVarName().getStringValue());\n        info.globalLetPresent = true;\n      }\n    }\n  }\n\n  private void handleLet(final SelectExecutionPlan plan, final QueryPlanningInfo info, final CommandContext context) {\n    if (info.perRecordLetClause != null) {\n      List<LetItem> items = info.perRecordLetClause.getItems();\n      items = sortLet(items, this.statement.getLetClause());\n      if (!plan.steps.isEmpty()) {\n        for (final LetItem item : items) {\n          if (item.getExpression() != null)\n            plan.chain(new LetExpressionStep(item.getVarName(), item.getExpression(), context));\n          else\n            plan.chain(new LetQueryStep(item.getVarName(), item.getQuery(), context));\n        }\n      } else {\n\n        boolean containsSubQuery = false;\n        for (final LetItem item : items) {\n          if (item.getExpression() != null) {\n            info.fetchExecutionPlan.chain(\n                new LetExpressionStep(item.getVarName().copy(), item.getExpression().copy(), context));\n          } else {\n            info.fetchExecutionPlan.chain(\n                new LetQueryStep(item.getVarName().copy(), item.getQuery().copy(), context));\n            containsSubQuery = true;\n          }\n        }\n\n        if (containsSubQuery) {\n          // RE-EXECUTE THE EXPRESSION IF THERE IS ANY SUB-QUERY. THIS IS A MUST BECAUSE THERE IS NO CONCEPT OF DEPENDENCY BETWEEN LETS\n          for (final LetItem item : items) {\n            if (item.getExpression() != null)\n              info.fetchExecutionPlan.chain(\n                  new LetExpressionStep(item.getVarName().copy(), item.getExpression().copy(), context));\n          }\n        }\n\n[2261 more lines in file. Use offset=1670 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 17154,
+        "completion_tokens": 89,
+        "cached_tokens": 13152,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 17,
+          "pi_total_tokens": 17243
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "123506ba",
+        "pi_parent_id": "67ffffe6",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-6f3bbf70-5487-4a23-98b2-49512e61611a",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 46,
+      "timestamp": "2026-12-12T07:34:14.409Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "reasoning_content": "I see that the ExpandStep is created in the `handleExpand` method, but there's no alias being passed. Let me look at how the projection is handled to understand where the alias is available. I need to find where the expand projection is detected and the alias is determined.\n\nLet me search for where the `expand` is detected in the query planning.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-d87d14f2-85c0-4fef-9a6d-c23b1f57b0d4",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /arcadedb && grep -n \"isExpand\\|expand\" engine/src/main/java/com/arcadedb/query/sql/executor/SelectExecutionPlanner.java | head -30"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-d87d14f2-85c0-4fef-9a6d-c23b1f57b0d4",
+            "content": "240:    if (info.expand && info.distinct)\n241:      throw new CommandExecutionException(\"Cannot execute a statement with DISTINCT expand(), please use a subquery\");\n293:    if (info.expand || info.unwind != null || info.groupBy != null) {\n412:    if (info.distinct || info.expand)\n434:    if (info.distinct || info.expand) {\n526:    if (info.distinct || info.expand)\n699:    if (info.projection != null && info.projection.isExpand()) {\n700:      info.expand = true;\n795:    if (info.orderApplied || info.expand || info.unwind != null || info.orderBy == null || info.orderBy.getItems().size() == 0\n1614:    if (info.expand) {\n1728:    if (info.expand || info.unwind != null)",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 18123,
+        "completion_tokens": 137,
+        "cached_tokens": 13152,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 74,
+          "pi_total_tokens": 18260
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "4194a6d6",
+        "pi_parent_id": "6b304530",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-ea4372dd-f3d1-424a-bd17-4796854bd232",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 47,
+      "timestamp": "2026-12-12T07:34:15.357Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "491254dd",
+        "pi_parent_id": "a8a67016",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 48,
+      "timestamp": "2026-12-12T07:34:24.651Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "reasoning_content": "Now let me look at around line 699 where the expand is detected from the projection.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-4b82f6d3-23a3-4497-b584-017ade6d469c",
+          "function_name": "read",
+          "arguments": {
+            "path": "/arcadedb/engine/src/main/java/com/arcadedb/query/sql/executor/SelectExecutionPlanner.java",
+            "limit": 80,
+            "offset": 690
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-4b82f6d3-23a3-4497-b584-017ade6d469c",
+            "content": "info.projectionsCalculated = true;\n    }\n  }\n\n  protected static void optimizeQuery(final QueryPlanningInfo info, final CommandContext context) {\n    splitLet(info, context);\n    rewriteIndexChainsAsSubqueries(info, context);\n    extractSubQueries(info);\n    if (info.projection != null && info.projection.isExpand()) {\n      info.expand = true;\n      info.projection = info.projection.getExpandContent();\n    }\n    if (info.whereClause != null) {\n      info.flattenedWhereClause = info.whereClause.flatten();\n      //this helps index optimization\n      info.flattenedWhereClause = moveFlattenedEqualitiesLeft(info.flattenedWhereClause);\n    }\n\n    splitProjectionsForGroupBy(info, context);\n    addOrderByProjections(info);\n    addUnwindProjections(info);\n  }\n\n  private static void rewriteIndexChainsAsSubqueries(QueryPlanningInfo info, CommandContext context) {\n    if (context == null ||\n        context.getDatabase() == null) {\n      return;\n    }\n\n    if (info.whereClause != null &&\n        info.target != null &&\n        info.target.getItem().getIdentifier() != null) {\n\n      String typeName = info.target.getItem().getIdentifier().getStringValue();\n      if (typeName.startsWith(\"$\")) {\n        typeName = (String) context.getVariable(typeName);\n        info.target.getItem().setIdentifier(new Identifier(typeName));\n      }\n\n      Schema schema = context.getDatabase().getSchema();\n      DocumentType type = schema.getType(typeName);\n\n      info.whereClause.getBaseExpression().rewriteIndexChainsAsSubqueries(context, type);\n    }\n  }\n\n  /**\n   * splits LET clauses in global (executed once) and local (executed once per record)\n   */\n  private static void splitLet(final QueryPlanningInfo info, final CommandContext context) {\n    if (info.perRecordLetClause != null && info.perRecordLetClause.getItems() != null) {\n      final Iterator<LetItem> iterator = info.perRecordLetClause.getItems().iterator();\n      while (iterator.hasNext()) {\n        final LetItem item = iterator.next();\n        if (item.getExpression() != null && item.getExpression().isEarlyCalculated(context)) {\n          iterator.remove();\n          addGlobalLet(info, item.getVarName(), item.getExpression());\n        } else if (item.getQuery() != null && !item.getQuery().refersToParent()) {\n          iterator.remove();\n          addGlobalLet(info, item.getVarName(), item.getQuery(), -1);\n        }\n      }\n    }\n  }\n\n  /**\n   * re-writes a list of flat AND conditions, moving left all the equality operations\n   *\n   * @param flattenedWhereClause\n   *\n   * @return\n   */\n  private static List<AndBlock> moveFlattenedEqualitiesLeft(final List<AndBlock> flattenedWhereClause) {\n    if (flattenedWhereClause == null) {\n      return null;\n    }\n\n    final List<AndBlock> result = new ArrayList<>();\n    for (final AndBlock block : flattenedWhereClause) {\n\n[3161 more lines in file. Use offset=770 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 18479,
+        "completion_tokens": 91,
+        "cached_tokens": 17536,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 20,
+          "pi_total_tokens": 18570
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "1a3dd7fa",
+        "pi_parent_id": "000e4b1f",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-57747c8e-f2ba-449e-8c04-3a7b410d6bbe",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 49,
+      "timestamp": "2026-12-12T07:34:25.755Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "d2b32245",
+        "pi_parent_id": "28e9ff6d",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 50,
+      "timestamp": "2026-12-12T07:34:31.946Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "578f1b94",
+        "pi_parent_id": "0e4d8d64",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 51,
+      "timestamp": "2026-12-12T07:34:53.656Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "reasoning_content": "I can see that in the `optimizeQuery` method, when the projection is an expand, it sets `info.expand = true` and then replaces the projection with the expand content (via `getExpandContent()`). \n\nBut the alias information is lost because the `getExpandContent()` creates a new Projection with the expanded content but doesn't preserve the alias.\n\nLet me look at the `getExpandContent()` method in Projection.java and the `getExpandContent()` in ProjectionItem.java.\n\nFrom Projection.java:\n```java\npublic Projection getExpandContent() {\n    final Projection result = new Projection(-1);\n    result.setItems(new ArrayList<>());\n    result.getItems().add(this.getItems().getFirst().getExpandContent());\n    return result;\n}\n```\n\nFrom ProjectionItem.java:\n```java\npublic ProjectionItem getExpandContent() {\n    final ProjectionItem result = new ProjectionItem(-1);\n    result.setExpression(expression.getExpandContent());\n    // Ad-hoc support for issue #2965: preserve nested projection when expanding\n    result.nestedProjection = this.nestedProjection;\n    return result;\n}\n```\n\nThe problem is that the alias is not preserved in `getExpandContent()` in ProjectionItem. The alias is on the outer ProjectionItem (the one with `expand(...)`), but when getting the expand content, a new ProjectionItem is created with just the inner expression, and the alias is not copied.\n\nSo the fix should be in `ProjectionItem.getExpandContent()` to preserve the alias. Let me also check if there's any other place where the alias is needed for expand.\n\nActually, looking at ExpandStep again, the issue is that when expanding simple values (not records, results, maps, iterators), it uses \"value\" as the property name:\n```java\n} else {\n    nextElement = new ResultInternal(context.getDatabase());\n    ((ResultInternal) nextElement).setProperty(\"value\", nextElementObj);\n}\n```\n\nIt should use the alias from the projection instead. But the ExpandStep doesn't have access to the alias. \n\nThe alias gets lost during projection optimization when `info.projection` gets replaced with the expanded content. Since ExpandStep is created afterward without any alias reference, it defaults to \"value\". The solution is to preserve the alias in `ProjectionItem.getExpandContent()` so it's available when the expansion happens.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-618d6c96-150a-4baf-9c0c-349510785312",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /arcadedb && grep -n \"getExpandContent\" engine/src/main/java/com/arcadedb/query/sql/parser/ProjectionItem.java"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-618d6c96-150a-4baf-9c0c-349510785312",
+            "content": "173:  public ProjectionItem getExpandContent() {\n175:    result.setExpression(expression.getExpandContent());",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 19262,
+        "completion_tokens": 559,
+        "cached_tokens": 17536,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 504,
+          "pi_total_tokens": 19821
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "0b8a7fe6",
+        "pi_parent_id": "939d2813",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-13b51e4c-b997-4ea2-a19c-dd048c813bfe",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 52,
+      "timestamp": "2026-12-12T07:34:54.975Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "75ca3032",
+        "pi_parent_id": "70611069",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 53,
+      "timestamp": "2026-12-12T07:35:03.573Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "reasoning_content": "Let me see the full `getExpandContent()` method in ProjectionItem to understand how to fix it.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-5af89579-b395-42eb-802a-5e23610bbe8f",
+          "function_name": "read",
+          "arguments": {
+            "path": "/arcadedb/engine/src/main/java/com/arcadedb/query/sql/parser/ProjectionItem.java",
+            "limit": 30,
+            "offset": 170
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-5af89579-b395-42eb-802a-5e23610bbe8f",
+            "content": "return expression != null && expression.isExpand();\n  }\n\n  public ProjectionItem getExpandContent() {\n    final ProjectionItem result = new ProjectionItem(-1);\n    result.setExpression(expression.getExpandContent());\n    // Ad-hoc support for issue #2965: preserve nested projection when expanding\n    result.nestedProjection = this.nestedProjection;\n    return result;\n  }\n\n  public boolean isAggregate(final CommandContext context) {\n    if (aggregate != null) {\n      return aggregate;\n    }\n    if (all) {\n      aggregate = false;\n      return false;\n    }\n    if (expression.isAggregate(context)) {\n      aggregate = true;\n      return true;\n    }\n    aggregate = false;\n    return false;\n  }\n\n  /**\n   * INTERNAL USE ONLY this has to be invoked ONLY if the item is aggregate!!!\n   *\n\n[95 more lines in file. Use offset=200 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 19865,
+        "completion_tokens": 91,
+        "cached_tokens": 17536,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 22,
+          "pi_total_tokens": 19956
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "832846e8",
+        "pi_parent_id": "e96a55db",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-9892e512-363b-4ed0-b08e-e43137e16958",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 54,
+      "timestamp": "2026-12-12T07:35:04.522Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "bb331771",
+        "pi_parent_id": "4eb239cb",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 55,
+      "timestamp": "2026-12-12T07:35:10.459Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "eb9a0749",
+        "pi_parent_id": "fb6a8c0b",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 56,
+      "timestamp": "2026-12-12T07:35:22.451Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "3c5319e2",
+        "pi_parent_id": "8d089b2d",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 57,
+      "timestamp": "2026-12-12T07:35:44.075Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "5a338adb",
+        "pi_parent_id": "7d6c3ae3",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 58,
+      "timestamp": "2026-12-12T07:36:25.125Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "fe656d2b",
+        "pi_parent_id": "dfad74e4",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 59,
+      "timestamp": "2026-12-12T07:37:36.883Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "5cd0c63e",
+        "pi_parent_id": "81c7b5e0",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 60,
+      "timestamp": "2026-12-12T07:38:37.887Z",
+      "source": "agent",
+      "model_name": "nvidia/copperline-router",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "e684561e",
+        "pi_parent_id": "bd95af57",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    }
+  ],
+  "final_metrics": {
+    "total_prompt_tokens": 247907,
+    "total_completion_tokens": 2448,
+    "total_cached_tokens": 175360,
+    "total_steps": 60,
+    "extra": {
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 1402,
+      "pi_total_tokens": 250355
+    }
+  }
+}

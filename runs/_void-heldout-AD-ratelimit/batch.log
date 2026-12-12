@@ -1,0 +1,15 @@
+2026-12-12 07:14:14 UTC  batch plan=A:1,D:1 tasks=10 split=heldout parallel=2 task_parallel=4 max_usd=15.0
+2026-12-12 07:14:14 UTC  task 1/10 Gentleman-Programming__gentle-ai-595: Ax1, Dx1
+2026-12-12 07:14:14 UTC  task 2/10 tailscale__tailscale-19847: Ax1, Dx1
+2026-12-12 07:14:14 UTC  task 4/10 ArcadeData__arcadedb-4411: Ax1, Dx1
+2026-12-12 07:14:14 UTC  task 3/10 kestra-io__kestra-16067: Ax1, Dx1
+2026-12-12 07:16:23 UTC  pulled docker.io/swerebenchv2/gentleman-programming__gentle-ai-595:v0.3.0@sha256:9f535ff196936422eaad2df405b89587b96254ae9b8b27a813f63eb096b5cdfc in 129 s
+2026-12-12 07:20:33 UTC  pulled docker.io/swerebenchv2/kestra-io__kestra-16067:v0.3.2@sha256:651d869dd310a9572cff55f2c0eb173c3094efe90a22a785f418cf36d6a02556 in 379 s
+2026-12-12 07:21:21 UTC  pulled docker.io/swerebenchv2/arcadedata__arcadedb-4411:v0.3.0@sha256:03f402532cf75bbb8f145d0d72468e41359f7a3dc2d59badb019d42f75f5f1ee in 427 s
+2026-12-12 07:21:58 UTC  pulled docker.io/swerebenchv2/tailscale__tailscale-19847:v0.3.0@sha256:10b96c921b4950f77ac323421c4937b02d0736cf7f50ca353b7213f5a0d97b40 in 464 s
+2026-12-12 07:28:51 UTC  done heldout-A-tailscale__tailscale-19847: exit 0, rewards ['0.0'] errors 0, cost $0.0000 (batch $0.0000)
+2026-12-12 07:32:38 UTC  done heldout-A-ArcadeData__arcadedb-4411: exit 0, rewards ['0.0'] errors 0, cost $0.0000 (batch $0.0000)
+2026-12-12 07:42:03 UTC  done heldout-A-Gentleman-Programming__gentle-ai-595: exit 0, rewards ['1.0'] errors 0, cost $0.0000 (batch $0.0000)
+2026-12-12 07:44:01 UTC  done heldout-D-ArcadeData__arcadedb-4411: exit 0, rewards ['0.0'] errors 0, cost $0.0000 (batch $0.0000)
+2026-12-12 07:44:01 UTC  removed image docker.io/swerebenchv2/arcadedata__arcadedb-4411:v0.3.0@sha256:03f402532cf75bbb8f145d0d72468e41359f7a3dc2d59badb019d42f75f5f1ee
+2026-12-12 07:44:06 UTC  task 5/10 marimo-team__marimo-9754: Ax1, Dx1

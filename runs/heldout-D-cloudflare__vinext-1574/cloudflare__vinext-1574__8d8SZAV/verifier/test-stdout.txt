@@ -1,0 +1,1883 @@
+Updated 1 path from 689f9f8
+[1m[7m[34m RUN [39m[27m[22m [90m/vinext[39m
+
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mPages Router integration
+[22m[39mThe "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+ GET / 200 in 1.9s (compile: 1.5s, render: 436ms)
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mrenders the index page with correct HTML[33m 3610[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22msets optimizeDeps.entries for pages and instrumentation hooks so deps are discovered at startup[32m 2[2mms[22m[39m
+ GET /alias-test 200 in 483ms (compile: 464ms, render: 19ms)
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mresolves tsconfig path aliases (@/ imports)[33m 602[2mms[22m[39m
+ GET /about 200 in 175ms (compile: 84ms, render: 91ms)
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mrenders the about page[32m 206[2mms[22m[39m
+ GET /async-modules-test 200 in 101ms (compile: 81ms, render: 20ms)
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mrenders pages that use top-level await (async modules)[32m 193[2mms[22m[39m
+ GET /dynamic-page?mw-csp-nonce=pages-response 200 in 102ms (compile: 12ms, render: 90ms)
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22madds middleware CSP nonces to Pages Router next data[32m 122[2mms[22m[39m
+ GET /isr-test 200 in 28ms (compile: 9ms, render: 14ms)
+ GET /isr-test 200 in 7ms (compile: 1ms)
+ GET /isr-test?mw-csp-nonce=pages-isr 200 in 12ms (compile: 1ms, render: 11ms)
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mdoes not serve cached Pages ISR HTML to CSP nonce requests[32m 279[2mms[22m[39m
+ GET /ssr 200 in 86ms (compile: 9ms, render: 76ms)
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mrenders the SSR page with getServerSideProps data[32m 105[2mms[22m[39m
+ GET /gssp-named-export 200 in 29ms (compile: 9ms, render: 20ms)
+ GET /ssr-headers 201 in 18ms (compile: 8ms, render: 10ms)
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mrenders a page that exports gSSP via `export { ... }` named re-export[32m 128[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mgetServerSideProps headers and status are applied to the response[32m 96[2mms[22m[39m
+ GET /ssr 200 in 9ms (compile: 0ms, render: 8ms)
+ [31m×[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22msets the default Cache-Control header on getServerSideProps responses[32m 114[2mms[22m[39m
+[31m   → expected null to be 'private, no-cache, no-store, max-age=…' // Object.is equality[39m
+ GET /ssr-cache-control 200 in 30ms (compile: 9ms, render: 20ms)
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mpreserves res.setHeader Cache-Control overrides set in getServerSideProps[32m 258[2mms[22m[39m
+ GET /ssr-res-end 202 in 8ms (compile: 7ms)
+ GET /posts/missing 404 in 20ms (compile: 7ms)
+ GET /posts/42 200 in 36ms (compile: 9ms, render: 27ms)
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mgetServerSideProps calling res.end() short-circuits the response[32m 24[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mgetServerSideProps returning notFound renders custom 404 page[32m 31[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mrenders dynamic routes with params[32m 47[2mms[22m[39m
+ GET /posts/42?id=evil 200 in 9ms (compile: 1ms, render: 8ms)
+ GET /compat-router-test 200 in 30ms (compile: 21ms, render: 9ms)
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mkeeps dynamic route params ahead of same-key search params during SSR[32m 25[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mnext/compat/router: useRouter returns router object in Pages Router context[32m 69[2mms[22m[39m
+ GET /nav-compat/foobar?a=pages 200 in 21ms (compile: 10ms, render: 12ms)
+ GET /nav-compat/foobar?q=pages 200 in 8ms (compile: 1ms, render: 8ms)
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mPages Router integration[2m > [22m[2mdoes not collapse encoded slashes onto nested routes in dev
+[22m[39mThe "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mnext/navigation useParams returns only dynamic route params under Pages Router[32m 36[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mnext/navigation useSearchParams returns only query string under Pages Router[32m 22[2mms[22m[39m
+ GET /a%2Fb 404 in 1ms
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mdoes not collapse encoded slashes onto nested routes in dev[33m 586[2mms[22m[39m
+ GET /nonexistent 404 in 7ms
+ GET / 200 in 30ms (compile: 1ms, render: 30ms)
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mreturns 404 with custom 404 page for non-existent routes[32m 20[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mrenders next/head tags in SSR HTML <head>[32m 38[2mms[22m[39m
+ GET /isr-second-render-state 200 in 53ms (compile: 28ms, render: 20ms)
+ GET /isr-second-render-state 200 in 8ms (compile: 0ms)
+ GET / 200 in 11ms (compile: 0ms, render: 10ms)
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mcaches the streamed ISR render without carrying prior render state[32m 140[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mincludes __NEXT_DATA__ script tag[32m 72[2mms[22m[39m
+ GET / 200 in 10ms (compile: 0ms, render: 10ms)
+ GET / 200 in 10ms (compile: 0ms, render: 9ms)
+ GET /about 200 in 33ms (compile: 0ms, render: 32ms)
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mincludes the Vite client script for HMR[32m 27[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mwraps pages with custom _app.tsx[32m 15[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22m_app.tsx wrapping works on all pages[32m 52[2mms[22m[39m
+ GET / 200 in 10ms (compile: 1ms, render: 10ms)
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22muses custom _document.tsx for HTML shell[32m 20[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mhandles API routes returning JSON[32m 103[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mhandles dynamic API routes with query params[32m 71[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mkeeps dynamic API route params ahead of same-key query params[32m 16[2mms[22m[39m
+ GET / 200 in 9ms (compile: 0ms, render: 8ms)
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mreturns 400 for invalid JSON bodies on Pages API routes[32m 21[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mparses empty JSON bodies on Pages API routes as {}[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mpreserves duplicate urlencoded body keys on Pages API routes[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mparses empty urlencoded bodies on Pages API routes as {}[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mparses application/ld+json bodies on Pages API routes[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22msends Buffer payloads from res.send() as raw bytes[32m 31[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mreturns 404 for non-existent API routes[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mincludes hydration script for client-side rendering[32m 14[2mms[22m[39m
+ GET /docs/getting-started/install 200 in 18ms (compile: 9ms, render: 9ms)
+ GET /docs/intro 200 in 8ms (compile: 1ms, render: 8ms)
+ GET /sign-up 200 in 19ms (compile: 9ms, render: 10ms)
+ GET /sign-up/step/2 200 in 9ms (compile: 1ms, render: 8ms)
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mrenders catch-all routes with multiple segments[32m 28[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mrenders catch-all routes with single segment[32m 22[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mrenders optional catch-all with hyphenated param name [[...sign-up]][32m 51[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mrenders hyphenated optional catch-all with segments[32m 22[2mms[22m[39m
+ GET /ssr 200 in 9ms (compile: 1ms, render: 8ms)
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mapplies redirects from next.config.js[32m 15[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mapplies next.config.js headers using the pre-middleware pathname after a rewrite in dev[32m 51[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mapplies next.config.js redirects before middleware rewrites in dev[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mapplies next.config.js redirects before middleware responses in dev[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mapplies redirects with repeated dynamic params in the destination[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mapplies custom headers from next.config.js[32m 9[2mms[22m[39m
+ GET /about 200 in 9ms (compile: 0ms, render: 8ms)
+ GET /about 200 in 9ms (compile: 0ms, render: 8ms)
+ GET /about 200 in 9ms (compile: 0ms, render: 8ms)
+ GET /docs/hello/hello 200 in 11ms (compile: 0ms, render: 11ms)
+ GET /about 200 in 9ms (compile: 0ms, render: 8ms)
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mapplies has/missing conditions for next.config.js headers[32m 36[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mapplies beforeFiles rewrites from next.config.js[32m 32[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mapplies rewrites with repeated dynamic params in the destination[32m 22[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mapplies afterFiles rewrites from next.config.js[32m 23[2mms[22m[39m
+ GET /nav-test 200 in 24ms (compile: 11ms, render: 12ms)
+ GET /about 200 in 10ms (compile: 1ms, render: 9ms)
+ GET /%61pi/hello 404 in 6ms
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mdoes not let afterFiles rewrites override static page routes in dev[32m 68[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mapplies fallback rewrites from next.config.js[32m 26[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mpercent-encoded redirect path is decoded before config matching (dev)[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mpercent-encoded header path is decoded before config matching (dev)[32m 45[2mms[22m[39m
+ GET /about 200 in 9ms (compile: 1ms, render: 9ms)
+ GET /blog/hello-world 200 in 16ms (compile: 8ms, render: 8ms)
+ GET /blog/nonexistent-post 404 in 36ms (compile: 1ms)
+ GET /articles/1 200 in 17ms (compile: 9ms, render: 8ms)
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mpercent-encoded rewrite path is decoded before config matching (dev)[32m 20[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mrenders pages with getStaticPaths + getStaticProps[32m 25[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mreturns 404 for paths not in getStaticPaths when fallback is false[32m 51[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mrenders pre-listed paths with getStaticPaths fallback: blocking[32m 27[2mms[22m[39m
+ GET /articles/99 200 in 10ms (compile: 1ms, render: 9ms)
+ GET /dynamic-page 200 in 9ms (compile: 1ms, render: 9ms)
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mrenders unlisted paths with getStaticPaths fallback: blocking (on-demand SSR)[32m 23[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mrenders dynamically imported components during SSR[32m 21[2mms[22m[39m
+ GET /config-test 200 in 25ms (compile: 14ms, render: 11ms)
+ GET /script-test 200 in 83ms (compile: 70ms, render: 13ms)
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mrenders pages that use next/config getConfig()[32m 63[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mrenders Script with beforeInteractive strategy as <script> tag in SSR[32m 98[2mms[22m[39m
+ GET / 200 in 8ms (compile: 0ms, render: 8ms)
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mPages Router integration[2m > [22m[2mmiddleware rewrite to / resolves to static index over [id] dynamic route (dev)
+[22m[39mThe "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+ GET / 200 in 576ms (compile: 393ms, render: 183ms)
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mresolves next/server imports in API routes[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mmiddleware adds custom headers to responses[32m 46[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mmiddleware redirects /old-page to /about[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mmiddleware rewrite to / resolves to static index over [id] dynamic route (dev)[33m 1046[2mms[22m[39m
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mPages Router integration[2m > [22m[2mmiddleware rewrite to /about resolves to static about over [id] dynamic route (dev)
+[22m[39mThe "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+ GET /about 200 in 529ms (compile: 409ms, render: 120ms)
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mmiddleware rewrite to /about resolves to static about over [id] dynamic route (dev)[33m 984[2mms[22m[39m
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mPages Router integration[2m > [22m[2mconfig afterFiles rewrite target resolves static page over [id] dynamic root (dev)
+[22m[39mThe "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+ GET /ssr-page?from=config 200 in 566ms (compile: 411ms, render: 155ms)
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mconfig afterFiles rewrite target resolves static page over [id] dynamic root (dev)[33m 1085[2mms[22m[39m
+ GET /ssr 200 in 11ms (compile: 1ms, render: 10ms)
+ GET /ssr-query?hello=world 200 in 37ms (compile: 9ms, render: 28ms)
+ GET /posts/first?hello=world 200 in 10ms (compile: 1ms, render: 9ms)
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mmiddleware rewrites /rewritten to /ssr[32m 25[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mmiddleware rewrite preserves original query params to getServerSideProps[32m 54[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mmiddleware rewrite to a dynamic route merges original query with route params[32m 27[2mms[22m[39m
+ GET /ssr-query?other=keep&hello=from-rewrite 200 in 8ms (compile: 0ms, render: 8ms)
+ GET /ssr-query 200 in 9ms (compile: 0ms, render: 9ms)
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mmiddleware rewrite with target-side query lets rewrite-target win on key conflicts[32m 24[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mmiddleware rewrite without any original query still renders correctly[32m 58[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mmiddleware blocks /blocked with 403[32m 16[2mms[22m[39m
+ GET /mw-object-gated 200 in 42ms (compile: 7ms, render: 34ms)
+ GET /mw-object-gated 200 in 8ms (compile: 1ms, render: 7ms)
+ GET /mw-object-gated 200 in 8ms (compile: 0ms, render: 8ms)
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mmiddleware custom response preserves binary body[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mmiddleware custom response preserves multiple Set-Cookie headers[32m 12[2mms[22m[39m
+ GET /header-override-delete 200 in 17ms (compile: 8ms, render: 8ms)
+ GET / 200 in 10ms (compile: 1ms, render: 9ms)
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mobject-form matcher requires has and missing conditions[32m 89[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mmiddleware request header overrides can delete credential headers before page handling[32m 30[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mhydration proxy script is fetchable[32m 46[2mms[22m[39m
+ GET /suspense-test 200 in 17ms (compile: 8ms, render: 9ms)
+ GET /blog/hello-world 200 in 7ms (compile: 0ms, render: 6ms)
+ GET /blog/nonexistent 404 in 29ms (compile: 0ms)
+ GET /articles/1 200 in 8ms (compile: 0ms, render: 7ms)
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mrenders Suspense + React.lazy content via streaming SSR[32m 26[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mrenders blog post with getStaticPaths fallback: false for listed path[32m 19[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mreturns 404 for unlisted path with getStaticPaths fallback: false[32m 38[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mrenders article with getStaticPaths fallback: 'blocking' for listed path[32m 28[2mms[22m[39m
+ GET /articles/99 200 in 64ms (compile: 1ms, render: 63ms)
+ GET /products/widget 200 in 24ms (compile: 12ms, render: 12ms)
+ GET /products/unknown 200 in 10ms (compile: 1ms, render: 9ms)
+ GET /products/unknown 200 in 2ms (compile: 0ms, render: 1ms)
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mSSR renders unlisted path with getStaticPaths fallback: 'blocking'[32m 73[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mrenders product with getStaticPaths fallback: true for listed path[32m 35[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mrenders fallback shell for unlisted path with getStaticPaths fallback: true[32m 28[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mresolves real props for the data URL of an unlisted fallback: true path[32m 9[2mms[22m[39m
+ GET /products/widget 200 in 9ms (compile: 0ms, render: 8ms)
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mPages Router integration[2m > [22m[2mblocks page requests with cross-origin Origin header
+[22m[39m[vinext] Blocked dev request: origin "https://evil.com" is not allowed (/)
+
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mPages Router integration[2m > [22m[2mblocks API requests with cross-origin Origin header
+[22m[39m[vinext] Blocked dev request: origin "https://external.io" is not allowed (/api/hello)
+
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mPages Router integration[2m > [22m[2mblocks requests with cross-site Sec-Fetch headers
+[22m[39m[vinext] Blocked dev request: cross-site no-cors request blocked (/)
+
+ GET / 200 in 8ms (compile: 0ms, render: 8ms)
+ GET / 200 in 8ms (compile: 0ms, render: 7ms)
+ GET /ssr 200 in 1ms (compile: 0ms, render: 1ms)
+ GET /isr-test 200 in 1ms (compile: 0ms, render: 1ms)
+ GET /ssr 200 in 1ms (compile: 0ms, render: 1ms)
+ GET /totally-missing-page 404 in 13ms
+ GET /blog/this-slug-does-not-exist 404 in 1ms (compile: 1ms)
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mincludes isFallback: false in __NEXT_DATA__[32m 35[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mblocks page requests with cross-origin Origin header[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mblocks API requests with cross-origin Origin header[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mblocks requests with cross-site Sec-Fetch headers[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mallows page requests from localhost origin[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22mallows page requests without Origin header[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22m/_next/data JSON endpoint[2m > [22mreturns { pageProps } JSON for a getServerSideProps page[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22m/_next/data JSON endpoint[2m > [22mreturns { pageProps } JSON for a getStaticProps page[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22m/_next/data JSON endpoint[2m > [22mnormalizes the URL to /<page> BEFORE middleware runs[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22m/_next/data JSON endpoint[2m > [22mreturns 404 JSON for an unknown page[32m 20[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22m/_next/data JSON endpoint[2m > [22mreturns JSON 404 when getStaticPaths fallback:false rejects the path[32m 8[2mms[22m[39m
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mPages Router dev server origin check
+[22m[39mThe "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22m/_next/data JSON endpoint[2m > [22mreturns JSON 404 for a stale buildId (dev)[32m 5[2mms[22m[39m
+ GET / 200 in 1.1s (compile: 892ms, render: 191ms)
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router dev server origin check[2m > [22mallows requests with no Origin header (direct navigation)[33m 1434[2mms[22m[39m
+ GET / 200 in 11ms (compile: 0ms, render: 10ms)
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mPages Router dev server origin check[2m > [22m[2mblocks cross-origin requests
+[22m[39m[vinext] Blocked dev request: origin "http://evil.com" is not allowed (/)
+
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mPages Router dev server origin check[2m > [22m[2mblocks cross-origin requests to /@* Vite internal paths
+[22m[39m[vinext] Blocked dev request: origin "http://evil.com" is not allowed (/@fs/etc/passwd)
+
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mPages Router dev server origin check[2m > [22m[2mblocks cross-origin requests to /__vite internal paths
+[22m[39m[vinext] Blocked dev request: origin "http://evil.com" is not allowed (/__vite_ping)
+
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router dev server origin check[2m > [22mallows same-origin requests[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router dev server origin check[2m > [22mblocks cross-origin requests[32m 30[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router dev server origin check[2m > [22mblocks cross-origin requests to /@* Vite internal paths[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router dev server origin check[2m > [22mblocks cross-origin requests to /__vite internal paths[32m 29[2mms[22m[39m
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mPages Router dev server origin check[2m > [22m[2mblocks cross-origin requests to /node_modules paths
+[22m[39m[vinext] Blocked dev request: origin "http://evil.com" is not allowed (/node_modules/.vite/deps/react.js)
+
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mPages Router dev server origin check[2m > [22m[2mblocks requests with malformed Origin header
+[22m[39m[vinext] Blocked dev request: origin "not-a-url" is not allowed (/)
+
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router dev server origin check[2m > [22mblocks cross-origin requests to /node_modules paths[32m 37[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router dev server origin check[2m > [22mblocks requests with malformed Origin header[32m 69[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router dev server origin check[2m > [22mblocks image endpoint redirect to /@* internal paths[32m 91[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router dev server origin check[2m > [22mblocks image endpoint redirect to /__vite internal paths[32m 91[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router dev server origin check[2m > [22mblocks image endpoint redirect to /node_modules paths[32m 15[2mms[22m[39m
+ GET / 200 in 603ms (compile: 475ms, render: 128ms)
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router allowedDevOrigins config[2m > [22mallows cross-origin requests from allowedDevOrigins[33m 614[2mms[22m[39m
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mPages Router allowedDevOrigins config[2m > [22m[2mdoes not treat serverActions.allowedOrigins as allowedDevOrigins
+[22m[39m[vinext] Blocked dev request: origin "http://actions.example.com" is not allowed (/)
+
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mVirtual server entry generation[2m > [22m[2mgenerates valid JavaScript for the server entry
+[22m[39mThe "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router allowedDevOrigins config[2m > [22mdoes not treat serverActions.allowedOrigins as allowedDevOrigins[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mVirtual server entry generation[2m > [22mgenerates valid JavaScript for the server entry[33m 2929[2mms[22m[39m
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mVirtual server entry generation[2m > [22m[2mclient entry uses Next.js bracket format for dynamic route keys
+[22m[39mThe "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mVirtual server entry generation[2m > [22mclient entry uses Next.js bracket format for dynamic route keys[32m 90[2mms[22m[39m
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mVirtual server entry generation[2m > [22m[2mclient entry statically imports next/router so window.next.router is set before hydration
+[22m[39mThe "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mVirtual server entry generation[2m > [22mclient entry statically imports next/router so window.next.router is set before hydration[32m 100[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPlugin config[2m > [22muses inline nextConfig instead of root next.config and warns once[32m 53[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPlugin config[2m > [22mpasses the current phase to inline function-form nextConfig[32m 19[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPlugin config[2m > [22minjects an opaque App Router RSC compatibility ID instead of the raw build ID[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPlugin config[2m > [22muses deploymentId as the App Router RSC compatibility ID when configured[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPlugin config[2m > [22mloads .env before evaluating inline function-form nextConfig[32m 59[2mms[22m[39m
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mPlugin config[2m > [22m[2mthrows when user double-registers react() alongside auto-registration
+[22m[39mThe "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPlugin config[2m > [22mauto-injects @vitejs/plugin-react as a top-level async plugin[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPlugin config[2m > [22mthrows when user double-registers react() alongside auto-registration[32m 96[2mms[22m[39m
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mPlugin config[2m > [22m[2madds resolve.dedupe for React packages to prevent dual instance errors
+[22m[39mThe "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mPlugin config[2m > [22m[2msuppresses MODULE_LEVEL_DIRECTIVE warnings from Rollup
+[22m[39mThe "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mPlugin config[2m > [22m[2msuppresses IMPORT_IS_UNDEFINED noise for generated proxy/middleware fallback probes
+[22m[39mThe "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPlugin config[2m > [22madds resolve.dedupe for React packages to prevent dual instance errors[32m 29[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPlugin config[2m > [22msuppresses MODULE_LEVEL_DIRECTIVE warnings from Rollup[32m 31[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPlugin config[2m > [22msuppresses IMPORT_IS_UNDEFINED noise for generated proxy/middleware fallback probes[32m 70[2mms[22m[39m
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mPlugin config[2m > [22m[2mpreserves user-supplied build.rollupOptions.onwarn
+[22m[39mThe "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+[90mstdout[2m | tests/pages-router.test.ts[2m > [22m[2mPlugin config[2m > [22m[2mvinext:mdx lazily compiles plain .mdx imports that were not pre-detected
+[22m[39m[vinext] Auto-injected @mdx-js/rollup for on-demand MDX support
+
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPlugin config[2m > [22mpreserves user-supplied build.rollupOptions.onwarn[32m 32[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPlugin config[2m > [22mregisters vinext:mdx proxy plugin with enforce pre for correct ordering[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPlugin config[2m > [22mvinext:mdx transform skips ids that contain a query string (regression: ?raw)[32m 3[2mms[22m[39m
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mProduction build[2m > [22m[2mproduces SSR server entry via vite build --ssr
+[22m[39mThe "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPlugin config[2m > [22mvinext:mdx lazily compiles plain .mdx imports that were not pre-detected[33m 667[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPlugin config[2m > [22mvinext:mdx proxy logic — ?raw guard prevents delegate from compiling query imports[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction build[2m > [22mproduces SSR server entry via vite build --ssr[33m 1918[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction build[2m > [22mrunMiddleware in generated pages prod entry executes named proxy export[33m 1779[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction build[2m > [22mrunMiddleware in generated pages prod entry prefers named proxy export over default (matching Next.js)[33m 1668[2mms[22m[39m
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mProduction build[2m > [22m[2mproduces client bundle with page chunks and SSR manifest
+[22m[39mThe "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction build[2m > [22mproduces client bundle with page chunks and SSR manifest[33m 1681[2mms[22m[39m
+[90mstdout[2m | tests/pages-router.test.ts[2m > [22m[2mProduction build[2m > [22m[2mpreserves basePath on backfilled SSR manifest entries and emitted asset tags
+[22m[39m[vinext] Production server running at http://127.0.0.1:46517
+
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction build[2m > [22mpreserves basePath on backfilled SSR manifest entries and emitted asset tags[33m 2574[2mms[22m[39m
+[90mstdout[2m | tests/pages-router.test.ts[2m > [22m[2mProduction build[2m > [22m[2memits stylesheet and static asset URLs for backfilled inlined pages
+[22m[39m[vinext] Production server running at http://127.0.0.1:42417
+
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction build[2m > [22memits stylesheet and static asset URLs for backfilled inlined pages[33m 2990[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction build[2m > [22mserves pages from production build end-to-end[33m 951[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction build[2m > [22mserver entry exports runMiddleware function[32m 27[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction build[2m > [22mrunMiddleware skips non-matching paths[32m 27[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction build[2m > [22mrunMiddleware handles redirect (/old-page -> /about)[32m 28[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction build[2m > [22mrunMiddleware preserves responseHeaders on redirect (/redirect-with-cookies)[32m 30[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction build[2m > [22mrunMiddleware handles rewrite (/rewritten -> /ssr)[32m 24[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction build[2m > [22mrunMiddleware preserves internal middleware cookie headers on rewrites[32m 23[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction build[2m > [22mrunMiddleware preserves external middleware rewrite destinations[32m 22[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction build[2m > [22mrunMiddleware handles block (/blocked -> 403)[32m 26[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction build[2m > [22mrunMiddleware strips internal cookie headers from custom responses[32m 24[2mms[22m[39m
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mProduction build[2m > [22m[2mrunMiddleware returns 500 when middleware throws
+[22m[39m[vinext] Middleware error: Error: middleware crash
+    at middleware [90m(/vinext/[39mtests/fixtures/pages-basic/dist/server/entry.js:6073:50[90m)[39m
+    at executeMiddleware [90m(/vinext/[39mtests/fixtures/pages-basic/dist/server/entry.js:4672:20[90m)[39m
+    at run [90m(/vinext/[39mtests/fixtures/pages-basic/dist/server/entry.js:4748:20[90m)[39m
+    at runGeneratedMiddleware [90m(/vinext/[39mtests/fixtures/pages-basic/dist/server/entry.js:4749:67[90m)[39m
+    at Module.runMiddleware [90m(/vinext/[39mtests/fixtures/pages-basic/dist/server/entry.js:9226:25[90m)[39m
+    at [90m/vinext/[39mtests/pages-router.test.ts:3102:38
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at [90mfile:///vinext/[39mnode_modules/[4m.pnpm[24m/@voidzero-dev+vite-plus-test@0.1.22_@opentelemetry+api@1.9.1_@types+node@25.2.3_@vitest_195952d9c52027b2b47fbb7faa676b89/node_modules/[4m@voidzero-dev/vite-plus-test[24m/dist/@vitest/runner/chunk-artifact.js:1903:22
+
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction build[2m > [22mrunMiddleware sets x-custom-middleware header on matched paths[32m 24[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction build[2m > [22mrunMiddleware preserves x-middleware-request-* headers from NextResponse.next({ request: { headers } })[32m 24[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction build[2m > [22mrunMiddleware returns 500 when middleware throws[32m 126[2mms[22m[39m
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mProduction server middleware (Pages Router)
+[22m[39mThe "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mProduction server middleware (Pages Router)
+[22m[39mThe "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+[90mstdout[2m | tests/pages-router.test.ts[2m > [22m[2mProduction server middleware (Pages Router)
+[22m[39m[vinext] Production server running at http://127.0.0.1:36519
+
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mProduction server middleware (Pages Router)[2m > [22m[2mmiddleware rewrite resolves static index over [id] dynamic route in production
+[22m[39mThe "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server middleware (Pages Router)[2m > [22mredirects /old-page to /about via middleware[32m 20[2mms[22m[39m
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mProduction server middleware (Pages Router)[2m > [22m[2mmiddleware rewrite resolves static index over [id] dynamic route in production
+[22m[39mThe "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+[90mstdout[2m | tests/pages-router.test.ts[2m > [22m[2mProduction server middleware (Pages Router)[2m > [22m[2mmiddleware rewrite resolves static index over [id] dynamic route in production
+[22m[39m[vinext] Production server running at http://127.0.0.1:44525
+
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server middleware (Pages Router)[2m > [22mmiddleware rewrite resolves static index over [id] dynamic route in production[33m 2897[2mms[22m[39m
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mProduction server middleware (Pages Router)[2m > [22m[2mdoes not collapse encoded slashes onto nested routes in production
+[22m[39mThe "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mProduction server middleware (Pages Router)[2m > [22m[2mdoes not collapse encoded slashes onto nested routes in production
+[22m[39mThe "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+[90mstdout[2m | tests/pages-router.test.ts[2m > [22m[2mProduction server middleware (Pages Router)[2m > [22m[2mdoes not collapse encoded slashes onto nested routes in production
+[22m[39m[vinext] Production server running at http://127.0.0.1:36625
+
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server middleware (Pages Router)[2m > [22mdoes not collapse encoded slashes onto nested routes in production[33m 2304[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server middleware (Pages Router)[2m > [22mpreserves Set-Cookie headers on middleware redirect[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server middleware (Pages Router)[2m > [22madds middleware CSP nonces to production Pages Router scripts and preloads[32m 36[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server middleware (Pages Router)[2m > [22mdoes not serve cached production Pages ISR HTML to CSP nonce requests[32m 48[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server middleware (Pages Router)[2m > [22mrewrites /rewritten to render /ssr content[32m 24[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server middleware (Pages Router)[2m > [22mrenders the loading shell when middleware/route targets an unlisted fallback: true path[32m 19[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server middleware (Pages Router)[2m > [22mforwards the POST body to the upstream on external middleware rewrites[32m 51[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server middleware (Pages Router)[2m > [22mforwards middleware-overridden request headers on external middleware rewrites[32m 18[2mms[22m[39m
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mProduction server middleware (Pages Router)[2m > [22m[2mreturns 500 when middleware throws
+[22m[39m[vinext] Middleware error: Error: middleware crash
+    at middleware [90m(/vinext/[39mtests/fixtures/pages-basic/dist/server/entry.js?.376:6073:50[90m)[39m
+    at executeMiddleware [90m(/vinext/[39mtests/fixtures/pages-basic/dist/server/entry.js?.376:4672:20[90m)[39m
+    at run [90m(/vinext/[39mtests/fixtures/pages-basic/dist/server/entry.js?.376:4748:20[90m)[39m
+    at runGeneratedMiddleware [90m(/vinext/[39mtests/fixtures/pages-basic/dist/server/entry.js?.376:4749:67[90m)[39m
+    at runMiddleware [90m(/vinext/[39mtests/fixtures/pages-basic/dist/server/entry.js?.376:9226:25[90m)[39m
+    at handleRequest [90m(/vinext/[39mpackages/vinext/src/server/prod-server.ts:1715:30[90m)[39m
+    at Server.<anonymous> [90m(/vinext/[39mpackages/vinext/src/server/prod-server.ts:2050:10[90m)[39m
+[90m    at Server.emit (node:events:509:28)[39m
+[90m    at parserOnIncoming (node:_http_server:1268:12)[39m
+[90m    at HTTPParser.parserOnHeadersComplete (node:_http_common:125:17)[39m
+
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server middleware (Pages Router)[2m > [22mproxies through to upstream when an external middleware rewrite hits a data request[32m 15[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server middleware (Pages Router)[2m > [22mpreserves upstream status for external middleware rewrites in production[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server middleware (Pages Router)[2m > [22mapplies next.config.js headers using the pre-middleware pathname after a rewrite[32m 15[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server middleware (Pages Router)[2m > [22mapplies next.config.js redirects before middleware rewrites in production[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server middleware (Pages Router)[2m > [22mapplies next.config.js redirects before middleware responses in production[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server middleware (Pages Router)[2m > [22mblocks /blocked with 403 via middleware[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server middleware (Pages Router)[2m > [22mreturns 500 when middleware throws[32m 132[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server middleware (Pages Router)[2m > [22msets x-custom-middleware header on matched requests[32m 15[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server middleware (Pages Router)[2m > [22mmiddleware request header overrides can delete credential headers before page handling[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server middleware (Pages Router)[2m > [22mdoes not run middleware on /api routes[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server middleware (Pages Router)[2m > [22mpreserves invalid JSON failures for Pages API routes in production[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server middleware (Pages Router)[2m > [22mpreserves duplicate urlencoded body keys for Pages API routes in production[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server middleware (Pages Router)[2m > [22mparses empty urlencoded bodies for Pages API routes in production as {}[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server middleware (Pages Router)[2m > [22mparses empty JSON bodies for Pages API routes in production as {}[32m 28[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server middleware (Pages Router)[2m > [22mparses application/ld+json bodies for Pages API routes in production[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server middleware (Pages Router)[2m > [22mproduction object-form matcher requires has and missing conditions[32m 35[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server middleware (Pages Router)[2m > [22mpreserves binary API response bytes[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server middleware (Pages Router)[2m > [22mpreserves repeated urlencoded API body keys in production[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server middleware (Pages Router)[2m > [22mreturns 400 for malformed JSON API bodies in production[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server middleware (Pages Router)[2m > [22msends Buffer payloads from res.send() as raw bytes in production[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server middleware (Pages Router)[2m > [22mdefaults to application/octet-stream for API routes without Content-Type[32m 58[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server middleware (Pages Router)[2m > [22mserves normal pages without middleware interference[32m 15[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server middleware (Pages Router)[2m > [22mpreserves content-length for getServerSideProps res.end() short-circuit responses in production[32m 51[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server middleware (Pages Router)[2m > [22mreturns 400 for malformed percent-encoded path (not crash)[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server middleware (Pages Router)[2m > [22mreturns 400 for bare percent sign in path (not crash)[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server middleware (Pages Router)[2m > [22mblocks access to .vite/ build metadata directory[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server middleware (Pages Router)[2m > [22mblocks access to .vite/ with percent-encoded dot[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server middleware (Pages Router)[2m > [22m/_next/data JSON endpoint[2m > [22mreturns { pageProps } JSON for a getServerSideProps page[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server middleware (Pages Router)[2m > [22m/_next/data JSON endpoint[2m > [22mreturns { pageProps } JSON for a getStaticProps page (bypasses HTML cache)[32m 7[2mms[22m[39m
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mProduction Pages Router SSR streaming
+[22m[39mThe "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server middleware (Pages Router)[2m > [22m/_next/data JSON endpoint[2m > [22mnormalizes the URL to /<page> BEFORE middleware runs[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server middleware (Pages Router)[2m > [22m/_next/data JSON endpoint[2m > [22mreturns JSON 404 for an unknown page[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server middleware (Pages Router)[2m > [22m/_next/data JSON endpoint[2m > [22mreturns JSON 404 for a stale buildId[32m 8[2mms[22m[39m
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mProduction Pages Router SSR streaming
+[22m[39mThe "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+[90mstdout[2m | tests/pages-router.test.ts[2m > [22m[2mProduction Pages Router SSR streaming
+[22m[39m[vinext] Production server running at http://127.0.0.1:44111
+
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction Pages Router SSR streaming[2m > [22mstreams Pages SSR responses incrementally in production with br compression[33m 637[2mms[22m[39m
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mProduction Pages Router SSR streaming[2m > [22m[2mstreams Pages SSR responses incrementally in production with gzip compression
+[22m[39mThe "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mProduction Pages Router SSR streaming[2m > [22m[2mstreams Pages SSR responses incrementally in production with gzip compression
+[22m[39mThe "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+[90mstdout[2m | tests/pages-router.test.ts[2m > [22m[2mProduction Pages Router SSR streaming[2m > [22m[2mstreams Pages SSR responses incrementally in production with gzip compression
+[22m[39m[vinext] Production server running at http://127.0.0.1:36865
+
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction Pages Router SSR streaming[2m > [22mstreams Pages SSR responses incrementally in production with gzip compression[33m 4629[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction Pages Router SSR streaming[2m > [22mpreserves streamed SSR bodies when middleware rewrites are merged into the response[32m 16[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction Pages Router SSR streaming[2m > [22mserves streamed Pages SSR HEAD requests as headers-only responses in production[32m 110[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction Pages Router SSR streaming[2m > [22mstrips stale content-length from streamed Pages SSR responses when gSSP sets one[33m 634[2mms[22m[39m
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mProduction Pages Router SSR streaming[2m > [22m[2mstrips middleware-provided content-length when rewriting to a streamed Pages SSR response
+[22m[39mThe "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mProduction Pages Router SSR streaming[2m > [22m[2mstrips middleware-provided content-length when rewriting to a streamed Pages SSR response
+[22m[39mThe "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+[90mstdout[2m | tests/pages-router.test.ts[2m > [22m[2mProduction Pages Router SSR streaming[2m > [22m[2mstrips middleware-provided content-length when rewriting to a streamed Pages SSR response
+[22m[39m[vinext] Production server running at http://127.0.0.1:41539
+
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction Pages Router SSR streaming[2m > [22mstrips middleware-provided content-length when rewriting to a streamed Pages SSR response[33m 4489[2mms[22m[39m
+[90mstdout[2m | tests/pages-router.test.ts[2m > [22m[2mProduction server next.config.js features (Pages Router)
+[22m[39m[vinext] Production server running at http://127.0.0.1:34215
+
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server next.config.js features (Pages Router)[2m > [22mserver entry exports vinextConfig with correct shape[32m 82[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server next.config.js features (Pages Router)[2m > [22mapplies redirects from next.config.js (/old-about -> /about)[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server next.config.js features (Pages Router)[2m > [22mapplies redirects with repeated dynamic params in production[32m 120[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server next.config.js features (Pages Router)[2m > [22mapplies beforeFiles rewrites from next.config.js (/before-rewrite -> /about)[32m 15[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server next.config.js features (Pages Router)[2m > [22mapplies rewrites with repeated dynamic params in production[32m 63[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server next.config.js features (Pages Router)[2m > [22mapplies afterFiles rewrites from next.config.js (/after-rewrite -> /about)[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server next.config.js features (Pages Router)[2m > [22mdoes not let afterFiles rewrites override static page routes in production[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server next.config.js features (Pages Router)[2m > [22mapplies custom headers from next.config.js on /api routes[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server next.config.js features (Pages Router)[2m > [22mapplies has/missing conditions for next.config.js headers[32m 19[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server next.config.js features (Pages Router)[2m > [22mhas/missing conditions do not see middleware-injected cookies[32m 12[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server next.config.js features (Pages Router)[2m > [22mconfig Vary header appends instead of replacing existing values[32m 30[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server next.config.js features (Pages Router)[2m > [22mafterFiles rewrite has/missing conditions see middleware-injected cookies[32m 20[2mms[22m[39m
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mStatic export (Pages Router)
+[22m[39mThe "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server next.config.js features (Pages Router)[2m > [22mbeforeFiles rewrite has/missing conditions see middleware-injected cookies[32m 19[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server next.config.js features (Pages Router)[2m > [22mserves normal pages unaffected by config rules[32m 12[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server next.config.js features (Pages Router)[2m > [22mpercent-encoded redirect path is decoded before config matching (prod)[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server next.config.js features (Pages Router)[2m > [22mpercent-encoded header path is decoded before config matching (prod)[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mProduction server next.config.js features (Pages Router)[2m > [22mpercent-encoded rewrite path is decoded before config matching (prod)[32m 13[2mms[22m[39m
+[90mstdout[2m | tests/pages-router.test.ts[2m > [22m[2mStatic export (Pages Router)[2m > [22m[2mexports static pages to HTML files
+[22m[39m[vinext] Production server for prerendering running at http://127.0.0.1:41989
+
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mStatic export (Pages Router)[2m > [22m[2mexports static pages to HTML files
+[22m[39mError: Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: object.
+    at renderElement [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6457:15[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6776:21[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+    at renderNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7253:18[90m)[39m
+    at renderChildrenArray [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7022:11[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6789:13[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+    at renderNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7253:18[90m)[39m
+    at renderElement [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:5954:18[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6776:21[90m)[39m
+
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mStatic export (Pages Router)[2m > [22m[2mexports static pages to HTML files
+[22m[39m[vinext] Server error: Error: Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: object.
+    at renderElement [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6457:15[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6776:21[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+    at renderNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7253:18[90m)[39m
+    at renderChildrenArray [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7022:11[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6789:13[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+    at renderNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7253:18[90m)[39m
+    at renderElement [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:5954:18[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6776:21[90m)[39m
+
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mStatic export (Pages Router)[2m > [22m[2mexports static pages to HTML files
+[22m[39mError: Intentional render error for prerender sourcemap test
+    at ErrorThrowPage (/tmp[90m/vinext-[39mpages-build-KveiO5/server/entry.js?.4575:6971:8)
+    at Object.react_stack_bottom_frame [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:10313:18[90m)[39m
+    at renderWithHooks [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:5399:19[90m)[39m
+    at renderElement [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:5834:23[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6776:21[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+    at renderNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7253:18[90m)[39m
+    at renderChildrenArray [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7022:11[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6789:13[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mStatic export (Pages Router)[2m > [22m[2mexports static pages to HTML files
+[22m[39m[vinext] Server error: Error: Intentional render error for prerender sourcemap test
+    at ErrorThrowPage (/tmp[90m/vinext-[39mpages-build-KveiO5/server/entry.js?.4575:6971:8)
+    at Object.react_stack_bottom_frame [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:10313:18[90m)[39m
+    at renderWithHooks [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:5399:19[90m)[39m
+    at renderElement [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:5834:23[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6776:21[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+    at renderNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7253:18[90m)[39m
+    at renderChildrenArray [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7022:11[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6789:13[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mStatic export (Pages Router)[2m > [22mexports static pages to HTML files[33m 2016[2mms[22m[39m
+[90mstdout[2m | tests/pages-router.test.ts[2m > [22m[2mStatic export (Pages Router)[2m > [22m[2mreports errors for pages using getServerSideProps
+[22m[39m[vinext] Production server for prerendering running at http://127.0.0.1:34253
+
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mStatic export (Pages Router)[2m > [22mpre-renders dynamic routes from getStaticPaths[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mStatic export (Pages Router)[2m > [22mgenerates 404.html[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mStatic export (Pages Router)[2m > [22mescapes meta refresh URL to prevent HTML injection[32m 1[2mms[22m[39m
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mStatic export (Pages Router)[2m > [22m[2mreports errors for pages using getServerSideProps
+[22m[39mError: Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: object.
+    at renderElement [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6457:15[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6776:21[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+    at renderNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7253:18[90m)[39m
+    at renderChildrenArray [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7022:11[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6789:13[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+    at renderNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7253:18[90m)[39m
+    at renderElement [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:5954:18[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6776:21[90m)[39m
+
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mStatic export (Pages Router)[2m > [22m[2mreports errors for pages using getServerSideProps
+[22m[39m[vinext] Server error: Error: Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: object.
+    at renderElement [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6457:15[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6776:21[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+    at renderNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7253:18[90m)[39m
+    at renderChildrenArray [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7022:11[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6789:13[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+    at renderNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7253:18[90m)[39m
+    at renderElement [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:5954:18[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6776:21[90m)[39m
+
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mStatic export (Pages Router)[2m > [22m[2mreports errors for pages using getServerSideProps
+[22m[39mError: Intentional render error for prerender sourcemap test
+    at ErrorThrowPage (/tmp[90m/vinext-[39mpages-build-KveiO5/server/entry.js?.4575:6971:8)
+    at Object.react_stack_bottom_frame [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:10313:18[90m)[39m
+    at renderWithHooks [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:5399:19[90m)[39m
+    at renderElement [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:5834:23[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6776:21[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+    at renderNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7253:18[90m)[39m
+    at renderChildrenArray [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7022:11[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6789:13[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mStatic export (Pages Router)[2m > [22m[2mreports errors for pages using getServerSideProps
+[22m[39m[vinext] Server error: Error: Intentional render error for prerender sourcemap test
+    at ErrorThrowPage (/tmp[90m/vinext-[39mpages-build-KveiO5/server/entry.js?.4575:6971:8)
+    at Object.react_stack_bottom_frame [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:10313:18[90m)[39m
+    at renderWithHooks [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:5399:19[90m)[39m
+    at renderElement [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:5834:23[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6776:21[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+    at renderNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7253:18[90m)[39m
+    at renderChildrenArray [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7022:11[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6789:13[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mStatic export (Pages Router)[2m > [22mreports errors for pages using getServerSideProps[33m 423[2mms[22m[39m
+[90mstdout[2m | tests/pages-router.test.ts[2m > [22m[2mStatic export (Pages Router)[2m > [22m[2mrespects trailingSlash config
+[22m[39m[vinext] Production server for prerendering running at http://127.0.0.1:39341
+
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mStatic export (Pages Router)[2m > [22m[2mrespects trailingSlash config
+[22m[39mError: Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: object.
+    at renderElement [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6457:15[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6776:21[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+    at renderNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7253:18[90m)[39m
+    at renderChildrenArray [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7022:11[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6789:13[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+    at renderNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7253:18[90m)[39m
+    at renderElement [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:5954:18[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6776:21[90m)[39m
+
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mStatic export (Pages Router)[2m > [22m[2mrespects trailingSlash config
+[22m[39m[vinext] Server error: Error: Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: object.
+    at renderElement [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6457:15[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6776:21[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+    at renderNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7253:18[90m)[39m
+    at renderChildrenArray [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7022:11[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6789:13[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+    at renderNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7253:18[90m)[39m
+    at renderElement [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:5954:18[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6776:21[90m)[39m
+
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mStatic export (Pages Router)[2m > [22m[2mrespects trailingSlash config
+[22m[39mError: Intentional render error for prerender sourcemap test
+    at ErrorThrowPage (/tmp[90m/vinext-[39mpages-build-KveiO5/server/entry.js?.4575:6971:8)
+    at Object.react_stack_bottom_frame [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:10313:18[90m)[39m
+    at renderWithHooks [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:5399:19[90m)[39m
+    at renderElement [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:5834:23[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6776:21[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+    at renderNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7253:18[90m)[39m
+    at renderChildrenArray [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7022:11[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6789:13[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mStatic export (Pages Router)[2m > [22m[2mrespects trailingSlash config
+[22m[39m[vinext] Server error: Error: Intentional render error for prerender sourcemap test
+    at ErrorThrowPage (/tmp[90m/vinext-[39mpages-build-KveiO5/server/entry.js?.4575:6971:8)
+    at Object.react_stack_bottom_frame [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:10313:18[90m)[39m
+    at renderWithHooks [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:5399:19[90m)[39m
+    at renderElement [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:5834:23[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6776:21[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+    at renderNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7253:18[90m)[39m
+    at renderChildrenArray [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7022:11[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6789:13[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mStatic export (Pages Router)[2m > [22mincludes __NEXT_DATA__ in exported HTML[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mStatic export (Pages Router)[2m > [22mrespects trailingSlash config[33m 604[2mms[22m[39m
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mPages Router production rewrite status reason phrases[2m > [22m[2mdrops stale statusText when middleware rewrite status overrides an API response status
+[22m[39mThe "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mPages Router production rewrite status reason phrases[2m > [22m[2mdrops stale statusText when middleware rewrite status overrides an API response status
+[22m[39mThe "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+[90mstdout[2m | tests/pages-router.test.ts[2m > [22m[2mPages Router production rewrite status reason phrases[2m > [22m[2mdrops stale statusText when middleware rewrite status overrides an API response status
+[22m[39m[vinext] Production server running at http://127.0.0.1:35027
+
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router production rewrite status reason phrases[2m > [22mdrops stale statusText when middleware rewrite status overrides an API response status[33m 2688[2mms[22m[39m
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mPages Router production no-body rewrite statuses
+[22m[39mThe "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mPages Router production no-body rewrite statuses
+[22m[39mThe "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+[90mstdout[2m | tests/pages-router.test.ts[2m > [22m[2mPages Router production no-body rewrite statuses
+[22m[39m[vinext] Production server running at http://127.0.0.1:42913
+
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router production no-body rewrite statuses[2m > [22mpreserves middleware rewrite status 204 for Pages SSR responses in production[32m 26[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router production no-body rewrite statuses[2m > [22mpreserves middleware rewrite status 205 for Pages SSR responses in production[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router production no-body rewrite statuses[2m > [22mpreserves middleware rewrite status 304 for Pages SSR responses in production[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router production no-body rewrite statuses[2m > [22mdrops body headers for middleware rewrite status 204 on Pages API responses in production[32m 12[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router production no-body rewrite statuses[2m > [22mdrops body headers for middleware rewrite status 205 on Pages API responses in production[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router production no-body rewrite statuses[2m > [22mdrops body headers for middleware rewrite status 304 on Pages API responses in production[32m 5[2mms[22m[39m
+[90mstdout[2m | tests/pages-router.test.ts[2m > [22m[2mPages Router top-level await (async modules) in production
+[22m[39m[vinext] Production server running at http://127.0.0.1:42113
+
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router top-level await (async modules) in production[2m > [22mrenders an index page whose _app and page both use top-level await[32m 45[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router top-level await (async modules) in production[2m > [22mrenders a page whose module-level await runs before getServerSideProps[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router top-level await (async modules) in production[2m > [22mrenders a page whose module-level await runs before getStaticProps[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router top-level await (async modules) in production[2m > [22mserves an API route whose module uses top-level await[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router top-level await (async modules) in production[2m > [22mrenders an async class-based _document.tsx with resolved TLA values[32m 10[2mms[22m[39m
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mrouter __NEXT_DATA__ correctness (Pages Router)
+[22m[39mThe "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+ GET /blog/hello-world 200 in 666ms (compile: 474ms, render: 192ms)
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mrouter __NEXT_DATA__ correctness (Pages Router)[2m > [22mdynamic route params are included in __NEXT_DATA__.query[33m 1118[2mms[22m[39m
+ GET /posts/hello-world 200 in 182ms (compile: 166ms, render: 16ms)
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mrouter __NEXT_DATA__ correctness (Pages Router)[2m > [22m__NEXT_DATA__.page is the route pattern, not the actual path[33m 304[2mms[22m[39m
+ GET /docs/a/b/c 200 in 30ms (compile: 18ms, render: 12ms)
+ GET /blog/hello-world 200 in 7ms (compile: 0ms, render: 7ms)
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mrouter __NEXT_DATA__ correctness (Pages Router)[2m > [22mcatch-all route pattern in __NEXT_DATA__.page[32m 112[2mms[22m[39m
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mrouter __NEXT_DATA__ correctness (Pages Router)[2m > [22m__NEXT_DATA__ includes isFallback: false[32m 19[2mms[22m[39m
+ GET /about 200 in 563ms (compile: 549ms, render: 13ms)
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mrouter __NEXT_DATA__ correctness (Pages Router)[2m > [22mstatic page __NEXT_DATA__.page is the pathname[33m 573[2mms[22m[39m
+ GET /shallow-test 200 in 25ms (compile: 13ms, render: 12ms)
+[90mstderr[2m | tests/pages-router.test.ts[2m > [22m[2mrouter __NEXT_DATA__ correctness (Pages Router)[2m > [22m[2mcatch-all route params are preserved with basePath + rewrites + middleware
+[22m[39mThe "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mrouter __NEXT_DATA__ correctness (Pages Router)[2m > [22mshallow-test page returns correct __NEXT_DATA__ with GSSP props[32m 41[2mms[22m[39m
+ GET /first 200 in 491ms (compile: 382ms, render: 109ms)
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mrouter __NEXT_DATA__ correctness (Pages Router)[2m > [22mcatch-all route params are preserved with basePath + rewrites + middleware[33m 966[2mms[22m[39m
+ GET /isr-test 200 in 4ms (compile: 1ms)
+ [32m✓[39m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router dev ISR regeneration[2m > [22mwraps stale regeneration in a fresh unified request context[32m 79[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[45m integration [49m[39m tests/pages-router.test.ts[2m > [22mPages Router integration[2m > [22msets the default Cache-Control header on getServerSideProps responses
+[31m[1mAssertionError[22m: expected null to be 'private, no-cache, no-store, max-age=…' // Object.is equality[39m
+
+[32m- Expected:[39m
+"private, no-cache, no-store, max-age=0, must-revalidate"
+
+[31m+ Received:[39m
+null
+
+[36m [2m❯[22m tests/pages-router.test.ts:[2m450:46[22m[39m
+    [90m448|[39m     const res = await fetch(`${baseUrl}/ssr`);
+    [90m449|[39m     expect(res.status).toBe(200);
+    [90m450|[39m     expect(res.headers.get("cache-control")).toBe(
+    [90m   |[39m                                              [31m^[39m
+    [90m451|[39m       "private, no-cache, no-store, max-age=0, must-revalidate",
+    [90m452|[39m     );
+[90m [2m❯[22m node_modules/.pnpm/@voidzero-dev+vite-plus-test@0.1.22_@opentelemetry+api@1.9.1_@types+node@25.2.3_@vitest_195952d9c52027b2b47fbb7faa676b89/node_modules/@voidzero-dev/vite-plus-test/dist/@vitest/runner/chunk-artifact.js:[2m1903:22[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m242 passed[39m[22m[90m (243)[39m
+[2m   Start at [22m 09:39:44
+[2m   Duration [22m 86.71s[2m (transform 15.92s, setup 0ms, import 11.06s, tests 75.08s, environment 0ms)[22m
+
+JUNIT report written to /tmp/rebench-test-results.xml
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="243" failures="1" errors="0" time="75.077150893">
+    <testsuite name="tests/pages-router.test.ts" timestamp="2026-12-12T09:41:10.949Z" hostname="eb54dc4bc141" tests="243" failures="1" errors="0" skipped="0" time="75.077150893">
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; renders the index page with correct HTML" time="3.610380484">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; sets optimizeDeps.entries for pages and instrumentation hooks so deps are discovered at startup" time="0.00232071">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; resolves tsconfig path aliases (@/ imports)" time="0.601873912">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; renders the about page" time="0.206417729">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; renders pages that use top-level await (async modules)" time="0.193293416">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; adds middleware CSP nonces to Pages Router next data" time="0.121566986">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; does not serve cached Pages ISR HTML to CSP nonce requests" time="0.27937085">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; renders the SSR page with getServerSideProps data" time="0.104827802">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; renders a page that exports gSSP via `export { ... }` named re-export" time="0.128046491">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; getServerSideProps headers and status are applied to the response" time="0.095742233">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; sets the default Cache-Control header on getServerSideProps responses" time="0.114392273">
+            <failure message="expected null to be &apos;private, no-cache, no-store, max-age=…&apos; // Object.is equality" type="AssertionError">
+AssertionError: expected null to be &apos;private, no-cache, no-store, max-age=…&apos; // Object.is equality
+
+- Expected:
+&quot;private, no-cache, no-store, max-age=0, must-revalidate&quot;
+
++ Received:
+null
+
+ ❯ tests/pages-router.test.ts:450:46
+ ❯ node_modules/.pnpm/@voidzero-dev+vite-plus-test@0.1.22_@opentelemetry+api@1.9.1_@types+node@25.2.3_@vitest_195952d9c52027b2b47fbb7faa676b89/node_modules/@voidzero-dev/vite-plus-test/dist/@vitest/runner/chunk-artifact.js:1903:22
+            </failure>
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; preserves res.setHeader Cache-Control overrides set in getServerSideProps" time="0.257934108">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; getServerSideProps calling res.end() short-circuits the response" time="0.024146795">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; getServerSideProps returning notFound renders custom 404 page" time="0.031067297">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; renders dynamic routes with params" time="0.047002851">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; keeps dynamic route params ahead of same-key search params during SSR" time="0.02484003">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; next/compat/router: useRouter returns router object in Pages Router context" time="0.069498127">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; next/navigation useParams returns only dynamic route params under Pages Router" time="0.036202758">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; next/navigation useSearchParams returns only query string under Pages Router" time="0.021969186">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; does not collapse encoded slashes onto nested routes in dev" time="0.585942581">
+            <system-err>
+The &quot;middleware&quot; file convention is deprecated. Please use &quot;proxy&quot; instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+            </system-err>
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; returns 404 with custom 404 page for non-existent routes" time="0.020153382">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; renders next/head tags in SSR HTML &lt;head&gt;" time="0.03805163">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; caches the streamed ISR render without carrying prior render state" time="0.139718169">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; includes __NEXT_DATA__ script tag" time="0.072102269">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; includes the Vite client script for HMR" time="0.026727511">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; wraps pages with custom _app.tsx" time="0.015149248">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; _app.tsx wrapping works on all pages" time="0.051505582">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; uses custom _document.tsx for HTML shell" time="0.020257757">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; handles API routes returning JSON" time="0.102796183">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; handles dynamic API routes with query params" time="0.070983875">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; keeps dynamic API route params ahead of same-key query params" time="0.016003905">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; returns 400 for invalid JSON bodies on Pages API routes" time="0.020919427">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; parses empty JSON bodies on Pages API routes as {}" time="0.00726563">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; preserves duplicate urlencoded body keys on Pages API routes" time="0.007389131">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; parses empty urlencoded bodies on Pages API routes as {}" time="0.007698207">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; parses application/ld+json bodies on Pages API routes" time="0.007150986">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; sends Buffer payloads from res.send() as raw bytes" time="0.031012481">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; returns 404 for non-existent API routes" time="0.009145775">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; includes hydration script for client-side rendering" time="0.01446177">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; renders catch-all routes with multiple segments" time="0.02778655">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; renders catch-all routes with single segment" time="0.021804689">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; renders optional catch-all with hyphenated param name [[...sign-up]]" time="0.051131958">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; renders hyphenated optional catch-all with segments" time="0.022448146">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; applies redirects from next.config.js" time="0.014983277">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; applies next.config.js headers using the pre-middleware pathname after a rewrite in dev" time="0.050674199">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; applies next.config.js redirects before middleware rewrites in dev" time="0.008878852">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; applies next.config.js redirects before middleware responses in dev" time="0.008353418">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; applies redirects with repeated dynamic params in the destination" time="0.00803843">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; applies custom headers from next.config.js" time="0.008861899">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; applies has/missing conditions for next.config.js headers" time="0.036115791">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; applies beforeFiles rewrites from next.config.js" time="0.031989896">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; applies rewrites with repeated dynamic params in the destination" time="0.021979999">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; applies afterFiles rewrites from next.config.js" time="0.022527071">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; does not let afterFiles rewrites override static page routes in dev" time="0.068047702">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; applies fallback rewrites from next.config.js" time="0.026170399">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; percent-encoded redirect path is decoded before config matching (dev)" time="0.008033194">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; percent-encoded header path is decoded before config matching (dev)" time="0.044611302">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; percent-encoded rewrite path is decoded before config matching (dev)" time="0.020228612">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; renders pages with getStaticPaths + getStaticProps" time="0.025058092">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; returns 404 for paths not in getStaticPaths when fallback is false" time="0.050928526">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; renders pre-listed paths with getStaticPaths fallback: blocking" time="0.026720088">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; renders unlisted paths with getStaticPaths fallback: blocking (on-demand SSR)" time="0.022815452">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; renders dynamically imported components during SSR" time="0.021498373">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; renders pages that use next/config getConfig()" time="0.062964884">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; renders Script with beforeInteractive strategy as &lt;script&gt; tag in SSR" time="0.098108369">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; resolves next/server imports in API routes" time="0.017332248">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; middleware adds custom headers to responses" time="0.045901139">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; middleware redirects /old-page to /about" time="0.012540379">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; middleware rewrite to / resolves to static index over [id] dynamic route (dev)" time="1.04560774">
+            <system-err>
+The &quot;middleware&quot; file convention is deprecated. Please use &quot;proxy&quot; instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+            </system-err>
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; middleware rewrite to /about resolves to static about over [id] dynamic route (dev)" time="0.983530736">
+            <system-err>
+The &quot;middleware&quot; file convention is deprecated. Please use &quot;proxy&quot; instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+            </system-err>
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; config afterFiles rewrite target resolves static page over [id] dynamic root (dev)" time="1.084876942">
+            <system-err>
+The &quot;middleware&quot; file convention is deprecated. Please use &quot;proxy&quot; instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+            </system-err>
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; middleware rewrites /rewritten to /ssr" time="0.024912591">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; middleware rewrite preserves original query params to getServerSideProps" time="0.053922273">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; middleware rewrite to a dynamic route merges original query with route params" time="0.0267118">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; middleware rewrite with target-side query lets rewrite-target win on key conflicts" time="0.023745553">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; middleware rewrite without any original query still renders correctly" time="0.057600762">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; middleware blocks /blocked with 403" time="0.015864801">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; middleware custom response preserves binary body" time="0.011176089">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; middleware custom response preserves multiple Set-Cookie headers" time="0.012237801">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; object-form matcher requires has and missing conditions" time="0.08905155">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; middleware request header overrides can delete credential headers before page handling" time="0.030384776">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; hydration proxy script is fetchable" time="0.046174651">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; renders Suspense + React.lazy content via streaming SSR" time="0.02604785">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; renders blog post with getStaticPaths fallback: false for listed path" time="0.01863651">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; returns 404 for unlisted path with getStaticPaths fallback: false" time="0.038000083">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; renders article with getStaticPaths fallback: &apos;blocking&apos; for listed path" time="0.028001404">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; SSR renders unlisted path with getStaticPaths fallback: &apos;blocking&apos;" time="0.073383525">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; renders product with getStaticPaths fallback: true for listed path" time="0.03542464">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; renders fallback shell for unlisted path with getStaticPaths fallback: true" time="0.028277344">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; resolves real props for the data URL of an unlisted fallback: true path" time="0.008789987">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; includes isFallback: false in __NEXT_DATA__" time="0.035263585">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; blocks page requests with cross-origin Origin header" time="0.005443973">
+            <system-err>
+[vinext] Blocked dev request: origin &quot;https://evil.com&quot; is not allowed (/)
+
+            </system-err>
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; blocks API requests with cross-origin Origin header" time="0.003262089">
+            <system-err>
+[vinext] Blocked dev request: origin &quot;https://external.io&quot; is not allowed (/api/hello)
+
+            </system-err>
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; blocks requests with cross-site Sec-Fetch headers" time="0.012699917">
+            <system-err>
+[vinext] Blocked dev request: cross-site no-cors request blocked (/)
+
+            </system-err>
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; allows page requests from localhost origin" time="0.013769442">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; allows page requests without Origin header" time="0.012511347">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; /_next/data JSON endpoint &gt; returns { pageProps } JSON for a getServerSideProps page" time="0.006533822">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; /_next/data JSON endpoint &gt; returns { pageProps } JSON for a getStaticProps page" time="0.007597608">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; /_next/data JSON endpoint &gt; normalizes the URL to /&lt;page&gt; BEFORE middleware runs" time="0.006310374">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; /_next/data JSON endpoint &gt; returns 404 JSON for an unknown page" time="0.019845541">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; /_next/data JSON endpoint &gt; returns JSON 404 when getStaticPaths fallback:false rejects the path" time="0.007927673">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router integration &gt; /_next/data JSON endpoint &gt; returns JSON 404 for a stale buildId (dev)" time="0.00549301">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router dev server origin check &gt; allows requests with no Origin header (direct navigation)" time="1.434169475">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router dev server origin check &gt; allows same-origin requests" time="0.018174095">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router dev server origin check &gt; blocks cross-origin requests" time="0.030482718">
+            <system-err>
+[vinext] Blocked dev request: origin &quot;http://evil.com&quot; is not allowed (/)
+
+            </system-err>
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router dev server origin check &gt; blocks cross-origin requests to /@* Vite internal paths" time="0.013404835">
+            <system-err>
+[vinext] Blocked dev request: origin &quot;http://evil.com&quot; is not allowed (/@fs/etc/passwd)
+
+            </system-err>
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router dev server origin check &gt; blocks cross-origin requests to /__vite internal paths" time="0.028509256">
+            <system-err>
+[vinext] Blocked dev request: origin &quot;http://evil.com&quot; is not allowed (/__vite_ping)
+
+            </system-err>
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router dev server origin check &gt; blocks cross-origin requests to /node_modules paths" time="0.037043156">
+            <system-err>
+[vinext] Blocked dev request: origin &quot;http://evil.com&quot; is not allowed (/node_modules/.vite/deps/react.js)
+
+            </system-err>
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router dev server origin check &gt; blocks requests with malformed Origin header" time="0.069333726">
+            <system-err>
+[vinext] Blocked dev request: origin &quot;not-a-url&quot; is not allowed (/)
+
+            </system-err>
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router dev server origin check &gt; blocks image endpoint redirect to /@* internal paths" time="0.091270916">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router dev server origin check &gt; blocks image endpoint redirect to /__vite internal paths" time="0.090769347">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router dev server origin check &gt; blocks image endpoint redirect to /node_modules paths" time="0.015191747">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router allowedDevOrigins config &gt; allows cross-origin requests from allowedDevOrigins" time="0.613628963">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router allowedDevOrigins config &gt; does not treat serverActions.allowedOrigins as allowedDevOrigins" time="0.005894677">
+            <system-err>
+[vinext] Blocked dev request: origin &quot;http://actions.example.com&quot; is not allowed (/)
+
+            </system-err>
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Virtual server entry generation &gt; generates valid JavaScript for the server entry" time="2.928863632">
+            <system-err>
+The &quot;middleware&quot; file convention is deprecated. Please use &quot;proxy&quot; instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+            </system-err>
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Virtual server entry generation &gt; client entry uses Next.js bracket format for dynamic route keys" time="0.08971498">
+            <system-err>
+The &quot;middleware&quot; file convention is deprecated. Please use &quot;proxy&quot; instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+            </system-err>
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Virtual server entry generation &gt; client entry statically imports next/router so window.next.router is set before hydration" time="0.100054539">
+            <system-err>
+The &quot;middleware&quot; file convention is deprecated. Please use &quot;proxy&quot; instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+            </system-err>
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Plugin config &gt; uses inline nextConfig instead of root next.config and warns once" time="0.052899351">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Plugin config &gt; passes the current phase to inline function-form nextConfig" time="0.019151153">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Plugin config &gt; injects an opaque App Router RSC compatibility ID instead of the raw build ID" time="0.013427759">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Plugin config &gt; uses deploymentId as the App Router RSC compatibility ID when configured" time="0.010285383">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Plugin config &gt; loads .env before evaluating inline function-form nextConfig" time="0.058904364">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Plugin config &gt; auto-injects @vitejs/plugin-react as a top-level async plugin" time="0.003413071">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Plugin config &gt; throws when user double-registers react() alongside auto-registration" time="0.095919187">
+            <system-err>
+The &quot;middleware&quot; file convention is deprecated. Please use &quot;proxy&quot; instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+            </system-err>
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Plugin config &gt; adds resolve.dedupe for React packages to prevent dual instance errors" time="0.028585682">
+            <system-err>
+The &quot;middleware&quot; file convention is deprecated. Please use &quot;proxy&quot; instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+            </system-err>
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Plugin config &gt; suppresses MODULE_LEVEL_DIRECTIVE warnings from Rollup" time="0.031150291">
+            <system-err>
+The &quot;middleware&quot; file convention is deprecated. Please use &quot;proxy&quot; instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+            </system-err>
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Plugin config &gt; suppresses IMPORT_IS_UNDEFINED noise for generated proxy/middleware fallback probes" time="0.069883545">
+            <system-err>
+The &quot;middleware&quot; file convention is deprecated. Please use &quot;proxy&quot; instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+            </system-err>
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Plugin config &gt; preserves user-supplied build.rollupOptions.onwarn" time="0.031559325">
+            <system-err>
+The &quot;middleware&quot; file convention is deprecated. Please use &quot;proxy&quot; instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+            </system-err>
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Plugin config &gt; registers vinext:mdx proxy plugin with enforce pre for correct ordering" time="0.005633025">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Plugin config &gt; vinext:mdx transform skips ids that contain a query string (regression: ?raw)" time="0.003471185">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Plugin config &gt; vinext:mdx lazily compiles plain .mdx imports that were not pre-detected" time="0.667030942">
+            <system-out>
+[vinext] Auto-injected @mdx-js/rollup for on-demand MDX support
+
+            </system-out>
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Plugin config &gt; vinext:mdx proxy logic — ?raw guard prevents delegate from compiling query imports" time="0.002377293">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production build &gt; produces SSR server entry via vite build --ssr" time="1.918331299">
+            <system-err>
+The &quot;middleware&quot; file convention is deprecated. Please use &quot;proxy&quot; instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+            </system-err>
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production build &gt; runMiddleware in generated pages prod entry executes named proxy export" time="1.77907879">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production build &gt; runMiddleware in generated pages prod entry prefers named proxy export over default (matching Next.js)" time="1.667935043">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production build &gt; produces client bundle with page chunks and SSR manifest" time="1.680936564">
+            <system-err>
+The &quot;middleware&quot; file convention is deprecated. Please use &quot;proxy&quot; instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+            </system-err>
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production build &gt; preserves basePath on backfilled SSR manifest entries and emitted asset tags" time="2.573789383">
+            <system-out>
+[vinext] Production server running at http://127.0.0.1:46517
+
+            </system-out>
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production build &gt; emits stylesheet and static asset URLs for backfilled inlined pages" time="2.990032312">
+            <system-out>
+[vinext] Production server running at http://127.0.0.1:42417
+
+            </system-out>
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production build &gt; serves pages from production build end-to-end" time="0.950640961">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production build &gt; server entry exports runMiddleware function" time="0.027480237">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production build &gt; runMiddleware skips non-matching paths" time="0.026782943">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production build &gt; runMiddleware handles redirect (/old-page -&gt; /about)" time="0.028014369">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production build &gt; runMiddleware preserves responseHeaders on redirect (/redirect-with-cookies)" time="0.029826376">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production build &gt; runMiddleware handles rewrite (/rewritten -&gt; /ssr)" time="0.024359601">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production build &gt; runMiddleware preserves internal middleware cookie headers on rewrites" time="0.023451241">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production build &gt; runMiddleware preserves external middleware rewrite destinations" time="0.022283348">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production build &gt; runMiddleware handles block (/blocked -&gt; 403)" time="0.025833526">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production build &gt; runMiddleware strips internal cookie headers from custom responses" time="0.024139078">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production build &gt; runMiddleware sets x-custom-middleware header on matched paths" time="0.023972323">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production build &gt; runMiddleware preserves x-middleware-request-* headers from NextResponse.next({ request: { headers } })" time="0.024065743">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production build &gt; runMiddleware returns 500 when middleware throws" time="0.126274869">
+            <system-err>
+[vinext] Middleware error: Error: middleware crash
+    at middleware [90m(/vinext/[39mtests/fixtures/pages-basic/dist/server/entry.js:6073:50[90m)[39m
+    at executeMiddleware [90m(/vinext/[39mtests/fixtures/pages-basic/dist/server/entry.js:4672:20[90m)[39m
+    at run [90m(/vinext/[39mtests/fixtures/pages-basic/dist/server/entry.js:4748:20[90m)[39m
+    at runGeneratedMiddleware [90m(/vinext/[39mtests/fixtures/pages-basic/dist/server/entry.js:4749:67[90m)[39m
+    at Module.runMiddleware [90m(/vinext/[39mtests/fixtures/pages-basic/dist/server/entry.js:9226:25[90m)[39m
+    at [90m/vinext/[39mtests/pages-router.test.ts:3102:38
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+    at [90mfile:///vinext/[39mnode_modules/[4m.pnpm[24m/@voidzero-dev+vite-plus-test@0.1.22_@opentelemetry+api@1.9.1_@types+node@25.2.3_@vitest_195952d9c52027b2b47fbb7faa676b89/node_modules/[4m@voidzero-dev/vite-plus-test[24m/dist/@vitest/runner/chunk-artifact.js:1903:22
+
+            </system-err>
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server middleware (Pages Router) &gt; redirects /old-page to /about via middleware" time="0.020444958">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server middleware (Pages Router) &gt; middleware rewrite resolves static index over [id] dynamic route in production" time="2.896849978">
+            <system-out>
+[vinext] Production server running at http://127.0.0.1:44525
+
+            </system-out>
+            <system-err>
+The &quot;middleware&quot; file convention is deprecated. Please use &quot;proxy&quot; instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+The &quot;middleware&quot; file convention is deprecated. Please use &quot;proxy&quot; instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+            </system-err>
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server middleware (Pages Router) &gt; does not collapse encoded slashes onto nested routes in production" time="2.303693223">
+            <system-out>
+[vinext] Production server running at http://127.0.0.1:36625
+
+            </system-out>
+            <system-err>
+The &quot;middleware&quot; file convention is deprecated. Please use &quot;proxy&quot; instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+The &quot;middleware&quot; file convention is deprecated. Please use &quot;proxy&quot; instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+            </system-err>
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server middleware (Pages Router) &gt; preserves Set-Cookie headers on middleware redirect" time="0.012505474">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server middleware (Pages Router) &gt; adds middleware CSP nonces to production Pages Router scripts and preloads" time="0.036006077">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server middleware (Pages Router) &gt; does not serve cached production Pages ISR HTML to CSP nonce requests" time="0.047574448">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server middleware (Pages Router) &gt; rewrites /rewritten to render /ssr content" time="0.024143181">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server middleware (Pages Router) &gt; renders the loading shell when middleware/route targets an unlisted fallback: true path" time="0.019099705">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server middleware (Pages Router) &gt; forwards the POST body to the upstream on external middleware rewrites" time="0.051325097">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server middleware (Pages Router) &gt; forwards middleware-overridden request headers on external middleware rewrites" time="0.017631336">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server middleware (Pages Router) &gt; proxies through to upstream when an external middleware rewrite hits a data request" time="0.014913764">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server middleware (Pages Router) &gt; preserves upstream status for external middleware rewrites in production" time="0.017365182">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server middleware (Pages Router) &gt; applies next.config.js headers using the pre-middleware pathname after a rewrite" time="0.014582307">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server middleware (Pages Router) &gt; applies next.config.js redirects before middleware rewrites in production" time="0.004781092">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server middleware (Pages Router) &gt; applies next.config.js redirects before middleware responses in production" time="0.004246207">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server middleware (Pages Router) &gt; blocks /blocked with 403 via middleware" time="0.005832492">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server middleware (Pages Router) &gt; returns 500 when middleware throws" time="0.131753281">
+            <system-err>
+[vinext] Middleware error: Error: middleware crash
+    at middleware [90m(/vinext/[39mtests/fixtures/pages-basic/dist/server/entry.js?.376:6073:50[90m)[39m
+    at executeMiddleware [90m(/vinext/[39mtests/fixtures/pages-basic/dist/server/entry.js?.376:4672:20[90m)[39m
+    at run [90m(/vinext/[39mtests/fixtures/pages-basic/dist/server/entry.js?.376:4748:20[90m)[39m
+    at runGeneratedMiddleware [90m(/vinext/[39mtests/fixtures/pages-basic/dist/server/entry.js?.376:4749:67[90m)[39m
+    at runMiddleware [90m(/vinext/[39mtests/fixtures/pages-basic/dist/server/entry.js?.376:9226:25[90m)[39m
+    at handleRequest [90m(/vinext/[39mpackages/vinext/src/server/prod-server.ts:1715:30[90m)[39m
+    at Server.&lt;anonymous&gt; [90m(/vinext/[39mpackages/vinext/src/server/prod-server.ts:2050:10[90m)[39m
+[90m    at Server.emit (node:events:509:28)[39m
+[90m    at parserOnIncoming (node:_http_server:1268:12)[39m
+[90m    at HTTPParser.parserOnHeadersComplete (node:_http_common:125:17)[39m
+
+            </system-err>
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server middleware (Pages Router) &gt; sets x-custom-middleware header on matched requests" time="0.015199403">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server middleware (Pages Router) &gt; middleware request header overrides can delete credential headers before page handling" time="0.017377495">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server middleware (Pages Router) &gt; does not run middleware on /api routes" time="0.006959349">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server middleware (Pages Router) &gt; preserves invalid JSON failures for Pages API routes in production" time="0.008297471">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server middleware (Pages Router) &gt; preserves duplicate urlencoded body keys for Pages API routes in production" time="0.007600482">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server middleware (Pages Router) &gt; parses empty urlencoded bodies for Pages API routes in production as {}" time="0.007095494">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server middleware (Pages Router) &gt; parses empty JSON bodies for Pages API routes in production as {}" time="0.028422949">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server middleware (Pages Router) &gt; parses application/ld+json bodies for Pages API routes in production" time="0.007522497">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server middleware (Pages Router) &gt; production object-form matcher requires has and missing conditions" time="0.034979069">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server middleware (Pages Router) &gt; preserves binary API response bytes" time="0.006868251">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server middleware (Pages Router) &gt; preserves repeated urlencoded API body keys in production" time="0.007952803">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server middleware (Pages Router) &gt; returns 400 for malformed JSON API bodies in production" time="0.007641616">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server middleware (Pages Router) &gt; sends Buffer payloads from res.send() as raw bytes in production" time="0.006928471">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server middleware (Pages Router) &gt; defaults to application/octet-stream for API routes without Content-Type" time="0.058304303">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server middleware (Pages Router) &gt; serves normal pages without middleware interference" time="0.015195352">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server middleware (Pages Router) &gt; preserves content-length for getServerSideProps res.end() short-circuit responses in production" time="0.050897581">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server middleware (Pages Router) &gt; returns 400 for malformed percent-encoded path (not crash)" time="0.004945053">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server middleware (Pages Router) &gt; returns 400 for bare percent sign in path (not crash)" time="0.004348363">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server middleware (Pages Router) &gt; blocks access to .vite/ build metadata directory" time="0.005833862">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server middleware (Pages Router) &gt; blocks access to .vite/ with percent-encoded dot" time="0.005563248">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server middleware (Pages Router) &gt; /_next/data JSON endpoint &gt; returns { pageProps } JSON for a getServerSideProps page" time="0.007104655">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server middleware (Pages Router) &gt; /_next/data JSON endpoint &gt; returns { pageProps } JSON for a getStaticProps page (bypasses HTML cache)" time="0.006831165">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server middleware (Pages Router) &gt; /_next/data JSON endpoint &gt; normalizes the URL to /&lt;page&gt; BEFORE middleware runs" time="0.005307241">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server middleware (Pages Router) &gt; /_next/data JSON endpoint &gt; returns JSON 404 for an unknown page" time="0.004744596">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server middleware (Pages Router) &gt; /_next/data JSON endpoint &gt; returns JSON 404 for a stale buildId" time="0.007652296">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production Pages Router SSR streaming &gt; streams Pages SSR responses incrementally in production with br compression" time="0.636865672">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production Pages Router SSR streaming &gt; streams Pages SSR responses incrementally in production with gzip compression" time="4.629347215">
+            <system-out>
+[vinext] Production server running at http://127.0.0.1:36865
+
+            </system-out>
+            <system-err>
+The &quot;middleware&quot; file convention is deprecated. Please use &quot;proxy&quot; instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+The &quot;middleware&quot; file convention is deprecated. Please use &quot;proxy&quot; instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+            </system-err>
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production Pages Router SSR streaming &gt; preserves streamed SSR bodies when middleware rewrites are merged into the response" time="0.01554799">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production Pages Router SSR streaming &gt; serves streamed Pages SSR HEAD requests as headers-only responses in production" time="0.109941122">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production Pages Router SSR streaming &gt; strips stale content-length from streamed Pages SSR responses when gSSP sets one" time="0.634158216">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production Pages Router SSR streaming &gt; strips middleware-provided content-length when rewriting to a streamed Pages SSR response" time="4.489370272">
+            <system-out>
+[vinext] Production server running at http://127.0.0.1:41539
+
+            </system-out>
+            <system-err>
+The &quot;middleware&quot; file convention is deprecated. Please use &quot;proxy&quot; instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+The &quot;middleware&quot; file convention is deprecated. Please use &quot;proxy&quot; instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+            </system-err>
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server next.config.js features (Pages Router) &gt; server entry exports vinextConfig with correct shape" time="0.081643419">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server next.config.js features (Pages Router) &gt; applies redirects from next.config.js (/old-about -&gt; /about)" time="0.005142335">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server next.config.js features (Pages Router) &gt; applies redirects with repeated dynamic params in production" time="0.119536937">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server next.config.js features (Pages Router) &gt; applies beforeFiles rewrites from next.config.js (/before-rewrite -&gt; /about)" time="0.014853155">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server next.config.js features (Pages Router) &gt; applies rewrites with repeated dynamic params in production" time="0.062876683">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server next.config.js features (Pages Router) &gt; applies afterFiles rewrites from next.config.js (/after-rewrite -&gt; /about)" time="0.013337332">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server next.config.js features (Pages Router) &gt; does not let afterFiles rewrites override static page routes in production" time="0.01364817">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server next.config.js features (Pages Router) &gt; applies custom headers from next.config.js on /api routes" time="0.005322984">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server next.config.js features (Pages Router) &gt; applies has/missing conditions for next.config.js headers" time="0.019371503">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server next.config.js features (Pages Router) &gt; has/missing conditions do not see middleware-injected cookies" time="0.011794287">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server next.config.js features (Pages Router) &gt; config Vary header appends instead of replacing existing values" time="0.030427631">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server next.config.js features (Pages Router) &gt; afterFiles rewrite has/missing conditions see middleware-injected cookies" time="0.019648157">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server next.config.js features (Pages Router) &gt; beforeFiles rewrite has/missing conditions see middleware-injected cookies" time="0.019246631">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server next.config.js features (Pages Router) &gt; serves normal pages unaffected by config rules" time="0.012301587">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server next.config.js features (Pages Router) &gt; percent-encoded redirect path is decoded before config matching (prod)" time="0.004645861">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server next.config.js features (Pages Router) &gt; percent-encoded header path is decoded before config matching (prod)" time="0.005515346">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Production server next.config.js features (Pages Router) &gt; percent-encoded rewrite path is decoded before config matching (prod)" time="0.012952243">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Static export (Pages Router) &gt; exports static pages to HTML files" time="2.015607755">
+            <system-out>
+[vinext] Production server for prerendering running at http://127.0.0.1:41989
+
+            </system-out>
+            <system-err>
+Error: Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: object.
+    at renderElement [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6457:15[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6776:21[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+    at renderNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7253:18[90m)[39m
+    at renderChildrenArray [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7022:11[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6789:13[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+    at renderNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7253:18[90m)[39m
+    at renderElement [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:5954:18[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6776:21[90m)[39m
+
+[vinext] Server error: Error: Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: object.
+    at renderElement [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6457:15[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6776:21[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+    at renderNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7253:18[90m)[39m
+    at renderChildrenArray [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7022:11[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6789:13[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+    at renderNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7253:18[90m)[39m
+    at renderElement [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:5954:18[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6776:21[90m)[39m
+
+Error: Intentional render error for prerender sourcemap test
+    at ErrorThrowPage (/tmp[90m/vinext-[39mpages-build-KveiO5/server/entry.js?.4575:6971:8)
+    at Object.react_stack_bottom_frame [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:10313:18[90m)[39m
+    at renderWithHooks [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:5399:19[90m)[39m
+    at renderElement [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:5834:23[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6776:21[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+    at renderNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7253:18[90m)[39m
+    at renderChildrenArray [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7022:11[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6789:13[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+
+[vinext] Server error: Error: Intentional render error for prerender sourcemap test
+    at ErrorThrowPage (/tmp[90m/vinext-[39mpages-build-KveiO5/server/entry.js?.4575:6971:8)
+    at Object.react_stack_bottom_frame [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:10313:18[90m)[39m
+    at renderWithHooks [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:5399:19[90m)[39m
+    at renderElement [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:5834:23[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6776:21[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+    at renderNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7253:18[90m)[39m
+    at renderChildrenArray [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7022:11[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6789:13[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+
+            </system-err>
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Static export (Pages Router) &gt; pre-renders dynamic routes from getStaticPaths" time="0.001045139">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Static export (Pages Router) &gt; generates 404.html" time="0.000641743">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Static export (Pages Router) &gt; escapes meta refresh URL to prevent HTML injection" time="0.000757955">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Static export (Pages Router) &gt; reports errors for pages using getServerSideProps" time="0.42268">
+            <system-out>
+[vinext] Production server for prerendering running at http://127.0.0.1:34253
+
+            </system-out>
+            <system-err>
+Error: Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: object.
+    at renderElement [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6457:15[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6776:21[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+    at renderNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7253:18[90m)[39m
+    at renderChildrenArray [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7022:11[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6789:13[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+    at renderNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7253:18[90m)[39m
+    at renderElement [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:5954:18[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6776:21[90m)[39m
+
+[vinext] Server error: Error: Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: object.
+    at renderElement [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6457:15[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6776:21[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+    at renderNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7253:18[90m)[39m
+    at renderChildrenArray [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7022:11[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6789:13[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+    at renderNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7253:18[90m)[39m
+    at renderElement [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:5954:18[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6776:21[90m)[39m
+
+Error: Intentional render error for prerender sourcemap test
+    at ErrorThrowPage (/tmp[90m/vinext-[39mpages-build-KveiO5/server/entry.js?.4575:6971:8)
+    at Object.react_stack_bottom_frame [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:10313:18[90m)[39m
+    at renderWithHooks [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:5399:19[90m)[39m
+    at renderElement [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:5834:23[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6776:21[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+    at renderNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7253:18[90m)[39m
+    at renderChildrenArray [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7022:11[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6789:13[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+
+[vinext] Server error: Error: Intentional render error for prerender sourcemap test
+    at ErrorThrowPage (/tmp[90m/vinext-[39mpages-build-KveiO5/server/entry.js?.4575:6971:8)
+    at Object.react_stack_bottom_frame [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:10313:18[90m)[39m
+    at renderWithHooks [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:5399:19[90m)[39m
+    at renderElement [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:5834:23[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6776:21[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+    at renderNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7253:18[90m)[39m
+    at renderChildrenArray [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7022:11[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6789:13[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+
+            </system-err>
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Static export (Pages Router) &gt; includes __NEXT_DATA__ in exported HTML" time="0.000763578">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Static export (Pages Router) &gt; respects trailingSlash config" time="0.604200175">
+            <system-out>
+[vinext] Production server for prerendering running at http://127.0.0.1:39341
+
+            </system-out>
+            <system-err>
+Error: Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: object.
+    at renderElement [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6457:15[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6776:21[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+    at renderNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7253:18[90m)[39m
+    at renderChildrenArray [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7022:11[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6789:13[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+    at renderNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7253:18[90m)[39m
+    at renderElement [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:5954:18[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6776:21[90m)[39m
+
+[vinext] Server error: Error: Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: object.
+    at renderElement [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6457:15[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6776:21[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+    at renderNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7253:18[90m)[39m
+    at renderChildrenArray [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7022:11[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6789:13[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+    at renderNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7253:18[90m)[39m
+    at renderElement [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:5954:18[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6776:21[90m)[39m
+
+Error: Intentional render error for prerender sourcemap test
+    at ErrorThrowPage (/tmp[90m/vinext-[39mpages-build-KveiO5/server/entry.js?.4575:6971:8)
+    at Object.react_stack_bottom_frame [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:10313:18[90m)[39m
+    at renderWithHooks [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:5399:19[90m)[39m
+    at renderElement [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:5834:23[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6776:21[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+    at renderNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7253:18[90m)[39m
+    at renderChildrenArray [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7022:11[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6789:13[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+
+[vinext] Server error: Error: Intentional render error for prerender sourcemap test
+    at ErrorThrowPage (/tmp[90m/vinext-[39mpages-build-KveiO5/server/entry.js?.4575:6971:8)
+    at Object.react_stack_bottom_frame [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:10313:18[90m)[39m
+    at renderWithHooks [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:5399:19[90m)[39m
+    at renderElement [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:5834:23[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6776:21[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+    at renderNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7253:18[90m)[39m
+    at renderChildrenArray [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:7022:11[90m)[39m
+    at retryNode [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6789:13[90m)[39m
+    at renderNodeDestructive [90m(/vinext/[39mnode_modules/[4m.pnpm[24m/react-dom@19.2.6_react@19.2.6/node_modules/[4mreact-dom[24m/cjs/react-dom-server.edge.development.js:6715:11[90m)[39m
+
+            </system-err>
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router production rewrite status reason phrases &gt; drops stale statusText when middleware rewrite status overrides an API response status" time="2.687981675">
+            <system-out>
+[vinext] Production server running at http://127.0.0.1:35027
+
+            </system-out>
+            <system-err>
+The &quot;middleware&quot; file convention is deprecated. Please use &quot;proxy&quot; instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+The &quot;middleware&quot; file convention is deprecated. Please use &quot;proxy&quot; instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+            </system-err>
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router production no-body rewrite statuses &gt; preserves middleware rewrite status 204 for Pages SSR responses in production" time="0.026323655">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router production no-body rewrite statuses &gt; preserves middleware rewrite status 205 for Pages SSR responses in production" time="0.008765898">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router production no-body rewrite statuses &gt; preserves middleware rewrite status 304 for Pages SSR responses in production" time="0.009091741">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router production no-body rewrite statuses &gt; drops body headers for middleware rewrite status 204 on Pages API responses in production" time="0.011826721">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router production no-body rewrite statuses &gt; drops body headers for middleware rewrite status 205 on Pages API responses in production" time="0.005378639">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router production no-body rewrite statuses &gt; drops body headers for middleware rewrite status 304 on Pages API responses in production" time="0.005132115">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router top-level await (async modules) in production &gt; renders an index page whose _app and page both use top-level await" time="0.044886023">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router top-level await (async modules) in production &gt; renders a page whose module-level await runs before getServerSideProps" time="0.016977082">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router top-level await (async modules) in production &gt; renders a page whose module-level await runs before getStaticProps" time="0.013379229">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router top-level await (async modules) in production &gt; serves an API route whose module uses top-level await" time="0.007164038">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router top-level await (async modules) in production &gt; renders an async class-based _document.tsx with resolved TLA values" time="0.009797575">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="router __NEXT_DATA__ correctness (Pages Router) &gt; dynamic route params are included in __NEXT_DATA__.query" time="1.117587181">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="router __NEXT_DATA__ correctness (Pages Router) &gt; __NEXT_DATA__.page is the route pattern, not the actual path" time="0.304208277">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="router __NEXT_DATA__ correctness (Pages Router) &gt; catch-all route pattern in __NEXT_DATA__.page" time="0.112130428">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="router __NEXT_DATA__ correctness (Pages Router) &gt; __NEXT_DATA__ includes isFallback: false" time="0.019117521">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="router __NEXT_DATA__ correctness (Pages Router) &gt; static page __NEXT_DATA__.page is the pathname" time="0.573066901">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="router __NEXT_DATA__ correctness (Pages Router) &gt; shallow-test page returns correct __NEXT_DATA__ with GSSP props" time="0.041417921">
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="router __NEXT_DATA__ correctness (Pages Router) &gt; catch-all route params are preserved with basePath + rewrites + middleware" time="0.966164415">
+            <system-err>
+The &quot;middleware&quot; file convention is deprecated. Please use &quot;proxy&quot; instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+            </system-err>
+        </testcase>
+        <testcase classname="tests/pages-router.test.ts" name="Pages Router dev ISR regeneration &gt; wraps stale regeneration in a fresh unified request context" time="0.078767269">
+        </testcase>
+    </testsuite>
+</testsuites>
+Updated 1 path from 689f9f8
+SWE-rebench parser: parse_log_vitest
+SWE-rebench results:
+FAILED

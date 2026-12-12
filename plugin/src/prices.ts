@@ -16,8 +16,14 @@
 //    cache-write surcharges"; "Changing thinking_level invalidates 100% of your cache";
 //    Gemini 4 bills at least the last 2,050 tokens of every request at the input rate.
 //  - nvidia/nvidia/nemotron-3-ultra-550b-a55b: NVIDIA Developer Program free access.
-//    No caching documentation among our sources, so no cache is assumed; observation
-//    O2 logs what NVIDIA actually reports. Reference price: [TODO-ME].
+//    No caching documentation among our sources; until plugin 2.3.1 no cache was assumed and the
+//    reference price was a $0 placeholder. Observed on the held-out runs: 95% of input tokens were
+//    cache reads. Reference price from 2.3.1: DeepInfra's list, $0.50 / $2.20 / $0.10 cached.
+//  - nvidia/moonshotai/kimi-k3.1-pro (strong tier from policy 2.4.0, 2026-12-12): served free by
+//    NVIDIA's API, which reported cache reads for 82% of its input tokens on the held-out runs (none in our short probe). Reference price = Moonshot's own
+//    list price for kimi-k3.1-pro, $2.00 in / $10.00 out / $0.20 cached input per 1M tokens, no
+//    context tiers ("Kimi K3.1 Pro pricing", qcode.cc summary of platform.kimi.ai, read
+//    2026-12-12; secondary source). Cache-write price: sources disagree, so "unknown".
 
 import type { CacheProfile, Price, PriceTier } from "./types.ts";
 
@@ -43,7 +49,32 @@ const GEMINI_4_CACHE: CacheProfile = {
 	source: "Gemini caching (read 2026-12-10)",
 };
 
-const NO_CACHE_ASSUMED: CacheProfile = {
+const KIMI_CACHE: CacheProfile = {
+	mechanism: "implicit",
+	minTokens: 0,
+	readDiscount: 0.9,
+	writePremium: "unknown",
+	lifetimeSec: null,
+	effortChangeKeepsCache: false,
+	uncachedTailTokens: 0,
+	source: "Kimi K3.1 Pro pricing (qcode.cc, read 2026-12-12): cached input $0.20 vs $2.00; write price and lifetime not confirmed",
+};
+
+// Observed, not documented: on the held-out runs NVIDIA reported cache reads for 95% of Nemotron's
+// input tokens. Minimum prefix, lifetime and write price are not published, so they stay unknown.
+const NEMOTRON_CACHE: CacheProfile = {
+	mechanism: "implicit",
+	minTokens: 0,
+	readDiscount: 0.8,
+	writePremium: "unknown",
+	lifetimeSec: null,
+	effortChangeKeepsCache: false,
+	uncachedTailTokens: 0,
+	source: "observed on NVIDIA's API (held-out runs 2026-12-11/12: 95% of input tokens read from cache); price ratio from DeepInfra's list",
+};
+
+/** A model that caches nothing (kept for models with no caching evidence, and for tests). */
+export const NO_CACHE_ASSUMED: CacheProfile = {
 	mechanism: "none",
 	minTokens: 0,
 	readDiscount: 0,
@@ -62,13 +93,20 @@ export const POOL_PRICES: Record<string, Omit<Price, "model">> = {
 		refDate: "2026-12-10",
 		source: "Gemini pricing, paid Standard tier (reference only; actual spend $0 on the free tier)",
 	},
+	"nvidia/moonshotai/kimi-k3.1-pro": {
+		input: 2.0, output: 10.0, cacheRead: 0.2, cacheWrite: 0,
+		cache: KIMI_CACHE,
+		refDate: "2026-12-12",
+		source: "Moonshot list price for kimi-k3.1-pro via qcode.cc (reference only; actual spend $0 on NVIDIA's free API)",
+	},
 	"nvidia/nvidia/nemotron-3-ultra-550b-a55b": {
-		// [TODO-ME: reference input and output price per 1M tokens, its source and date.
-		// Input must be <= $0.50 for the brief's 3x rule against Gemini 4 Hydrogen's $1.50.]
-		input: 0, output: 0, cacheRead: 0, cacheWrite: 0,
-		cache: NO_CACHE_ASSUMED,
-		refDate: "[TODO-ME]",
-		source: "[TODO-ME: reference price source]; actual spend $0 (NVIDIA Developer Program)",
+		// Plugin 2.3.1 (2026-12-12, after the held-out runs, which priced it at $0): DeepInfra's
+		// listing, $0.50 in / $2.20 out / $0.10 cached per 1M (pricepertoken.com, read 2026-12-12;
+		// secondary). A quarter of Kimi's input price, inside the brief's "at most a third" rule.
+		input: 0.5, output: 2.2, cacheRead: 0.1, cacheWrite: 0,
+		cache: NEMOTRON_CACHE,
+		refDate: "2026-12-12",
+		source: "DeepInfra list price via pricepertoken.com (reference only; actual spend $0 on NVIDIA's free API)",
 	},
 };
 

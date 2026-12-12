@@ -1,0 +1,1153 @@
+Updated 0 paths from 29da3412e
+Picked up _JAVA_OPTIONS: -Dfile.encoding=UTF-8 -Djava.net.preferIPv6Addresses=false
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.4.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Remote build cache is disabled when running with --offline.
+> Task :model:compileJava
+> Task :model:processResources NO-SOURCE
+> Task :model:classes
+> Task :model:jar
+> Task :processor:compileJava
+> Task :processor:processResources
+> Task :processor:classes
+> Task :processor:jar
+> Task :core:compileJava
+/kestra/core/src/main/java/io/kestra/core/models/collectors/Result.java:9: warning: Ambiguous: Jackson2 and Jackson3 exist; define which variant(s) you want in 'lombok.config'. See https://projectlombok.org/features/experimental/Jacksonized
+@Jacksonized
+^
+/kestra/core/src/main/java/io/kestra/core/http/client/configurations/HttpConfiguration.java:17: warning: Ambiguous: Jackson2 and Jackson3 exist; define which variant(s) you want in 'lombok.config'. See https://projectlombok.org/features/experimental/Jacksonized
+@Jacksonized
+^
+/kestra/core/src/main/java/io/kestra/core/models/collectors/PluginUsage.java:16: warning: Ambiguous: Jackson2 and Jackson3 exist; define which variant(s) you want in 'lombok.config'. See https://projectlombok.org/features/experimental/Jacksonized
+@Jacksonized
+^
+/kestra/core/src/main/java/io/kestra/core/models/collectors/FlowUsage.java:22: warning: Ambiguous: Jackson2 and Jackson3 exist; define which variant(s) you want in 'lombok.config'. See https://projectlombok.org/features/experimental/Jacksonized
+@Jacksonized
+^
+/kestra/core/src/main/java/io/kestra/core/reporter/reports/FeatureUsageReport.java:74: warning: Ambiguous: Jackson2 and Jackson3 exist; define which variant(s) you want in 'lombok.config'. See https://projectlombok.org/features/experimental/Jacksonized
+    @Jacksonized
+    ^
+/kestra/core/src/main/java/io/kestra/core/models/collectors/HostUsage.java:20: warning: Ambiguous: Jackson2 and Jackson3 exist; define which variant(s) you want in 'lombok.config'. See https://projectlombok.org/features/experimental/Jacksonized
+@Jacksonized
+^
+/kestra/core/src/main/java/io/kestra/core/models/collectors/HostUsage.java:29: warning: Ambiguous: Jackson2 and Jackson3 exist; define which variant(s) you want in 'lombok.config'. See https://projectlombok.org/features/experimental/Jacksonized
+    @Jacksonized
+    ^
+/kestra/core/src/main/java/io/kestra/core/models/collectors/HostUsage.java:41: warning: Ambiguous: Jackson2 and Jackson3 exist; define which variant(s) you want in 'lombok.config'. See https://projectlombok.org/features/experimental/Jacksonized
+    @Jacksonized
+    ^
+/kestra/core/src/main/java/io/kestra/core/models/collectors/HostUsage.java:51: warning: Ambiguous: Jackson2 and Jackson3 exist; define which variant(s) you want in 'lombok.config'. See https://projectlombok.org/features/experimental/Jacksonized
+    @Jacksonized
+    ^
+/kestra/core/src/main/java/io/kestra/core/models/collectors/ExecutionUsage.java:16: warning: Ambiguous: Jackson2 and Jackson3 exist; define which variant(s) you want in 'lombok.config'. See https://projectlombok.org/features/experimental/Jacksonized
+@Jacksonized
+^
+/kestra/core/src/main/java/io/kestra/core/http/client/configurations/ProxyConfiguration.java:15: warning: Ambiguous: Jackson2 and Jackson3 exist; define which variant(s) you want in 'lombok.config'. See https://projectlombok.org/features/experimental/Jacksonized
+@Jacksonized
+^
+/kestra/core/src/main/java/io/kestra/core/models/collectors/ConfigurationUsage.java:10: warning: Ambiguous: Jackson2 and Jackson3 exist; define which variant(s) you want in 'lombok.config'. See https://projectlombok.org/features/experimental/Jacksonized
+@Jacksonized
+^
+/kestra/core/src/main/java/io/kestra/core/models/tasks/NamespaceFiles.java:19: warning: Ambiguous: Jackson2 and Jackson3 exist; define which variant(s) you want in 'lombok.config'. See https://projectlombok.org/features/experimental/Jacksonized
+@Jacksonized
+^
+/kestra/core/src/main/java/io/kestra/core/models/property/Property.java:227: warning: [rawtypes] found raw type: Map
+                        } else if (item instanceof Map map) {
+                                                   ^
+  missing type arguments for generic class Map<K,V>
+  where K,V are type-variables:
+    K extends Object declared in interface Map
+    V extends Object declared in interface Map
+/kestra/core/src/main/java/io/kestra/core/models/assets/Asset.java:94: warning: [unchecked] unchecked cast
+        return (T) this;
+                   ^
+  required: T
+  found:    Asset
+  where T is a type-variable:
+    T extends Asset declared in method <T>toUpdated(T)
+/kestra/core/src/main/java/io/kestra/core/queues/DispatchQueueInterface.java:8: warning: [try] auto-closeable resource DispatchQueueInterface<T> has a member method close() that could throw InterruptedException
+public interface DispatchQueueInterface<T extends DispatchEvent> extends GenericQueueInterface<T> {
+       ^
+  where T is a type-variable:
+    T extends DispatchEvent declared in interface DispatchQueueInterface
+/kestra/core/src/main/java/io/kestra/core/queues/GenericQueueInterface.java:7: warning: [try] auto-closeable resource GenericQueueInterface<T> has a member method close() that could throw InterruptedException
+public interface GenericQueueInterface<T extends Event> extends AutoCloseable {
+       ^
+  where T is a type-variable:
+    T extends Event declared in interface GenericQueueInterface
+/kestra/core/src/main/java/io/kestra/core/queues/BroadcastQueueInterface.java:8: warning: [try] auto-closeable resource BroadcastQueueInterface<T> has a member method close() that could throw InterruptedException
+public interface BroadcastQueueInterface<T extends BroadcastEvent> extends GenericQueueInterface<T> {
+       ^
+  where T is a type-variable:
+    T extends BroadcastEvent declared in interface BroadcastQueueInterface
+/kestra/core/src/main/java/io/kestra/core/runners/RunVariables.java:454: warning: [unchecked] unchecked cast
+                                    secret = ((Map<String, String>) secretValue).get("value");
+                                                                    ^
+  required: Map<String,String>
+  found:    Object
+/kestra/core/src/main/java/io/kestra/core/utils/MapUtils.java:158: warning: [varargs] Varargs method could cause heap pollution from non-reifiable varargs parameter maps
+        return Arrays.stream(maps)
+                             ^
+/kestra/core/src/main/java/io/kestra/plugin/core/trigger/McpToolTrigger.java:203: warning: [serial] serializable class Output has no definition of serialVersionUID
+    public static class Output extends HashMap<String, Object> implements io.kestra.core.models.tasks.Output  {
+                  ^
+/kestra/core/src/main/java/io/kestra/core/http/client/HttpClient.java:176: warning: [deprecation] setSSLSocketFactory(LayeredConnectionSocketFactory) in PoolingHttpClientConnectionManagerBuilder has been deprecated
+                connectionManagerBuilder.setSSLSocketFactory(this.selfSignedConnectionSocketFactory());
+                                        ^
+/kestra/core/src/main/java/io/kestra/core/http/client/HttpClient.java:213: warning: [deprecation] SSLConnectionSocketFactory in org.apache.hc.client5.http.ssl has been deprecated
+    private SSLConnectionSocketFactory selfSignedConnectionSocketFactory() {
+            ^
+/kestra/core/src/main/java/io/kestra/core/http/client/HttpClient.java:213: warning: [deprecation] SSLConnectionSocketFactory in org.apache.hc.client5.http.ssl has been deprecated
+    private SSLConnectionSocketFactory selfSignedConnectionSocketFactory() {
+            ^
+/kestra/core/src/main/java/io/kestra/core/http/client/HttpClient.java:213: warning: [deprecation] SSLConnectionSocketFactory in org.apache.hc.client5.http.ssl has been deprecated
+    private SSLConnectionSocketFactory selfSignedConnectionSocketFactory() {
+            ^
+/kestra/core/src/main/java/io/kestra/core/http/client/HttpClient.java:213: warning: [deprecation] SSLConnectionSocketFactory in org.apache.hc.client5.http.ssl has been deprecated
+    private SSLConnectionSocketFactory selfSignedConnectionSocketFactory() {
+            ^
+/kestra/core/src/main/java/io/kestra/core/http/client/HttpClient.java:213: warning: [deprecation] SSLConnectionSocketFactory in org.apache.hc.client5.http.ssl has been deprecated
+    private SSLConnectionSocketFactory selfSignedConnectionSocketFactory() {
+            ^
+/kestra/core/src/main/java/io/kestra/core/http/client/HttpClient.java:220: warning: [deprecation] SSLConnectionSocketFactory in org.apache.hc.client5.http.ssl has been deprecated
+            return new SSLConnectionSocketFactory(sslContext, NoopHostnameVerifier.INSTANCE);
+                       ^
+/kestra/core/src/main/java/io/kestra/plugin/core/execution/UnsetVariables.java:85: warning: [unchecked] unchecked cast
+            removeVar((Map<String, Object>) vars.get(prefix), suffix, ignoreMissing);
+                                                    ^
+  required: Map<String,Object>
+  found:    Object
+/kestra/core/src/main/java/io/kestra/core/serializers/DurationDeserializer.java:42: warning: [deprecation] <T>extractSecondsAndNanos(BigDecimal,BiFunction<Long,Integer,T>) in DecimalUtils has been deprecated
+            return DecimalUtils.extractSecondsAndNanos(bigDecimal, Duration::ofSeconds);
+                               ^
+  where T is a type-variable:
+    T extends Object declared in method <T>extractSecondsAndNanos(BigDecimal,BiFunction<Long,Integer,T>)
+/kestra/core/src/main/java/io/kestra/core/secret/SecretService.java:79: warning: [unchecked] unchecked cast
+            decodedSecrets.keySet().stream().filter(queryPredicate).map(s -> (META) s).toList()
+                                                                                    ^
+  required: META
+  found:    String
+  where META is a type-variable:
+    META extends Object declared in class SecretService
+/kestra/core/src/main/java/io/kestra/core/cache/NoopCache.java:81: warning: [unchecked] unchecked cast
+        return (ConcurrentMap<K, V>) EMPTY_MAP;
+                                     ^
+  required: ConcurrentMap<K,V>
+  found:    ConcurrentMap<CAP#1,CAP#2>
+  where K,V are type-variables:
+    K extends Object declared in class NoopCache
+    V extends Object declared in class NoopCache
+  where CAP#1,CAP#2 are fresh type-variables:
+    CAP#1 extends Object from capture of ?
+    CAP#2 extends Object from capture of ?
+/kestra/core/src/main/java/io/kestra/core/queues/VNodeDispatchQueueInterface.java:9: warning: [try] auto-closeable resource VNodeDispatchQueueInterface<T> has a member method close() that could throw InterruptedException
+public interface VNodeDispatchQueueInterface<T extends VNodeDispatchEvent> extends GenericQueueInterface<T> {
+       ^
+  where T is a type-variable:
+    T extends VNodeDispatchEvent declared in interface VNodeDispatchQueueInterface
+/kestra/core/src/main/java/io/kestra/core/docs/ClassPluginDocumentation.java:90: warning: [unchecked] unchecked cast
+        return (ClassPluginDocumentation<T>) CACHE.computeIfAbsent(
+                                                                  ^
+  required: ClassPluginDocumentation<T>
+  found:    ClassPluginDocumentation<CAP#1>
+  where T is a type-variable:
+    T extends Object declared in method <T>of(JsonSchemaGenerator,PluginClassAndMetadata<T>,String,boolean)
+  where CAP#1 is a fresh type-variable:
+    CAP#1 extends Object from capture of ?
+/kestra/core/src/main/java/io/kestra/core/docs/DocumentationGenerator.java:135: warning: [rawtypes] found raw type: Class
+            .filter(r -> !r.getKey().equals("controllers") && !r.getKey().equals("storages"))
+                    ^
+  missing type arguments for generic class Class<T>
+  where T is a type-variable:
+    T extends Object declared in class Class
+/kestra/core/src/main/java/io/kestra/core/docs/DocumentationGenerator.java:137: warning: [rawtypes] found raw type: Class
+                entry -> entry.getValue()
+                ^
+  missing type arguments for generic class Class<T>
+  where T is a type-variable:
+    T extends Object declared in class Class
+/kestra/core/src/main/java/io/kestra/core/docs/DocumentationGenerator.java:277: warning: [rawtypes] found raw type: AbstractClassDocumentation
+    public static String render(AbstractClassDocumentation classInputDocumentation) throws IOException {
+                                ^
+  missing type arguments for generic class AbstractClassDocumentation<T>
+  where T is a type-variable:
+    T extends Object declared in class AbstractClassDocumentation
+/kestra/core/src/main/java/io/kestra/core/docs/JsonSchemaCache.java:38: warning: [this-escape] possible 'this' escape before subclass is fully initialized
+        registerClassForType(SchemaType.FLOW, Flow.class);
+                            ^
+/kestra/core/src/main/java/io/kestra/core/utils/Enums.java:143: warning: [unchecked] unchecked cast
+            case List<?> list when !list.isEmpty() && enumClass.isInstance(list.getFirst()) -> (List<T>) list;
+                                                                                                         ^
+  required: List<T>
+  found:    List<CAP#1>
+  where T is a type-variable:
+    T extends Enum<T> declared in method <T>fromList(Object,Class<T>)
+  where CAP#1 is a fresh type-variable:
+    CAP#1 extends Object from capture of ?
+/kestra/core/src/main/java/io/kestra/core/utils/RegexUtils.java:162: warning: [serial] serializable class RegexTimeoutException has no definition of serialVersionUID
+    public static class RegexTimeoutException extends RuntimeException {
+                  ^
+/kestra/core/src/main/java/io/kestra/core/models/validations/KestraConstraintViolationException.java:31: warning: [rawtypes] found raw type: Input
+                if (violation.getLeafBean() instanceof Input input) {
+                                                       ^
+  missing type arguments for generic class Input<T>
+  where T is a type-variable:
+    T extends Object declared in class Input
+/kestra/core/src/main/java/io/kestra/core/runners/FlowableUtils.java:457: warning: [unchecked] unchecked cast
+                for (var entry : ((Map<String, Object>) mapValue).entrySet()) {
+                                                        ^
+  required: Map<String,Object>
+  found:    Map<CAP#1,CAP#2>
+  where CAP#1,CAP#2 are fresh type-variables:
+    CAP#1 extends Object from capture of ?
+    CAP#2 extends Object from capture of ?
+/kestra/core/src/main/java/io/kestra/core/runners/FlowableUtils.java:470: warning: [unchecked] unchecked cast
+            case Map<?, ?> mapObj -> serializeAsString(runContext.render((Map<String, Object>) mapObj)); //JSON or YAML map
+                                                                                               ^
+  required: Map<String,Object>
+  found:    Map<CAP#1,CAP#2>
+  where CAP#1,CAP#2 are fresh type-variables:
+    CAP#1 extends Object from capture of ?
+    CAP#2 extends Object from capture of ?
+/kestra/core/src/main/java/io/kestra/core/runners/pebble/Extension.java:61: warning: [rawtypes] found raw type: HttpFunction
+    private HttpFunction httpFunction;
+            ^
+  missing type arguments for generic class HttpFunction<T>
+  where T is a type-variable:
+    T extends Object declared in class HttpFunction
+/kestra/core/src/main/java/io/kestra/core/runners/pebble/functions/SecretFunction.java:39: warning: [rawtypes] found raw type: SecretService
+    private Provider<SecretService> secretService;
+                     ^
+  missing type arguments for generic class SecretService<META>
+  where META is a type-variable:
+    META extends Object declared in class SecretService
+/kestra/core/src/main/java/io/kestra/core/runners/pebble/functions/HttpFunction.java:80: warning: [unchecked] unchecked cast
+        Map<String, Object> query = (Map<String, Object>) args.getOrDefault("query", Collections.emptyMap());
+                                                                           ^
+  required: Map<String,Object>
+  found:    Object
+/kestra/core/src/main/java/io/kestra/core/runners/pebble/functions/HttpFunction.java:86: warning: [unchecked] unchecked cast
+        Map<String, List<String>> headers = Optional.ofNullable((Map<String, Object>) args.get("headers"))
+                                                                                              ^
+  required: Map<String,Object>
+  found:    Object
+/kestra/core/src/main/java/io/kestra/core/runners/pebble/functions/HttpFunction.java:122: warning: [unchecked] unchecked cast
+            .map(e -> Map.entry(e.getKey(), e.getValue() instanceof String valueStr ? List.of(valueStr) : (List<String>) e.getValue()))
+                                                                                                                                   ^
+  required: List<String>
+  found:    Object
+/kestra/core/src/main/java/io/kestra/core/runners/pebble/functions/HttpFunction.java:129: warning: [unchecked] unchecked cast
+        Class<T> bodyClass = (Class<T>) args.get("body").getClass();
+                                                                 ^
+  required: Class<T>
+  found:    Class<CAP#1>
+  where T is a type-variable:
+    T extends Object declared in class HttpFunction
+  where CAP#1 is a fresh type-variable:
+    CAP#1 extends Object from capture of ? extends Object
+/kestra/core/src/main/java/io/kestra/core/runners/pebble/functions/HttpFunction.java:131: warning: [unchecked] unchecked cast
+        bodyWriter.writeTo(Argument.of(bodyClass), MediaType.of(contentType), (T) args.get("body"), new SimpleHttpHeaders(), byteArrayOutputStream);
+                                                                                          ^
+  required: T
+  found:    Object
+  where T is a type-variable:
+    T extends Object declared in class HttpFunction
+/kestra/core/src/main/java/io/kestra/core/runners/pebble/functions/TasksWithStateFunction.java:38: warning: [unchecked] unchecked cast
+            .get("tasks");
+                ^
+  required: Map<String,Object>
+  found:    Object
+/kestra/core/src/main/java/io/kestra/core/runners/pebble/functions/TasksWithStateFunction.java:46: warning: [unchecked] unchecked cast
+                    Map<String, Object> taskDetailsMap = (Map<String, Object>) taskDetailsObj;
+                                                                               ^
+  required: Map<String,Object>
+  found:    Object
+/kestra/core/src/main/java/io/kestra/core/runners/pebble/functions/TasksWithStateFunction.java:61: warning: [unchecked] unchecked cast
+                                Map<String, Object> nestedMap = (Map<String, Object>) valueObj;
+                                                                                      ^
+  required: Map<String,Object>
+  found:    Object
+/kestra/core/src/main/java/io/kestra/core/runners/pebble/functions/TasksWithStateFunction.java:73: warning: [unchecked] unchecked cast
+                            Map<String, Object> nestedMap = (Map<String, Object>) valueObj;
+                                                                                  ^
+  required: Map<String,Object>
+  found:    Object
+/kestra/core/src/main/java/io/kestra/core/queues/KeyedDispatchQueueInterface.java:6: warning: [try] auto-closeable resource KeyedDispatchQueueInterface<T> has a member method close() that could throw InterruptedException
+public interface KeyedDispatchQueueInterface<T extends io.kestra.core.queues.event.KeyedDispatchEvent> extends GenericQueueInterface<T> {
+       ^
+  where T is a type-variable:
+    T extends KeyedDispatchEvent declared in interface KeyedDispatchQueueInterface
+/kestra/core/src/main/java/io/kestra/core/plugins/DefaultPluginRegistry.java:90: warning: [rawtypes] found raw type: Class
+                    .map(Class::getName)
+                         ^
+  missing type arguments for generic class Class<T>
+  where T is a type-variable:
+    T extends Object declared in class Class
+/kestra/core/src/main/java/io/kestra/core/plugins/DefaultPluginRegistry.java:158: warning: [rawtypes] found raw type: PluginClassAndMetadata
+                    PluginClassAndMetadata metadata = entry.getValue();
+                    ^
+  missing type arguments for generic class PluginClassAndMetadata<T>
+  where T is a type-variable:
+    T extends Object declared in record PluginClassAndMetadata
+/kestra/core/src/main/java/io/kestra/core/trace/DefaultTracer.java:89: warning: [try] auto-closeable resource ignored is never referenced in body of corresponding try statement
+        try (Scope ignored = context.makeCurrent()) {
+                   ^
+/kestra/core/src/main/java/io/kestra/core/trace/DefaultTracer.java:108: warning: [try] auto-closeable resource ignored is never referenced in body of corresponding try statement
+        try (Scope ignored = span.makeCurrent()) {
+                   ^
+/kestra/core/src/main/java/io/kestra/core/endpoints/BasicAuthEndpointsFilter.java:34: warning: [deprecation] RouteMatchUtils in io.micronaut.web.router has been deprecated
+        Optional<RouteMatch> routeMatch = RouteMatchUtils.findRouteMatch(request);
+                                          ^
+60 warnings
+
+> Task :core:copyGradleProperties
+> Task :core:processResources
+> Task :core:classes
+> Task :core:jar
+> Task :executor:compileJava
+/kestra/executor/src/main/java/io/kestra/executor/handler/ExecutionCommandMessageHandler.java:106: warning: [removal] clearOutputs() in TaskRun has been deprecated and marked for removal
+                execution = execution.withTaskRun(taskRun.clearOutputs());
+                                                         ^
+/kestra/executor/src/main/java/io/kestra/executor/DefaultExecutor.java:234: warning: [rawtypes] found raw type: CompletableFuture
+            CompletableFuture.allOf(futures.toArray(new CompletableFuture[0])).join();
+                                                        ^
+  missing type arguments for generic class CompletableFuture<T>
+  where T is a type-variable:
+    T extends Object declared in class CompletableFuture
+/kestra/executor/src/main/java/io/kestra/executor/DefaultExecutor.java:167: warning: [this-escape] possible 'this' escape before subclass is fully initialized
+        setState(ServiceState.CREATED);
+                ^
+3 warnings
+
+> Task :indexer:compileJava
+
+> Task :scheduler:compileJava
+/kestra/scheduler/src/main/java/io/kestra/scheduler/DefaultScheduler.java:108: warning: [this-escape] possible 'this' escape before subclass is fully initialized
+        this.setState(ServiceState.CREATED);
+                     ^
+1 warning
+
+> Task :worker-controller:protobufDummy UP-TO-DATE
+> Task :worker-controller:extractIncludeProto
+> Task :worker-controller:extractProto
+> Task :worker-controller:generateProto
+> Task :worker-controller:compileJava
+/kestra/worker-controller/src/main/java/io/kestra/controller/messages/BatchMessage.java:19: warning: [unchecked] Possible heap pollution from parameterized vararg type T
+    public static <T> BatchMessage<T> of(T... records) {
+                                              ^
+  where T is a type-variable:
+    T extends Object declared in method <T>of(T...)
+/kestra/worker-controller/src/main/java/io/kestra/controller/grpc/services/WorkerJobDispatcher.java:190: warning: [this-escape] possible 'this' escape before subclass is fully initialized
+            this.metadataChangeListener.start(this::onMetadataChanged);
+                                              ^
+/kestra/worker-controller/src/main/java/io/kestra/controller/DefaultController.java:69: warning: [this-escape] possible 'this' escape before subclass is fully initialized
+        setState(ServiceState.CREATED);
+                ^
+3 warnings
+
+> Task :worker:compileJava
+> Task :jdbc:compileJava
+/kestra/jdbc/src/main/java/io/kestra/jdbc/AbstractJdbcRepository.java:369: warning: [deprecation] indexOfIgnoreCase(CharSequence,CharSequence) in StringUtils has been deprecated
+            .filter(index -> StringUtils.indexOfIgnoreCase(split.get(index), query) >= 0)
+                                        ^
+/kestra/jdbc/src/main/java/io/kestra/jdbc/AbstractJdbcRepository.java:381: warning: [deprecation] indexOfIgnoreCase(CharSequence,CharSequence) in StringUtils has been deprecated
+                int i = StringUtils.indexOfIgnoreCase(r, query);
+                                   ^
+/kestra/jdbc/src/main/java/io/kestra/jdbc/repository/AbstractJdbcCrudRepository.java:199: warning: [varargs] Varargs method could cause heap pollution from non-reifiable varargs parameter orderByFields
+        return findOne(defaultFilter(tenantId), condition, orderByFields);
+                                                           ^
+/kestra/jdbc/src/main/java/io/kestra/jdbc/repository/AbstractJdbcCrudRepository.java:213: warning: [varargs] Varargs method could cause heap pollution from non-reifiable varargs parameter orderByFields
+        return findOne(defaultFilter(tenantId, allowDeleted), condition, orderByFields);
+                                                                         ^
+/kestra/jdbc/src/main/java/io/kestra/jdbc/repository/AbstractJdbcCrudRepository.java:238: warning: [varargs] Varargs method could cause heap pollution from non-reifiable varargs parameter orderByFields
+                    select.orderBy(orderByFields);
+                                   ^
+/kestra/jdbc/src/main/java/io/kestra/jdbc/repository/AbstractJdbcCrudRepository.java:255: warning: [varargs] Varargs method could cause heap pollution from non-reifiable varargs parameter orderByFields
+        return find(defaultFilter(tenantId), condition, orderByFields);
+                                                        ^
+/kestra/jdbc/src/main/java/io/kestra/jdbc/repository/AbstractJdbcCrudRepository.java:267: warning: [varargs] Varargs method could cause heap pollution from non-reifiable varargs parameter orderByFields
+        return find(defaultFilter(tenantId, allowDeleted), condition, orderByFields);
+                                                                      ^
+/kestra/jdbc/src/main/java/io/kestra/jdbc/repository/AbstractJdbcCrudRepository.java:290: warning: [varargs] Varargs method could cause heap pollution from non-reifiable varargs parameter orderByFields
+                    select.orderBy(orderByFields);
+                                   ^
+/kestra/jdbc/src/main/java/io/kestra/jdbc/repository/AbstractJdbcCrudRepository.java:306: warning: [varargs] Varargs method could cause heap pollution from non-reifiable varargs parameter orderByFields
+        return findAsync(defaultFilter(tenantId), condition, orderByFields);
+                                                             ^
+/kestra/jdbc/src/main/java/io/kestra/jdbc/repository/AbstractJdbcCrudRepository.java:319: warning: [varargs] Varargs method could cause heap pollution from non-reifiable varargs parameter orderByFields
+        return findAsync(defaultFilter(tenantId, allowDeleted), condition, orderByFields);
+                                                                           ^
+/kestra/jdbc/src/main/java/io/kestra/jdbc/repository/AbstractJdbcCrudRepository.java:345: warning: [varargs] Varargs method could cause heap pollution from non-reifiable varargs parameter orderByFields
+                        select.orderBy(orderByFields);
+                                       ^
+/kestra/jdbc/src/main/java/io/kestra/jdbc/repository/AbstractJdbcCrudRepository.java:367: warning: [varargs] Varargs method could cause heap pollution from non-reifiable varargs parameter orderByFields
+        return findPage(pageable, defaultFilter(tenantId), condition, orderByFields);
+                                                                      ^
+/kestra/jdbc/src/main/java/io/kestra/jdbc/repository/AbstractJdbcCrudRepository.java:379: warning: [varargs] Varargs method could cause heap pollution from non-reifiable varargs parameter orderByFields
+        return findPage(pageable, defaultFilter(tenantId, allowDeleted), condition, orderByFields);
+                                                                                    ^
+/kestra/jdbc/src/main/java/io/kestra/jdbc/repository/AbstractJdbcCrudRepository.java:403: warning: [varargs] Varargs method could cause heap pollution from non-reifiable varargs parameter orderByFields
+                    select.orderBy(orderByFields);
+                                   ^
+/kestra/jdbc/src/main/java/io/kestra/jdbc/repository/AbstractJdbcExecutionRepository.java:902: warning: [rawtypes] found raw type: SelectConditionStep
+            SelectConditionStep selectStep = context
+            ^
+  missing type arguments for generic class SelectConditionStep<R>
+  where R is a type-variable:
+    R extends Record declared in interface SelectConditionStep
+/kestra/jdbc/src/main/java/io/kestra/jdbc/repository/AbstractJdbcExecutionRepository.java:907: warning: [unchecked] unchecked method invocation: method where in class AbstractJdbcExecutionRepository is applied to given types
+            var selectConditionStep = where(
+                                           ^
+  required: SelectConditionStep<Record>,JdbcFilterService,List<AbstractFilter<F>>,Map<F,String>
+  found:    SelectConditionStep,JdbcFilterService,List<AbstractFilter<Fields>>,Map<Fields,String>
+  where F is a type-variable:
+    F extends Enum<F> declared in method <F>where(SelectConditionStep<Record>,JdbcFilterService,List<AbstractFilter<F>>,Map<F,String>)
+/kestra/jdbc/src/main/java/io/kestra/jdbc/repository/AbstractJdbcExecutionRepository.java:908: warning: [unchecked] unchecked conversion
+                selectStep,
+                ^
+  required: SelectConditionStep<Record>
+  found:    SelectConditionStep
+/kestra/jdbc/src/main/java/io/kestra/jdbc/repository/AbstractJdbcSettingRepository.java:46: warning: [deprecation] <T>CrudEvent(T,CrudEventType) in CrudEvent has been deprecated
+        this.eventPublisher.publishEvent(new CrudEvent<>(setting, CrudEventType.UPDATE));
+                                         ^
+  where T is a type-variable:
+    T extends Object declared in class CrudEvent
+/kestra/jdbc/src/main/java/io/kestra/jdbc/repository/AbstractJdbcFlowRepository.java:665: warning: [unchecked] unchecked conversion
+            .transactionResult(configuration ->
+                              ^
+  required: ArrayListTotal<Flow>
+  found:    ArrayListTotal
+/kestra/jdbc/src/main/java/io/kestra/jdbc/repository/AbstractJdbcFlowRepository.java:987: warning: [unchecked] unchecked generic array creation for varargs parameter of type OrderField<Flow>[]
+            return findAsync(defaultFilter(tenantId), null);
+                            ^
+/kestra/jdbc/src/main/java/io/kestra/jdbc/repository/AbstractJdbcFlowRepository.java:990: warning: [unchecked] unchecked generic array creation for varargs parameter of type OrderField<Flow>[]
+        return findAsync(defaultFilter(tenantId), condition);
+                        ^
+/kestra/jdbc/src/main/java/io/kestra/jdbc/repository/AbstractJdbcFlowRepository.java:993: warning: [unchecked] Possible heap pollution from parameterized vararg type OrderField<Flow>
+    protected final Flux<Flow> findAsync(Condition defaultFilter, Condition condition, OrderField<Flow>... orderByFields) {
+                                                   ^
+/kestra/jdbc/src/main/java/io/kestra/jdbc/repository/AbstractJdbcFlowRepository.java:1132: warning: [rawtypes] found raw type: SelectConditionStep
+            SelectConditionStep selectStep = context
+            ^
+  missing type arguments for generic class SelectConditionStep<R>
+  where R is a type-variable:
+    R extends Record declared in interface SelectConditionStep
+/kestra/jdbc/src/main/java/io/kestra/jdbc/repository/AbstractJdbcFlowRepository.java:1137: warning: [unchecked] unchecked method invocation: method where in class AbstractJdbcRepository is applied to given types
+            var selectConditionStep = where(
+                                           ^
+  required: SelectConditionStep<Record>,JdbcFilterService,List<AbstractFilter<F>>,Map<F,String>
+  found:    SelectConditionStep,JdbcFilterService,List<AbstractFilter<Fields>>,Map<Fields,String>
+  where F is a type-variable:
+    F extends Enum<F> declared in method <F>where(SelectConditionStep<Record>,JdbcFilterService,List<AbstractFilter<F>>,Map<F,String>)
+/kestra/jdbc/src/main/java/io/kestra/jdbc/repository/AbstractJdbcFlowRepository.java:1138: warning: [unchecked] unchecked conversion
+                selectStep,
+                ^
+  required: SelectConditionStep<Record>
+  found:    SelectConditionStep
+/kestra/jdbc/src/main/java/io/kestra/jdbc/repository/AbstractJdbcMetricRepository.java:340: warning: [rawtypes] found raw type: SelectConditionStep
+            SelectConditionStep selectStep = context
+            ^
+  missing type arguments for generic class SelectConditionStep<R>
+  where R is a type-variable:
+    R extends Record declared in interface SelectConditionStep
+/kestra/jdbc/src/main/java/io/kestra/jdbc/repository/AbstractJdbcMetricRepository.java:345: warning: [unchecked] unchecked method invocation: method where in class AbstractJdbcRepository is applied to given types
+            var selectConditionStep = where(
+                                           ^
+  required: SelectConditionStep<Record>,JdbcFilterService,List<AbstractFilter<F>>,Map<F,String>
+  found:    SelectConditionStep,JdbcFilterService,List<AbstractFilter<Fields>>,Map<Fields,String>
+  where F is a type-variable:
+    F extends Enum<F> declared in method <F>where(SelectConditionStep<Record>,JdbcFilterService,List<AbstractFilter<F>>,Map<F,String>)
+/kestra/jdbc/src/main/java/io/kestra/jdbc/repository/AbstractJdbcMetricRepository.java:346: warning: [unchecked] unchecked conversion
+                selectStep,
+                ^
+  required: SelectConditionStep<Record>
+  found:    SelectConditionStep
+/kestra/jdbc/src/main/java/io/kestra/jdbc/repository/AbstractJdbcTriggerRepository.java:273: warning: [rawtypes] found raw type: SelectConditionStep
+            SelectConditionStep selectStep = context
+            ^
+  missing type arguments for generic class SelectConditionStep<R>
+  where R is a type-variable:
+    R extends Record declared in interface SelectConditionStep
+/kestra/jdbc/src/main/java/io/kestra/jdbc/repository/AbstractJdbcTriggerRepository.java:278: warning: [unchecked] unchecked method invocation: method where in class AbstractJdbcRepository is applied to given types
+            var selectConditionStep = where(
+                                           ^
+  required: SelectConditionStep<Record>,JdbcFilterService,List<AbstractFilter<F>>,Map<F,String>
+  found:    SelectConditionStep,JdbcFilterService,List<AbstractFilter<Fields>>,Map<Fields,String>
+  where F is a type-variable:
+    F extends Enum<F> declared in method <F>where(SelectConditionStep<Record>,JdbcFilterService,List<AbstractFilter<F>>,Map<F,String>)
+/kestra/jdbc/src/main/java/io/kestra/jdbc/repository/AbstractJdbcTriggerRepository.java:279: warning: [unchecked] unchecked conversion
+                selectStep,
+                ^
+  required: SelectConditionStep<Record>
+  found:    SelectConditionStep
+/kestra/jdbc/src/main/java/io/kestra/jdbc/repository/AbstractJdbcLogRepository.java:328: warning: [rawtypes] found raw type: SelectConditionStep
+            SelectConditionStep selectStep = context.select(field).from(this.jdbcRepository.getTable()).where(this.defaultFilter(tenantId));
+            ^
+  missing type arguments for generic class SelectConditionStep<R>
+  where R is a type-variable:
+    R extends Record declared in interface SelectConditionStep
+/kestra/jdbc/src/main/java/io/kestra/jdbc/repository/AbstractJdbcLogRepository.java:330: warning: [unchecked] unchecked method invocation: method where in class AbstractJdbcRepository is applied to given types
+            var selectConditionStep = where(selectStep, filterService, filters, getFieldsMapping()).and(NORMAL_KIND_CONDITION);
+                                           ^
+  required: SelectConditionStep<Record>,JdbcFilterService,List<AbstractFilter<F>>,Map<F,String>
+  found:    SelectConditionStep,JdbcFilterService,List<AbstractFilter<Fields>>,Map<Fields,String>
+  where F is a type-variable:
+    F extends Enum<F> declared in method <F>where(SelectConditionStep<Record>,JdbcFilterService,List<AbstractFilter<F>>,Map<F,String>)
+/kestra/jdbc/src/main/java/io/kestra/jdbc/repository/AbstractJdbcLogRepository.java:330: warning: [unchecked] unchecked conversion
+            var selectConditionStep = where(selectStep, filterService, filters, getFieldsMapping()).and(NORMAL_KIND_CONDITION);
+                                            ^
+  required: SelectConditionStep<Record>
+  found:    SelectConditionStep
+34 warnings
+
+> Task :queue:compileJava
+> Task :queue-jdbc:compileJava
+> Task :jdbc-h2:compileJava
+/kestra/jdbc-h2/src/main/java/io/kestra/repository/h2/H2Repository.java:134: warning: [rawtypes] found raw type: ConditionContext
+        public boolean matches(ConditionContext context) {
+                               ^
+  missing type arguments for generic class ConditionContext<T>
+  where T is a type-variable:
+    T extends AnnotationMetadataProvider declared in interface ConditionContext
+/kestra/jdbc-h2/src/main/java/io/kestra/repository/h2/H2Repository.java:135: warning: [unchecked] unchecked call to <T>get(K,Class<T>) as a member of the raw type ValueResolver
+            boolean isRepository = ((Optional<String>) context.get("kestra.repository.type", String.class)).map(it -> "h2".equals(it) || "memory".equals(it)).orElse(false);
+                                                                  ^
+  where T,K are type-variables:
+    T extends Object declared in method <T>get(K,Class<T>)
+    K extends CharSequence declared in interface ValueResolver
+/kestra/jdbc-h2/src/main/java/io/kestra/repository/h2/H2Repository.java:135: warning: [unchecked] unchecked cast
+            boolean isRepository = ((Optional<String>) context.get("kestra.repository.type", String.class)).map(it -> "h2".equals(it) || "memory".equals(it)).orElse(false);
+                                                                  ^
+  required: Optional<String>
+  found:    Optional
+/kestra/jdbc-h2/src/main/java/io/kestra/repository/h2/H2Repository.java:136: warning: [unchecked] unchecked call to <T>get(K,Class<T>) as a member of the raw type ValueResolver
+            boolean isQueue = ((Optional<String>) context.get("kestra.queue.type", String.class)).map(it -> "h2".equals(it) || "memory".equals(it)).orElse(false);
+                                                             ^
+  where T,K are type-variables:
+    T extends Object declared in method <T>get(K,Class<T>)
+    K extends CharSequence declared in interface ValueResolver
+/kestra/jdbc-h2/src/main/java/io/kestra/repository/h2/H2Repository.java:136: warning: [unchecked] unchecked cast
+            boolean isQueue = ((Optional<String>) context.get("kestra.queue.type", String.class)).map(it -> "h2".equals(it) || "memory".equals(it)).orElse(false);
+                                                             ^
+  required: Optional<String>
+  found:    Optional
+5 warnings
+
+> Task :repository-memory:compileJava
+> Task :runner-memory:compileJava NO-SOURCE
+> Task :storage-local:compileJava
+> Task :tests:compileJava
+/kestra/tests/src/main/java/io/kestra/core/utils/TestsUtils.java:53: warning: [rawtypes] found raw type: QueueSubscriber
+    private static final ThreadLocal<List<QueueSubscriber>> subscribers = ThreadLocal.withInitial(ArrayList::new);
+                                          ^
+  missing type arguments for generic class QueueSubscriber<T>
+  where T is a type-variable:
+    T extends Event declared in interface QueueSubscriber
+/kestra/tests/src/main/java/io/kestra/core/utils/TestsUtils.java:60: warning: [rawtypes] found raw type: QueueSubscriber
+        subscribers.get().forEach(QueueSubscriber::close);
+                                  ^
+  missing type arguments for generic class QueueSubscriber<T>
+  where T is a type-variable:
+    T extends Event declared in interface QueueSubscriber
+/kestra/tests/src/main/java/io/kestra/core/utils/TestsUtils.java:149: warning: [deprecation] until(BooleanSupplier,Duration,Duration) in Await has been deprecated
+            Await.until(() ->
+                 ^
+/kestra/tests/src/main/java/io/kestra/core/runners/TestRunnerUtils.java:251: warning: [deprecation] <T>until(Supplier<T>,Duration,Duration) in Await has been deprecated
+            return Await.until(() ->
+                        ^
+  where T is a type-variable:
+    T extends Object declared in method <T>until(Supplier<T>,Duration,Duration)
+/kestra/tests/src/main/java/io/kestra/core/runners/TestRunnerUtils.java:292: warning: [deprecation] <T>until(Supplier<T>,Duration,Duration) in Await has been deprecated
+            return Await.until(() ->
+                        ^
+  where T is a type-variable:
+    T extends Object declared in method <T>until(Supplier<T>,Duration,Duration)
+/kestra/tests/src/main/java/io/kestra/core/runners/TestRunnerUtils.java:337: warning: [deprecation] until(BooleanSupplier,Duration,Duration) in Await has been deprecated
+            Await.until(() ->
+                 ^
+/kestra/tests/src/main/java/io/kestra/core/runners/TestRunnerUtils.java:394: warning: [deprecation] <T>until(Supplier<T>,Duration,Duration) in Await has been deprecated
+            return Await.until(() ->
+                        ^
+  where T is a type-variable:
+    T extends Object declared in method <T>until(Supplier<T>,Duration,Duration)
+7 warnings
+
+> Task :core:compileTestJava
+/kestra/core/src/test/java/io/kestra/plugin/core/flow/BadFlowableTest.java:41: warning: [deprecation] until(BooleanSupplier,Duration,Duration) in Await has been deprecated
+        Await.until(
+             ^
+/kestra/core/src/test/java/io/kestra/plugin/core/flow/FinallyTest.java:226: warning: [deprecation] until(BooleanSupplier,Duration,Duration) in Await has been deprecated
+        Await.until(
+             ^
+/kestra/core/src/test/java/io/kestra/plugin/core/flow/FinallyTest.java:276: warning: [deprecation] until(BooleanSupplier,Duration,Duration) in Await has been deprecated
+        Await.until(
+             ^
+/kestra/core/src/test/java/io/kestra/plugin/core/flow/RetryCaseTest.java:105: warning: [deprecation] until(Supplier<String>,BooleanSupplier,Duration,Duration) in Await has been deprecated
+        Await.until(
+             ^
+/kestra/core/src/test/java/io/kestra/plugin/core/execution/UnsetVariablesTest.java:27: warning: [unchecked] unchecked cast
+        assertThat(((Map<String, Object>) taskOutputService.getOutputs(execution.getTaskRunList().get(2)).get("values"))).containsEntry("message", "default");
+                                                                                                             ^
+  required: Map<String,Object>
+  found:    Object
+/kestra/core/src/test/java/io/kestra/plugin/core/execution/SetVariablesTest.java:27: warning: [unchecked] unchecked cast
+        assertThat(((Map<String, Object>) taskOutputService.getOutputs(execution.getTaskRunList().get(1)).get("values"))).containsEntry("message", "Hello Loïc");
+                                                                                                             ^
+  required: Map<String,Object>
+  found:    Object
+/kestra/core/src/test/java/io/kestra/core/serializers/FileSerdeTest.java:93: warning: [removal] readAll(Reader) in FileSerde has been deprecated and marked for removal
+        final List<Object> outputValues = FileSerde.readAll(Files.newBufferedReader(inputTempFilePath)).collectList().block();
+                                                   ^
+/kestra/core/src/test/java/io/kestra/core/serializers/FileSerdeTest.java:104: warning: [removal] <T>readAll(Reader,TypeReference<T>) in FileSerde has been deprecated and marked for removal
+        final List<SimpleEntry> outputValues = FileSerde.readAll(Files.newBufferedReader(inputTempFilePath), new TypeReference<SimpleEntry>() {
+                                                        ^
+  where T is a type-variable:
+    T extends Object declared in method <T>readAll(Reader,TypeReference<T>)
+/kestra/core/src/test/java/io/kestra/core/serializers/FileSerdeTest.java:117: warning: [removal] <T>readAll(Reader,TypeReference<T>) in FileSerde has been deprecated and marked for removal
+        final List<SimpleEntry> outputValues = FileSerde.readAll(Files.newBufferedReader(inputTempFilePath), new TypeReference<SimpleEntry>() {
+                                                        ^
+  where T is a type-variable:
+    T extends Object declared in method <T>readAll(Reader,TypeReference<T>)
+/kestra/core/src/test/java/io/kestra/core/serializers/FileSerdeTest.java:129: warning: [removal] <T>writeAll(Writer,Flux<T>) in FileSerde has been deprecated and marked for removal
+        final Long outputCount = FileSerde.writeAll(Files.newBufferedWriter(outputTempFilePath), Flux.empty()).block();
+                                          ^
+  where T is a type-variable:
+    T extends Object declared in method <T>writeAll(Writer,Flux<T>)
+/kestra/core/src/test/java/io/kestra/core/serializers/FileSerdeTest.java:138: warning: [removal] <T>writeAll(Writer,Flux<T>) in FileSerde has been deprecated and marked for removal
+        final Long outputCount = FileSerde.writeAll(Files.newBufferedWriter(outputTempFilePath), Flux.fromIterable(inputValues)).block();
+                                          ^
+  where T is a type-variable:
+    T extends Object declared in method <T>writeAll(Writer,Flux<T>)
+/kestra/core/src/test/java/io/kestra/core/serializers/FileSerdeTest.java:151: warning: [removal] <T>writeAll(Writer,Flux<T>) in FileSerde has been deprecated and marked for removal
+        final Long outputCount = FileSerde.writeAll(Files.newBufferedWriter(outputTempFilePath), Flux.fromIterable(inputValues)).block();
+                                          ^
+  where T is a type-variable:
+    T extends Object declared in method <T>writeAll(Writer,Flux<T>)
+/kestra/core/src/test/java/io/kestra/core/serializers/FileSerdeTest.java:169: warning: [removal] readAll(Reader) in FileSerde has been deprecated and marked for removal
+        final Flux<Object> inputFlux = FileSerde.readAll(Files.newBufferedReader(inputTempFilePath));
+                                                ^
+/kestra/core/src/test/java/io/kestra/core/serializers/FileSerdeTest.java:170: warning: [removal] <T>writeAll(Writer,Flux<T>) in FileSerde has been deprecated and marked for removal
+        final Long outputCount = FileSerde.writeAll(Files.newBufferedWriter(outputTempFilePath), inputFlux).block();
+                                          ^
+  where T is a type-variable:
+    T extends Object declared in method <T>writeAll(Writer,Flux<T>)
+/kestra/core/src/test/java/io/kestra/core/secret/SecretFunctionTest.java:45: warning: [rawtypes] found raw type: SecretService
+    private SecretService secretService;
+            ^
+  missing type arguments for generic class SecretService<META>
+  where META is a type-variable:
+    META extends Object declared in class SecretService
+/kestra/core/src/test/java/io/kestra/core/secret/SecretFunctionTest.java:126: warning: [rawtypes] found raw type: SecretService
+    public static class TestSecretService extends SecretService {
+                                                  ^
+  missing type arguments for generic class SecretService<META>
+  where META is a type-variable:
+    META extends Object declared in class SecretService
+/kestra/core/src/test/java/io/kestra/core/validations/FlowValidationTest.java:45: warning: [serial] serializable class TestJsonProcessingException has no definition of serialVersionUID
+    private static class TestJsonProcessingException extends JsonProcessingException {
+                   ^
+/kestra/core/src/test/java/io/kestra/core/repositories/AbstractFlowRepositoryTest.java:531: warning: [deprecation] until(BooleanSupplier,Duration,Duration) in Await has been deprecated
+        Await.until(
+             ^
+/kestra/core/src/test/java/io/kestra/core/repositories/AbstractFlowRepositoryTest.java:577: warning: [deprecation] until(BooleanSupplier,Duration,Duration) in Await has been deprecated
+        Await.until(
+             ^
+/kestra/core/src/test/java/io/kestra/core/repositories/AbstractFlowRepositoryTest.java:1129: warning: [removal] evaluate(ConditionContext,TriggerContext) in PollingTriggerInterface has been deprecated and marked for removal
+        public Optional<Execution> evaluate(ConditionContext conditionContext, TriggerContext context) throws InterruptedException {
+                                   ^
+/kestra/core/src/test/java/io/kestra/core/models/property/PropertyTest.java:167: warning: [removal] <T>writeAll(Writer,Flux<T>) in FileSerde has been deprecated and marked for removal
+        FileSerde.writeAll(Files.newBufferedWriter(messages), Flux.fromIterable(inputValues)).block();
+                 ^
+  where T is a type-variable:
+    T extends Object declared in method <T>writeAll(Writer,Flux<T>)
+/kestra/core/src/test/java/io/kestra/core/models/property/URIFetcherTest.java:69: warning: [try] auto-closeable resource ignored is never referenced in body of corresponding try statement
+            try (var ignored = URIFetcher.of(uri).fetch(runContext)) {
+                     ^
+/kestra/core/src/test/java/io/kestra/core/runners/RunContextTest.java:372: warning: [removal] evaluate(ConditionContext,TriggerContext) in PollingTriggerInterface has been deprecated and marked for removal
+        public Optional<Execution> evaluate(ConditionContext conditionContext, TriggerContext context) throws IllegalVariableEvaluationException {
+                                   ^
+/kestra/core/src/test/java/io/kestra/core/runners/ExecutionServiceTest.java:479: warning: [deprecation] until(BooleanSupplier,Duration,Duration) in Await has been deprecated
+        Await.until(() -> logRepository.findByExecutionId(execution.getTenantId(), execution.getId(), Level.TRACE).size() == 5, Duration.ofMillis(10), Duration.ofSeconds(5));
+             ^
+/kestra/core/src/test/java/io/kestra/core/runners/ExecutionServiceTest.java:491: warning: [deprecation] until(BooleanSupplier,Duration,Duration) in Await has been deprecated
+        Await.until(() -> logRepository.findByExecutionId(execution.getTenantId(), execution.getId(), Level.TRACE).size() == 5, Duration.ofMillis(10), Duration.ofSeconds(5));
+             ^
+/kestra/core/src/test/java/io/kestra/core/runners/IgnoreExecutionCaseTest.java:52: warning: [deprecation] <T>until(Supplier<T>,Duration,Duration) in Await has been deprecated
+        execution1 = Await.until(() -> executionRepository.findById(MAIN_TENANT, execution1Id).orElse(null), Duration.ofMillis(100), Duration.ofSeconds(1));
+                          ^
+  where T is a type-variable:
+    T extends Object declared in method <T>until(Supplier<T>,Duration,Duration)
+/kestra/core/src/test/java/io/kestra/core/runners/IgnoreExecutionCaseTest.java:67: warning: [deprecation] <T>until(Supplier<T>,Duration,Duration) in Await has been deprecated
+        execution1 = Await.until(() -> executionRepository.findById(MAIN_TENANT, execution1Id).orElse(null), Duration.ofMillis(100), Duration.ofSeconds(1));
+                          ^
+  where T is a type-variable:
+    T extends Object declared in method <T>until(Supplier<T>,Duration,Duration)
+/kestra/core/src/test/java/io/kestra/core/runners/IgnoreExecutionCaseTest.java:82: warning: [deprecation] <T>until(Supplier<T>,Duration,Duration) in Await has been deprecated
+        execution1 = Await.until(() -> executionRepository.findById(MAIN_TENANT, execution1Id).orElse(null), Duration.ofMillis(100), Duration.ofSeconds(1));
+                          ^
+  where T is a type-variable:
+    T extends Object declared in method <T>until(Supplier<T>,Duration,Duration)
+/kestra/core/src/test/java/io/kestra/core/runners/VariableRendererTest.java:119: warning: [unchecked] unchecked cast
+        final Map<String, Object> result_value3 = (Map<String, Object>) result.get("foo-3");
+                                                                                  ^
+  required: Map<String,Object>
+  found:    Object
+/kestra/core/src/test/java/io/kestra/core/runners/SecureVariableRendererFactoryTest.java:38: warning: [rawtypes] found raw type: SecretService
+    SecretService testSecretService() {
+    ^
+  missing type arguments for generic class SecretService<META>
+  where META is a type-variable:
+    META extends Object declared in class SecretService
+/kestra/core/src/test/java/io/kestra/core/runners/SecureVariableRendererFactoryTest.java:39: warning: [rawtypes] found raw type: SecretService
+        return new SecretService() {
+                   ^
+  missing type arguments for generic class SecretService<META>
+  where META is a type-variable:
+    META extends Object declared in class SecretService
+/kestra/core/src/test/java/io/kestra/core/runners/FlowInputOutputTest.java:80: warning: [rawtypes] found raw type: SecretService
+    SecretService testSecretService() {
+    ^
+  missing type arguments for generic class SecretService<META>
+  where META is a type-variable:
+    META extends Object declared in class SecretService
+/kestra/core/src/test/java/io/kestra/core/runners/FlowInputOutputTest.java:81: warning: [rawtypes] found raw type: SecretService
+        return new SecretService() {
+                   ^
+  missing type arguments for generic class SecretService<META>
+  where META is a type-variable:
+    META extends Object declared in class SecretService
+/kestra/core/src/test/java/io/kestra/core/runners/test/TriggerWithAlias.java:26: warning: [removal] evaluate(ConditionContext,TriggerContext) in PollingTriggerInterface has been deprecated and marked for removal
+    public Optional<Execution> evaluate(ConditionContext conditionContext, TriggerContext context) throws IllegalVariableEvaluationException {
+                               ^
+/kestra/core/src/test/java/io/kestra/core/runners/pebble/functions/HttpFunctionTest.java:82: warning: [unchecked] unchecked cast
+        Assertions.assertEquals(2, ((List<Map<String, Object>>) JacksonMapper.toMap(rendered).get("todos")).size());
+                                                                                                 ^
+  required: List<Map<String,Object>>
+  found:    Object
+/kestra/core/src/test/java/io/kestra/core/tasks/test/SleepTrigger.java:35: warning: [removal] evaluate(ConditionContext,TriggerContext) in PollingTriggerInterface has been deprecated and marked for removal
+    public Optional<Execution> evaluate(ConditionContext conditionContext, TriggerContext context) {
+                               ^
+/kestra/core/src/test/java/io/kestra/core/tasks/test/FailingPollingTrigger.java:22: warning: [removal] evaluate(ConditionContext,TriggerContext) in PollingTriggerInterface has been deprecated and marked for removal
+    public Optional<Execution> evaluate(ConditionContext conditionContext, TriggerContext context) throws IllegalVariableEvaluationException {
+                               ^
+/kestra/core/src/test/java/io/kestra/core/services/PluginDefaultServiceTest.java:395: warning: [removal] evaluate(ConditionContext,TriggerContext) in PollingTriggerInterface has been deprecated and marked for removal
+        public Optional<Execution> evaluate(ConditionContext conditionContext, TriggerContext context) throws Exception {
+                                   ^
+/kestra/core/src/test/java/io/kestra/core/plugins/AdditionalPluginTest.java:50: warning: [unchecked] unchecked cast
+        var definitions = (Map<String, Map<String, Object>>) generate.get("$defs");
+                                                                         ^
+  required: Map<String,Map<String,Object>>
+  found:    Object
+/kestra/core/src/test/java/io/kestra/core/plugins/PluginCatalogServiceTest.java:51: warning: [unchecked] unchecked method invocation: method exchange in interface BlockingHttpClient is applied to given types
+        when(blockingClient.exchange(any(), any(Argument.class)))
+                                    ^
+  required: HttpRequest<I>,Argument<O>
+  found:    HttpRequest<Object>,Argument
+  where I,O are type-variables:
+    I extends Object declared in method <I,O>exchange(HttpRequest<I>,Argument<O>)
+    O extends Object declared in method <I,O>exchange(HttpRequest<I>,Argument<O>)
+/kestra/core/src/test/java/io/kestra/core/plugins/PluginCatalogServiceTest.java:51: warning: [unchecked] unchecked conversion
+        when(blockingClient.exchange(any(), any(Argument.class)))
+                                               ^
+  required: Argument<O>
+  found:    Argument
+  where O,I are type-variables:
+    O extends Object declared in method <I,O>exchange(HttpRequest<I>,Argument<O>)
+    I extends Object declared in method <I,O>exchange(HttpRequest<I>,Argument<O>)
+/kestra/core/src/test/java/io/kestra/core/plugins/PluginCatalogServiceTest.java:71: warning: [unchecked] unchecked method invocation: method exchange in interface BlockingHttpClient is applied to given types
+        when(blockingClient.exchange(any(), any(Argument.class)))
+                                    ^
+  required: HttpRequest<I>,Argument<O>
+  found:    HttpRequest<Object>,Argument
+  where I,O are type-variables:
+    I extends Object declared in method <I,O>exchange(HttpRequest<I>,Argument<O>)
+    O extends Object declared in method <I,O>exchange(HttpRequest<I>,Argument<O>)
+/kestra/core/src/test/java/io/kestra/core/plugins/PluginCatalogServiceTest.java:71: warning: [unchecked] unchecked conversion
+        when(blockingClient.exchange(any(), any(Argument.class)))
+                                               ^
+  required: Argument<O>
+  found:    Argument
+  where O,I are type-variables:
+    O extends Object declared in method <I,O>exchange(HttpRequest<I>,Argument<O>)
+    I extends Object declared in method <I,O>exchange(HttpRequest<I>,Argument<O>)
+/kestra/core/src/test/java/io/kestra/core/plugins/PluginCatalogServiceTest.java:91: warning: [unchecked] unchecked method invocation: method exchange in interface BlockingHttpClient is applied to given types
+        when(blockingClient.exchange(any(), any(Argument.class)))
+                                    ^
+  required: HttpRequest<I>,Argument<O>
+  found:    HttpRequest<Object>,Argument
+  where I,O are type-variables:
+    I extends Object declared in method <I,O>exchange(HttpRequest<I>,Argument<O>)
+    O extends Object declared in method <I,O>exchange(HttpRequest<I>,Argument<O>)
+/kestra/core/src/test/java/io/kestra/core/plugins/PluginCatalogServiceTest.java:91: warning: [unchecked] unchecked conversion
+        when(blockingClient.exchange(any(), any(Argument.class)))
+                                               ^
+  required: Argument<O>
+  found:    Argument
+  where O,I are type-variables:
+    O extends Object declared in method <I,O>exchange(HttpRequest<I>,Argument<O>)
+    I extends Object declared in method <I,O>exchange(HttpRequest<I>,Argument<O>)
+/kestra/core/src/test/java/io/kestra/core/plugins/PluginCatalogServiceTest.java:109: warning: [unchecked] unchecked method invocation: method exchange in interface BlockingHttpClient is applied to given types
+        when(blockingClient.exchange(any(), any(Argument.class)))
+                                    ^
+  required: HttpRequest<I>,Argument<O>
+  found:    HttpRequest<Object>,Argument
+  where I,O are type-variables:
+    I extends Object declared in method <I,O>exchange(HttpRequest<I>,Argument<O>)
+    O extends Object declared in method <I,O>exchange(HttpRequest<I>,Argument<O>)
+/kestra/core/src/test/java/io/kestra/core/plugins/PluginCatalogServiceTest.java:109: warning: [unchecked] unchecked conversion
+        when(blockingClient.exchange(any(), any(Argument.class)))
+                                               ^
+  required: Argument<O>
+  found:    Argument
+  where O,I are type-variables:
+    O extends Object declared in method <I,O>exchange(HttpRequest<I>,Argument<O>)
+    I extends Object declared in method <I,O>exchange(HttpRequest<I>,Argument<O>)
+/kestra/core/src/test/java/io/kestra/core/plugins/PluginCatalogServiceTest.java:126: warning: [unchecked] unchecked method invocation: method exchange in interface BlockingHttpClient is applied to given types
+        when(blockingClient.exchange(any(), any(Argument.class)))
+                                    ^
+  required: HttpRequest<I>,Argument<O>
+  found:    HttpRequest<Object>,Argument
+  where I,O are type-variables:
+    I extends Object declared in method <I,O>exchange(HttpRequest<I>,Argument<O>)
+    O extends Object declared in method <I,O>exchange(HttpRequest<I>,Argument<O>)
+/kestra/core/src/test/java/io/kestra/core/plugins/PluginCatalogServiceTest.java:126: warning: [unchecked] unchecked conversion
+        when(blockingClient.exchange(any(), any(Argument.class)))
+                                               ^
+  required: Argument<O>
+  found:    Argument
+  where O,I are type-variables:
+    O extends Object declared in method <I,O>exchange(HttpRequest<I>,Argument<O>)
+    I extends Object declared in method <I,O>exchange(HttpRequest<I>,Argument<O>)
+/kestra/core/src/test/java/io/kestra/core/plugins/PluginCatalogServiceTest.java:147: warning: [unchecked] unchecked method invocation: method exchange in interface BlockingHttpClient is applied to given types
+        when(blockingClient.exchange(any(), any(Argument.class)))
+                                    ^
+  required: HttpRequest<I>,Argument<O>
+  found:    HttpRequest<Object>,Argument
+  where I,O are type-variables:
+    I extends Object declared in method <I,O>exchange(HttpRequest<I>,Argument<O>)
+    O extends Object declared in method <I,O>exchange(HttpRequest<I>,Argument<O>)
+/kestra/core/src/test/java/io/kestra/core/plugins/PluginCatalogServiceTest.java:147: warning: [unchecked] unchecked conversion
+        when(blockingClient.exchange(any(), any(Argument.class)))
+                                               ^
+  required: Argument<O>
+  found:    Argument
+  where O,I are type-variables:
+    O extends Object declared in method <I,O>exchange(HttpRequest<I>,Argument<O>)
+    I extends Object declared in method <I,O>exchange(HttpRequest<I>,Argument<O>)
+/kestra/core/src/test/java/io/kestra/core/plugins/PluginCatalogServiceTest.java:167: warning: [unchecked] unchecked method invocation: method exchange in interface BlockingHttpClient is applied to given types
+        when(blockingClient.exchange(any(), any(Argument.class)))
+                                    ^
+  required: HttpRequest<I>,Argument<O>
+  found:    HttpRequest<Object>,Argument
+  where I,O are type-variables:
+    I extends Object declared in method <I,O>exchange(HttpRequest<I>,Argument<O>)
+    O extends Object declared in method <I,O>exchange(HttpRequest<I>,Argument<O>)
+/kestra/core/src/test/java/io/kestra/core/plugins/PluginCatalogServiceTest.java:167: warning: [unchecked] unchecked conversion
+        when(blockingClient.exchange(any(), any(Argument.class)))
+                                               ^
+  required: Argument<O>
+  found:    Argument
+  where O,I are type-variables:
+    O extends Object declared in method <I,O>exchange(HttpRequest<I>,Argument<O>)
+    I extends Object declared in method <I,O>exchange(HttpRequest<I>,Argument<O>)
+53 warnings
+
+> Task :core:processTestResources
+> Task :core:testClasses
+> Task :executor:processResources NO-SOURCE
+> Task :executor:classes
+> Task :executor:jar
+> Task :indexer:processResources NO-SOURCE
+> Task :indexer:classes
+> Task :indexer:jar
+> Task :jdbc:processResources NO-SOURCE
+> Task :jdbc:classes
+> Task :jdbc:jar
+> Task :jdbc-h2:processResources
+> Task :jdbc-h2:classes
+> Task :jdbc-h2:jar
+> Task :queue:processResources NO-SOURCE
+> Task :queue:classes
+> Task :queue:jar
+> Task :queue-jdbc:processResources NO-SOURCE
+> Task :queue-jdbc:classes
+> Task :queue-jdbc:jar
+> Task :repository-memory:processResources NO-SOURCE
+> Task :repository-memory:classes
+> Task :repository-memory:jar
+> Task :runner-memory:processResources NO-SOURCE
+> Task :runner-memory:classes UP-TO-DATE
+> Task :runner-memory:jar
+> Task :scheduler:processResources NO-SOURCE
+> Task :scheduler:classes
+> Task :scheduler:jar
+> Task :storage-local:processResources NO-SOURCE
+> Task :storage-local:classes
+> Task :storage-local:jar
+> Task :tests:processResources NO-SOURCE
+> Task :tests:classes
+> Task :tests:jar
+> Task :worker:processResources NO-SOURCE
+> Task :worker:classes
+> Task :worker:jar
+> Task :worker-controller:processProtoResources
+> Task :worker-controller:processResources
+> Task :worker-controller:classes
+> Task :worker-controller:jar
+
+> Task :core:test
+[TASK START] :core:test
+
+Picked up _JAVA_OPTIONS: -Dfile.encoding=UTF-8 -Djava.net.preferIPv6Addresses=false
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.aspectj.weaver.loadtime.ClassLoaderWeavingAdaptor (file:/workspace/.gradle/caches/modules-2/files-2.1/org.aspectj/aspectjweaver/1.9.25.1/a713c790da4d794c7dfb542b550d4e44898d5e23/aspectjweaver-1.9.25.1.jar)
+WARNING: Please consider reporting this to the maintainers of class org.aspectj.weaver.loadtime.ClassLoaderWeavingAdaptor
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+
+  23:36:28.163 [34mINFO [0;39m [35mTest worker [0;39m [36mi.k.core.migration.MigrationRunner[0;39m Applying migration [0-init]: OSS H2 init: create full schema from scratch
+  23:36:42.527 [34mINFO [0;39m [35mTest worker [0;39m [36mi.k.core.migration.MigrationRunner[0;39m Migration [0-init] applied successfully in 14099ms
+  23:36:42.995 [34mINFO [0;39m [35mTest worker [0;39m [36mi.k.core.migration.MigrationRunner[0;39m Applying migration [0-init-queue]: H2 queue init: create queues table
+  23:36:42.215 [34mINFO [0;39m [35mTest worker [0;39m [36mi.k.core.migration.MigrationRunner[0;39m Migration [0-init-queue] applied successfully in 201ms
+  23:36:42.660 [34mINFO [0;39m [35mTest worker [0;39m [36mi.k.core.migration.MigrationRunner[0;39m Applying migration [2.0]: OSS H2 upgrade: apply Kestra 2.0 schema changes on Flyway-managed databases
+  23:36:44.734 [34mINFO [0;39m [35mTest worker [0;39m [36mi.k.core.migration.MigrationRunner[0;39m Migration [2.0] applied successfully in 1904ms
+  23:36:44.798 [34mINFO [0;39m [35mTest worker [0;39m [36mi.k.core.migration.MigrationRunner[0;39m Applying migration [2.0-mcp]: OSS H2 MCP: create mcp and mcp_session tables
+  23:36:45.618 [34mINFO [0;39m [35mTest worker [0;39m [36mi.k.core.migration.MigrationRunner[0;39m Migration [2.0-mcp] applied successfully in 196ms
+  23:36:45.736 [34mINFO [0;39m [35mTest worker [0;39m [36mi.k.core.migration.MigrationRunner[0;39m Applying migration [2.0-queue]: H2 queue upgrade: recreate queues table with Queue 2.0 schema on Flyway-managed databases
+  23:36:45.309 [34mINFO [0;39m [35mTest worker [0;39m [36mi.k.core.migration.MigrationRunner[0;39m Migration [2.0-queue] applied successfully in 102ms
+  23:36:45.236 [34mINFO [0;39m [35mTest worker [0;39m [36mi.k.core.migration.MigrationRunner[0;39m Applying migration [2.0-triggers]: Migrate V1 trigger rows to TriggerState
+  23:37:03.750 [34mINFO [0;39m [35mTest worker [0;39m [36mi.k.j.migration.V2_0TriggerMigration[0;39m Trigger migration complete: 0 row(s) migrated, 0 already in V2 format.
+  23:37:03.094 [34mINFO [0;39m [35mTest worker [0;39m [36mi.k.core.migration.MigrationRunner[0;39m Migration [2.0-triggers] applied successfully in 18597ms
+  23:37:03.681 [34mINFO [0;39m [35mTest worker [0;39m [36mi.k.core.migration.MigrationRunner[0;39m Applying migration [2.0.1-queue-index-and-type]: H2 queue upgrade: update queue indices and change type to be a string
+  23:37:04.108 [34mINFO [0;39m [35mTest worker [0;39m [36mi.k.core.migration.MigrationRunner[0;39m Migration [2.0.1-queue-index-and-type] applied successfully in 102ms
+
+io.kestra.core.runners.RunContextLoggerTest
+
+  Test emitLogs_sendsToBothQueues() FAILED (8.1s)
+
+  java.lang.AssertionError: 
+  Expecting actual:
+    []
+  to contain exactly in any order:
+    [LogEntry(tenantId=main, namespace=io.kestra.core.runners.runcontextloggertest, flowId=emitlogs_sendstobothqueues, taskId=null, executionId=2DkqbNAyiaimOpSeXm1y2g, taskRunId=null, attemptNumber=null, triggerId=null, timestamp=2026-12-11T23:37:44.509204087Z, level=INFO, thread=Test worker, message=first, executionKind=null),
+      LogEntry(tenantId=main, namespace=io.kestra.core.runners.runcontextloggertest, flowId=emitlogs_sendstobothqueues, taskId=null, executionId=2DkqbNAyiaimOpSeXm1y2g, taskRunId=null, attemptNumber=null, triggerId=null, timestamp=2026-12-11T23:37:44.509247375Z, level=WARN, thread=Test worker, message=second, executionKind=null)]
+  but could not find the following elements:
+    [LogEntry(tenantId=main, namespace=io.kestra.core.runners.runcontextloggertest, flowId=emitlogs_sendstobothqueues, taskId=null, executionId=2DkqbNAyiaimOpSeXm1y2g, taskRunId=null, attemptNumber=null, triggerId=null, timestamp=2026-12-11T23:37:44.509204087Z, level=INFO, thread=Test worker, message=first, executionKind=null),
+      LogEntry(tenantId=main, namespace=io.kestra.core.runners.runcontextloggertest, flowId=emitlogs_sendstobothqueues, taskId=null, executionId=2DkqbNAyiaimOpSeXm1y2g, taskRunId=null, attemptNumber=null, triggerId=null, timestamp=2026-12-11T23:37:44.509247375Z, level=WARN, thread=Test worker, message=second, executionKind=null)]
+      at io.kestra.core.runners.RunContextLoggerTest.emitLogs_sendsToBothQueues(RunContextLoggerTest.java:212)
+      at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+      at io.micronaut.test.extensions.junit5.MicronautJunit5Extension$2.proceed(MicronautJunit5Extension.java:154)
+      at io.micronaut.test.extensions.AbstractMicronautExtension.interceptEach(AbstractMicronautExtension.java:171)
+      at io.micronaut.test.extensions.AbstractMicronautExtension$3.proceed(AbstractMicronautExtension.java:183)
+      at io.micronaut.test.context.TestMethodInterceptor.interceptTest(TestMethodInterceptor.java:46)
+      at io.micronaut.transaction.test.DefaultTestTransactionExecutionListener.lambda$interceptTest$0(DefaultTestTransactionExecutionListener.java:93)
+      at io.micronaut.transaction.support.AbstractPropagatedStatusTransactionOperations.lambda$execute$2(AbstractPropagatedStatusTransactionOperations.java:68)
+      at io.micronaut.transaction.TransactionCallback.apply(TransactionCallback.java:37)
+      at io.micronaut.transaction.support.AbstractTransactionOperations.executeTransactional(AbstractTransactionOperations.java:339)
+      at io.micronaut.transaction.support.AbstractTransactionOperations.executeWithNewTransaction(AbstractTransactionOperations.java:321)
+      at io.micronaut.transaction.support.AbstractTransactionOperations.executeNew(AbstractTransactionOperations.java:235)
+      at io.micronaut.transaction.support.AbstractTransactionOperations.doExecute(AbstractTransactionOperations.java:137)
+      at io.micronaut.transaction.support.AbstractTransactionOperations.lambda$doExecute$0(AbstractTransactionOperations.java:122)
+      at io.micronaut.data.connection.support.AbstractConnectionOperations.executeWithNewConnection(AbstractConnectionOperations.java:174)
+      at io.micronaut.data.connection.support.AbstractConnectionOperations.execute(AbstractConnectionOperations.java:114)
+      at io.micronaut.transaction.support.AbstractTransactionOperations.doExecute(AbstractTransactionOperations.java:120)
+      at io.micronaut.transaction.support.AbstractPropagatedStatusTransactionOperations.execute(AbstractPropagatedStatusTransactionOperations.java:65)
+      at io.micronaut.transaction.test.DefaultTestTransactionExecutionListener.interceptTest(DefaultTestTransactionExecutionListener.java:91)
+      at io.micronaut.test.extensions.AbstractMicronautExtension.interceptEach(AbstractMicronautExtension.java:175)
+      at io.micronaut.test.extensions.AbstractMicronautExtension.interceptTest(AbstractMicronautExtension.java:128)
+      at io.micronaut.test.extensions.junit5.MicronautJunit5Extension.interceptTestMethod(MicronautJunit5Extension.java:141)
+      at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+      at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+  Test logs() PASSED
+  Test emptyLogMessage() PASSED
+  Test resetMDCClearsThePerRunAdapter() PASSED
+  Test emitLog_sendsToBothQueues() PASSED
+  Test secrets() PASSED
+  Test transformPreservesMDC() PASSED
+
+io.kestra.core.utils.LogsTest
+
+  Test flowEventCarriesMDC() PASSED
+  Test nullTenantIdDoesNotThrowNorLeakNullMDC() PASSED
+  Test logFlow() PASSED
+  Test emittedEventsCarryMDC_andMDCGetsCleared() PASSED
+  Test logTaskRun() PASSED
+  Test mdcScopePreservesUnrelatedKeys() PASSED
+  Test logTrigger() PASSED
+  Test logExecution() PASSED
+
+FAILURE: Executed 15 tests in 6m 12s (1 failed)
+
+
+15 tests completed, 1 failed
+
+> Task :core:test FAILED
+> Task :core:jacocoTestReport
+
+[Incubating] Problems report is available at: file:///kestra/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':core:test'.
+> java.nio.file.NoSuchFileException: /kestra/core/build/test-results/test/binary/in-progress-results-generic4742533342198474730.bin
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Get more help at https://help.gradle.org.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.4.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 34m 9s
+44 actionable tasks: 44 executed
+The build is running offline. A build scan will not be published at this time, but it can be published if you run the 'buildScanPublishPrevious' task in the next build.
+core/build/test-results/test/TEST-io.kestra.core.utils.LogsTest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.kestra.core.utils.LogsTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-11T23:26:15.393Z" hostname="befc6f82e186" time="31.704">
+  <properties/>
+  <testcase name="flowEventCarriesMDC()" classname="io.kestra.core.utils.LogsTest" time="23.11">
+    <system-out><![CDATA[23:26:34.639 ?[34mINFO ?[0;39m ?[35mTest worker ?[0;39m ?[36mio.kestra.core.utils.LogsTest?[0;39m [tenant: tenant] [namespace: namespace] [flow: flow] flow-start
+]]></system-out>
+  </testcase>
+  <testcase name="nullTenantIdDoesNotThrowNorLeakNullMDC()" classname="io.kestra.core.utils.LogsTest" time="0.207">
+    <system-out><![CDATA[23:26:44.202 ?[34mINFO ?[0;39m ?[35mTest worker ?[0;39m ?[36mworker.null.namespace.flow.task?[0;39m [tenant: null] [namespace: namespace] [flow: flow] [task: task] [execution: execution] [taskrun: taskRun] null-tenant
+]]></system-out>
+  </testcase>
+  <testcase name="logFlow()" classname="io.kestra.core.utils.LogsTest" time="0.491">
+    <system-out><![CDATA[23:26:44.620 ?[34mINFO ?[0;39m ?[35mTest worker ?[0;39m ?[36mio.kestra.core.utils.LogsTest?[0;39m [tenant: tenant] [namespace: namespace] [flow: flow] Some log
+23:26:44.659 ?[34mINFO ?[0;39m ?[35mTest worker ?[0;39m ?[36mio.kestra.core.utils.LogsTest?[0;39m [tenant: tenant] [namespace: namespace] [flow: flow] Some log with an attribute
+]]></system-out>
+    <system-err><![CDATA[23:26:44.612 ?[1;31mERROR?[0;39m ?[35mTest worker ?[0;39m ?[36mio.kestra.core.utils.LogsTest?[0;39m [tenant: tenant] [namespace: namespace] [flow: flow] Some log with an attribute and an error
+java.lang.RuntimeException: Test Exception
+	at io.kestra.core.utils.LogsTest.logFlow(LogsTest.java:51)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:786)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:514)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:161)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:152)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:91)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:112)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:94)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:87)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$4(TestMethodTestDescriptor.java:221)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:217)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:159)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:157)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:161)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:161)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:230)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:204)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:172)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:101)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:64)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:150)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:63)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:109)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:91)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$1(InterceptingLauncher.java:39)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:38)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestDefinitionProcessor$CollectThenExecuteTestDefinitionConsumer.processAllTestDefinitions(JUnitPlatformTestDefinitionProcessor.java:179)
+	at org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestDefinitionProcessor$CollectThenExecuteTestDefinitionConsumer.access$000(JUnitPlatformTestDefinitionProcessor.java:122)
+	at org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestDefinitionProcessor.stop(JUnitPlatformTestDefinitionProcessor.java:116)
+	at org.gradle.api.internal.tasks.testing.SuiteTestDefinitionProcessor.stop(SuiteTestDefinitionProcessor.java:63)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.gradle.internal.dispatch.MethodInvocation.invokeOn(MethodInvocation.java:77)
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:28)
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:19)
+	at org.gradle.internal.dispatch.ContextClassLoaderDispatch.dispatch(ContextClassLoaderDispatch.java:33)
+	at org.gradle.internal.dispatch.ProxyDispatchAdapter$DispatchingInvocationHandler.invoke(ProxyDispatchAdapter.java:88)
+	at jdk.proxy2/jdk.proxy2.$Proxy6.stop(Unknown Source)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker$3.run(TestWorker.java:195)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.executeAndMaintainThreadName(TestWorker.java:126)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.execute(TestWorker.java:103)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.execute(TestWorker.java:63)
+	at org.gradle.process.internal.worker.child.ActionExecutionWorker.execute(ActionExecutionWorker.java:56)
+	at org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:122)
+	at org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:72)
+	at worker.org.gradle.process.internal.worker.GradleWorkerMain.run(GradleWorkerMain.java:69)
+	at worker.org.gradle.process.internal.worker.GradleWorkerMain.main(GradleWorkerMain.java:74)
+]]></system-err>
+  </testcase>
+  <testcase name="emittedEventsCarryMDC_andMDCGetsCleared()" classname="io.kestra.core.utils.LogsTest" time="1.311">
+    <system-out><![CDATA[23:26:46.872 ?[34mINFO ?[0;39m ?[35mTest worker ?[0;39m ?[36mexecutor.tenant.namespace.flow?[0;39m [tenant: tenant] [namespace: namespace] [flow: flow] [execution: execution] exec
+23:26:46.343 ?[34mINFO ?[0;39m ?[35mTest worker ?[0;39m ?[36ms.tenant.namespace.flow.trigger?[0;39m [tenant: tenant] [namespace: namespace] [flow: flow] [trigger: trigger] trig
+23:26:46.253 ?[34mINFO ?[0;39m ?[35mTest worker ?[0;39m ?[36mworker.tenant.namespace.flow.task?[0;39m [tenant: tenant] [namespace: namespace] [flow: flow] [task: task] [execution: execution] [taskrun: taskRun] task
+]]></system-out>
+  </testcase>
+  <testcase name="logTaskRun()" classname="io.kestra.core.utils.LogsTest" time="0.007">
+    <system-out><![CDATA[23:26:46.681 ?[34mINFO ?[0;39m ?[35mTest worker ?[0;39m ?[36mworker.tenant.namespace.flow.task?[0;39m [tenant: tenant] [namespace: namespace] [flow: flow] [task: task] [execution: execution] [taskrun: taskRun] Some log
+23:26:46.586 ?[34mINFO ?[0;39m ?[35mTest worker ?[0;39m ?[36mworker.tenant.namespace.flow.task?[0;39m [tenant: tenant] [namespace: namespace] [flow: flow] [task: task] [execution: execution] [taskrun: taskRun] Some log with an attribute
+23:26:46.632 ?[34mINFO ?[0;39m ?[35mTest worker ?[0;39m ?[36mworker.null.namespace.flow.task?[0;39m [tenant: null] [namespace: namespace] [flow: flow] [task: task] [execution: execution] [taskrun: taskRun] [value: value] Some log
+23:26:46.406 ?[34mINFO ?[0;39m ?[35mTest worker ?[0;39m ?[36mworker.null.namespace.flow.task?[0;39m [tenant: null] [namespace: namespace] [flow: flow] [task: task] [execution: execution] [taskrun: taskRun] [value: value] Some log with an attribute
+]]></system-out>
+  </testcase>
+  <testcase name="mdcScopePreservesUnrelatedKeys()" classname="io.kestra.core.utils.LogsTest" time="0.005">
+    <system-out><![CDATA[23:26:46.588 ?[34mINFO ?[0;39m ?[35mTest worker ?[0;39m ?[36mexecutor.tenant.namespace.flow?[0;39m [tenant: tenant] [namespace: namespace] [flow: flow] [execution: execution] exec
+]]></system-out>
+  </testcase>
+  <testcase name="logTrigger()" classname="io.kestra.core.utils.LogsTest" time="0.006">
+    <system-out><![CDATA[23:26:46.268 ?[34mINFO ?[0;39m ?[35mTest worker ?[0;39m ?[36ms.tenant.namespace.flow.trigger?[0;39m [tenant: tenant] [namespace: namespace] [flow: flow] [trigger: trigger] Some log
+23:26:46.400 ?[34mINFO ?[0;39m ?[35mTest worker ?[0;39m ?[36ms.tenant.namespace.flow.trigger?[0;39m [tenant: tenant] [namespace: namespace] [flow: flow] [trigger: trigger] Some log with an attribute
+23:26:46.190 ?[34mINFO ?[0;39m ?[35mTest worker ?[0;39m ?[36ms.tenant.namespace.flow.trigger?[0;39m [tenant: tenant] [namespace: namespace] [flow: flow] [trigger: trigger] Some log
+]]></system-out>
+  </testcase>
+  <testcase name="logExecution()" classname="io.kestra.core.utils.LogsTest" time="0.101">
+    <system-out><![CDATA[23:26:46.785 ?[34mINFO ?[0;39m ?[35mTest worker ?[0;39m ?[36mexecutor.tenant.namespace.flow?[0;39m [tenant: tenant] [namespace: namespace] [flow: flow] [execution: execution] Some log
+23:26:47.052 ?[34mINFO ?[0;39m ?[35mTest worker ?[0;39m ?[36mexecutor.tenant.namespace.flow?[0;39m [tenant: tenant] [namespace: namespace] [flow: flow] [execution: execution] Some log with an attribute
+23:26:47.937 ?[34mINFO ?[0;39m ?[35mTest worker ?[0;39m ?[36mexecutor.tenant.namespace.flow?[0;39m [tenant: tenant] [namespace: namespace] [flow: flow] [execution: execution] Some log
+]]></system-out>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
+Updated 2 paths from 29da3412e
+SWE-rebench parser: parse_java_mvn
+SWE-rebench results:
+FAILED

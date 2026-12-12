@@ -1,0 +1,2 @@
+2026-12-12T08:48:46.857542+00:00
+/home/rabuma/.local/bin/harbor run -d ibragim-badertdinov/swe-rebench-07-2026 -a harbor_adapter.routed_pi:RoutedPi -m nvidia/copperline-router -k 1 -n 1 -o /home/rabuma/Projects/pi-model-router/jobs --job-name heldout-D-fallow-rs__fallow-821 -y --max-retries 1 --retry-include NetworkConnectionError --agent-setup-timeout-multiplier 5 --environment-build-timeout-multiplier 2 -i *fallow-rs__fallow-821 --ak version=1.8.0 --ae COPPERLINE_ENGINE=rules --ae COPPERLINE_CONFIG=D

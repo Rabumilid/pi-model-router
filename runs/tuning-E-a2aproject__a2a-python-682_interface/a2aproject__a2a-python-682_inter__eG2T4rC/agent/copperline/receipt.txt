@@ -1,0 +1,11 @@
+Copperline router receipt - a2aproject__a2a-python-682_inter
+  routing on | engine llm | policy v2.2.0
+  47 model calls (8 failed), 0 sub-tasks, 37 decision-model calls, 37 provider attempts (200: 34, 503: 3), 2 model switches, 1 effort changes
+  model mix:
+    nvidia/nvidia/nemotron-3-ultra-550b-a55b   36 calls  $0.0000
+    google/gemini-4-hydrogen             11 calls  $0.1090
+  reference cost (ESTIMATE at reference prices; actual spend on free tiers is $0): $0.1090  (cached input $0.0013, uncached input $0.0981, output $0.0096, decision engine $0.0000)
+  cache hit rate: 68.9%
+  pinned to google/gemini-4-hydrogen: ~$0.1243  [ESTIMATE - the same calls and token counts repriced on the pinned model with its cache warm between calls; a pinned run would have taken a different path.]
+  router decision time: 356967 ms | task wall clock 1898 s
+  turn routing off: /route off

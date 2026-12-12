@@ -1,0 +1,4 @@
+{"ts":"2026-12-11T16:50:41.198Z","type":"plugin_loaded","plugin":"copperline-router","plugin_version":"2.1.0","engine_requested":"rules","pi_version":"1.8.0","node":"v24.24.0","policy_version":"2.2.0","policy_sha256_16":"750834a4b09d3209","policy_path":"/opt/copperline-router/policy/routing-policy.yaml","engine":"rules","routing":"off","selected_model":"nvidia/nvidia/nemotron-3-ultra-550b-a55b","config":null,"task_id":null,"harbor":null,"session_reason":"startup","cwd":"/tmp/tmp.0Eu0GYjqxR"}
+{"ts":"2026-12-11T16:50:43.613Z","type":"model_select","to":"google/gemini-4-hydrogen","from":"nvidia/nvidia/nemotron-3-ultra-550b-a55b","source":"set"}
+{"ts":"2026-12-11T16:50:43.775Z","type":"signature_patch","turns":1,"signature":"skip_thought_signature_validator"}
+{"ts":"2026-12-11T16:50:45.965Z","type":"signature_patch","turns":1,"signature":"skip_thought_signature_validator"}

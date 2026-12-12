@@ -22,9 +22,16 @@
 #  change over past decision logs (REPLAY.md) before it goes live.
 # ============================================================================
 
-version: "2.2.0"
-effective_date: "2026-12-10"
+version: "2.4.1"
+effective_date: "2026-12-12"
 # Change log (newest first; the reasons are in POLICY.md):
+#  2.4.1 (2026-12-12): both tiers now share one NVIDIA account, so a 429 says nothing about the
+#        tier: it is retried on the same model ("429": 20) and NVIDIA's per-minute 429 text no
+#        longer marks a tier unavailable for the rest of the task (FAILURES.md F-07).
+#  2.4.0 (2026-12-12): strong tier and pinned model = Kimi K3.1 Pro on NVIDIA's free API
+#        (was Gemini 4 Hydrogen). Hydrogen's free tier allows 20 requests a day and one
+#        held-out task needs 75-210 calls, so A could not finish a single task (FAILURES.md F-06).
+#        Kimi takes no effort parameter in Pi's catalog: effort_has_effect: false on strong too.
 #  2.2.0 (2026-12-10): the cheap tier's model takes no reasoning-effort parameter, so the router
 #        no longer steps effort up or down on it (effort_has_effect: false): a step-up on cheap
 #        moves straight to strong, and records show cheap at its default effort.
@@ -42,9 +49,10 @@ effective_date: "2026-12-10"
 #    cheap:  NVIDIA Nemotron 3 Ultra on NVIDIA's own API (build.nvidia.com,
 #            free under the NVIDIA Developer Program; actual spend $0, rate limits
 #            set by NVIDIA; reference price [TODO-ME]).
-#    strong: Google Gemini 4 Hydrogen on the Gemini API (free tier; actual spend $0;
-#            reference price $1.50 in / $7.50 out per million tokens, cached input
-#            $0.075, "Gemini pricing", checked 2026-12-10).
+#    strong: Moonshot Kimi K3.1 Pro on NVIDIA's API (free; actual spend $0;
+#            reference price = Moonshot's list price $2.00 in / $10.00 out per million
+#            tokens, cached input $0.20, read 2026-12-12). Until 2.3.0 this was
+#            Gemini 4 Hydrogen (free tier capped at 20 requests a day).
 #    Reports show reference spend at these prices, labelled an estimate.
 # ---------------------------------------------------------------------------
 tiers:
@@ -56,15 +64,17 @@ tiers:
     # effort steps on this tier and moves the model instead.
     effort_has_effect: false
   strong:
-    model: google/gemini-4-hydrogen
+    model: nvidia/moonshotai/kimi-k3.1-pro
     default_effort: medium
+    # Pi 1.8.0's catalog lists Kimi K3.1 Pro with supportsReasoningEffort: false.
+    effort_has_effect: false
 
 # Efforts the router is allowed to choose.
 allowed_efforts: [low, medium, high]
 
 # When routing is switched off (/route off), Pi goes back to this one model.
 # This is also "configuration A", the baseline every saving is measured from.
-pinned_model: google/gemini-4-hydrogen
+pinned_model: nvidia/moonshotai/kimi-k3.1-pro
 pinned_effort: medium
 
 # The "llm" decision engine asks a model for advice. Its own calls run on this
@@ -189,10 +199,15 @@ provider_errors:
   # Retries on the SAME model allowed for each HTTP status before switching.
   same_model_retries:
     "413": 0   # request too large for this provider: switch on the retry after Pi's compaction
-    "429": 1   # rate limited: one retry on the same model after Pi's back-off, then switch
+    "429": 20  # rate limited: both tiers share one NVIDIA account (2.4.1), so stay and let Pi back off
     "503": 2   # unavailable: two retries on the same model, then switch
   # For errors with none of the statuses above:
   # Words in the provider's error that mean "refused", not "network glitch".
   move_up_when: ["429", "rate limit", "rate-limit", "rate limited", "rate-limited", "quota", "overloaded", "insufficient", "credits", "balance", "402"]
   # Words that mean the refusal will not clear within this task.
-  avoid_tier_for_rest_of_task_when: ["per-day", "per day", "free-models-per-day", "daily", "quota", "insufficient", "credits", "balance", "402", '"title":"too many requests"']
+  avoid_tier_for_rest_of_task_when: ["per-day", "per day", "free-models-per-day", "daily", "quota", "insufficient", "credits", "balance", "402"]
+  # Pi does not retry a lasting refusal (quota, billing): the session would end on it. The
+  # router then asks Pi for one more run, at most this many times per task, and the next call
+  # goes to another tier (moving down if no tier above is available). Floors still apply:
+  # floored work stays on its floor even if that tier refused. 0 turns this off.
+  resume_after_lasting_refusal: 2

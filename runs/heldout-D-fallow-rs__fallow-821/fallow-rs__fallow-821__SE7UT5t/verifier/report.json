@@ -1,0 +1,24 @@
+{
+  "log_parser": "parse_log_cargo",
+  "parsed_counts": {
+    "PASSED": 0,
+    "FAILED": 0,
+    "SKIPPED": 0,
+    "ERROR": 1
+  },
+  "fail_to_pass": {
+    "issue_820_vercel_ts_config::all_five_vercel_config_extensions_are_used": "NOT_FOUND",
+    "issue_820_vercel_ts_config::helper_imported_only_from_vercel_config_is_credited": "NOT_FOUND",
+    "issue_820_vercel_ts_config::vercel_config_dep_alone_activates_config_suppression": "NOT_FOUND",
+    "issue_820_vercel_ts_config::vercel_dep_alone_activates_config_suppression": "NOT_FOUND",
+    "issue_820_vercel_ts_config::vercel_ts_config_is_not_reported_as_unused": "NOT_FOUND",
+    "issue_820_vercel_ts_config::workspace_vercel_ts_boundary": "NOT_FOUND"
+  },
+  "pass_to_pass": {
+    "issue_820_vercel_ts_config::unsupported_vercel_filenames_remain_unused": "NOT_FOUND",
+    "issue_820_vercel_ts_config::vercel_ts_is_unused_without_vercel_dependency": "NOT_FOUND"
+  },
+  "fail_to_pass_ok": false,
+  "pass_to_pass_ok": false,
+  "resolved": false
+}

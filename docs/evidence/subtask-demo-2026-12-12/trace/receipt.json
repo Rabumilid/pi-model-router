@@ -1,0 +1,45 @@
+{
+  "config": "subtask-demo-rules",
+  "task_id": "subtask-demo-billing",
+  "policy_version": "2.4.1",
+  "engine": "rules",
+  "routing": "on",
+  "calls": 10,
+  "failed_calls": 5,
+  "subtasks": 1,
+  "judge_calls": 0,
+  "provider_attempts": {
+    "total": 9,
+    "by_status": {
+      "200": 4,
+      "429": 3,
+      "503": 2
+    }
+  },
+  "model_switches": 0,
+  "effort_changes": 0,
+  "model_mix": [
+    {
+      "model": "nvidia/moonshotai/kimi-k3.1-pro",
+      "calls": 10,
+      "prompt_tokens": 20277,
+      "output_tokens": 1807,
+      "cost_usd": 0
+    }
+  ],
+  "cost_usd": 0,
+  "cost_split_usd": {
+    "cached_input": 0,
+    "uncached_input": 0.040554,
+    "output": 0.01807,
+    "engine": 0
+  },
+  "cache_hit_rate": 0,
+  "pinned_estimate": {
+    "model": "nvidia/moonshotai/kimi-k3.1-pro",
+    "cost_usd": 0.046766,
+    "label": "ESTIMATE - the same calls and token counts repriced on the pinned model with its cache warm between calls; a pinned run would have taken a different path."
+  },
+  "decide_ms_total": 34,
+  "wall_clock_s": 290
+}

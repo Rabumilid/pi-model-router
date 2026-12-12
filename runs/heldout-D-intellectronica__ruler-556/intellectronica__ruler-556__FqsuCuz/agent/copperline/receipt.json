@@ -1,0 +1,53 @@
+{
+  "config": "D",
+  "task_id": "intellectronica__ruler-556",
+  "policy_version": "2.4.1",
+  "engine": "rules",
+  "routing": "on",
+  "calls": 141,
+  "failed_calls": 64,
+  "subtasks": 0,
+  "judge_calls": 0,
+  "provider_attempts": {
+    "total": 140,
+    "by_status": {
+      "200": 77,
+      "429": 52,
+      "502": 5,
+      "503": 6
+    }
+  },
+  "model_switches": 2,
+  "effort_changes": 0,
+  "model_mix": [
+    {
+      "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+      "calls": 129,
+      "prompt_tokens": 3803757,
+      "output_tokens": 16250,
+      "cost_usd": 0
+    },
+    {
+      "model": "nvidia/moonshotai/kimi-k3.1-pro",
+      "calls": 12,
+      "prompt_tokens": 274854,
+      "output_tokens": 638,
+      "cost_usd": 0
+    }
+  ],
+  "cost_usd": 0,
+  "cost_split_usd": {
+    "cached_input": 0.027008,
+    "uncached_input": 0.279628,
+    "output": 0.00638,
+    "engine": 0
+  },
+  "cache_hit_rate": 0.9091,
+  "pinned_estimate": {
+    "model": "nvidia/moonshotai/kimi-k3.1-pro",
+    "cost_usd": 1.167885,
+    "label": "ESTIMATE - the same calls and token counts repriced on the pinned model with its cache warm between calls; a pinned run would have taken a different path."
+  },
+  "decide_ms_total": 278,
+  "wall_clock_s": 2936
+}

@@ -1,0 +1,11 @@
+REBUILT after the run by eval/rebuild_receipts.ts from decisions.jsonl (Harbor stopped Pi at its time limit before the live receipt was written). Prices: plugin 2.3.1.
+Copperline router receipt - intellectronica__ruler-556
+  routing off | engine rules | policy v2.4.1
+  53 model calls (38 failed), 0 sub-tasks, 0 decision-model calls, 53 provider attempts (200: 15, 429: 6, 503: 32), 0 model switches, 0 effort changes
+  model mix:
+    nvidia/moonshotai/kimi-k3.1-pro      53 calls  $0.3087
+  reference cost (ESTIMATE at reference prices; actual spend on free tiers is $0): $0.3087  (cached input $0.0691, uncached input $0.1561, output $0.0835, decision engine $0.0000)
+  cache hit rate: 81.6%
+  pinned to nvidia/moonshotai/kimi-k3.1-pro: ~$0.2408  [ESTIMATE - the same calls and token counts repriced on the pinned model with its cache warm between calls; a pinned run would have taken a different path.]
+  router decision time: 92 ms | task wall clock 2941 s
+  turn routing off: /route off

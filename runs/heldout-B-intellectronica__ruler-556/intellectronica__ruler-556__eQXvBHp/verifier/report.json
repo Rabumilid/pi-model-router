@@ -1,0 +1,41 @@
+{
+  "log_parser": "parse_log_js_4",
+  "parsed_counts": {
+    "PASSED": 25,
+    "FAILED": 0,
+    "SKIPPED": 0,
+    "ERROR": 0
+  },
+  "fail_to_pass": {
+    "should back up existing OpenCode instructions before overwriting": "PASSED",
+    "should back up existing generated files before overwriting": "PASSED",
+    "should be properly reverted by revertAllAgentConfigs": "PASSED",
+    "should create CRUSH.md and .crush.json with ruler config": "PASSED",
+    "should handle custom output paths correctly": "PASSED",
+    "should not create .crush.json if no MCP config provided": "PASSED",
+    "should not create backup files on first write when files do not exist": "PASSED",
+    "should not create backups when backup is disabled": "PASSED",
+    "should overwrite .crush.json mcp servers when configured": "PASSED",
+    "should preserve non-remote MCP server types": "PASSED",
+    "should properly merge existing MCP configuration": "PASSED",
+    "should resolve relative output paths against projectRoot": "PASSED",
+    "should restore both files from backup when revert is called": "PASSED",
+    "should return the correct identifier": "PASSED",
+    "should return the correct name": "PASSED",
+    "should return the correct output paths": "PASSED",
+    "should transform MCP server type from \"remote\" to \"http\"": "PASSED",
+    "should transform MCP server type from \"remote\" to \"sse\" for SSE URLs": "PASSED",
+    "should update .crush.json with new mcp servers": "PASSED",
+    "should use outputPath as the instructions path when provided": "PASSED"
+  },
+  "pass_to_pass": {
+    "should back up existing OpenCode config before overwriting": "PASSED",
+    "should create opencode.json with MCP servers when MCP config exists": "PASSED",
+    "should not back up existing OpenCode config when backup is disabled": "PASSED",
+    "should not back up existing OpenCode instructions when backup is disabled": "PASSED",
+    "should not create opencode.json file when running ruler apply without MCP config": "PASSED"
+  },
+  "fail_to_pass_ok": true,
+  "pass_to_pass_ok": true,
+  "resolved": true
+}

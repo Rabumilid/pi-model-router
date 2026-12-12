@@ -1,0 +1,43 @@
+{
+  "config": "E",
+  "task_id": "scrapy__scrapy-7255",
+  "policy_version": "2.2.0",
+  "engine": "llm",
+  "routing": "on",
+  "calls": 1,
+  "failed_calls": 1,
+  "subtasks": 0,
+  "judge_calls": 1,
+  "provider_attempts": {
+    "total": 1,
+    "by_status": {
+      "429": 1
+    }
+  },
+  "model_switches": 0,
+  "effort_changes": 0,
+  "model_mix": [
+    {
+      "model": "google/gemini-4-hydrogen",
+      "calls": 1,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0
+    }
+  ],
+  "cost_usd": 0,
+  "cost_split_usd": {
+    "cached_input": 0,
+    "uncached_input": 0,
+    "output": 0,
+    "engine": 0
+  },
+  "cache_hit_rate": 0,
+  "pinned_estimate": {
+    "model": "google/gemini-4-hydrogen",
+    "cost_usd": 0,
+    "label": "ESTIMATE - the same calls and token counts repriced on the pinned model with its cache warm between calls; a pinned run would have taken a different path."
+  },
+  "decide_ms_total": 7969,
+  "wall_clock_s": 9
+}

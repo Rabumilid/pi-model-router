@@ -1,0 +1,125 @@
+{
+    "schema_version": 1,
+    "id": "1feef47f-9ba0-40aa-8e69-8503b1e038f4",
+    "task_name": "swe-rebench/harumiweb__exstruct-113",
+    "trial_name": "harumiweb__exstruct-113__KQkzwgk",
+    "trial_uri": "file:///home/rabuma/Projects/pi-model-router/jobs/tuning-D-harumiweb__exstruct-113/harumiweb__exstruct-113__KQkzwgk",
+    "task_id": {
+        "org": "swe-rebench",
+        "name": "harumiweb__exstruct-113",
+        "ref": "sha256:5b5b3324c7f9a19af17a7b98dc258a59537bc877014a87d935cdea52bc6c7e3c"
+    },
+    "source": "swe-rebench/swe-rebench-leaderboard",
+    "task_checksum": "b056d2c2f0e6cf25c10820b8d583db09861e487b3f6942c3022bea97e63a02c6",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": null,
+            "git_url": null,
+            "git_commit_id": null,
+            "name": "swe-rebench/harumiweb__exstruct-113",
+            "ref": "sha256:5b5b3324c7f9a19af17a7b98dc258a59537bc877014a87d935cdea52bc6c7e3c",
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench/swe-rebench-leaderboard"
+        },
+        "trial_name": "harumiweb__exstruct-113__KQkzwgk",
+        "trials_dir": "/home/rabuma/Projects/pi-model-router/jobs/tuning-D-harumiweb__exstruct-113",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": 5.0,
+        "environment_build_timeout_multiplier": 2.0,
+        "agent": {
+            "name": "harbor_adapter.routed_pi:RoutedPi",
+            "import_path": null,
+            "model_name": "google/copperline-router",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "1.8.0"
+            },
+            "env": {
+                "COPPERLINE_ENGINE": "rules",
+                "COPPERLINE_CONFIG": "D"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "472f5dae-20c2-4780-b63e-ec463f201bb8",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "pi",
+        "version": "1.8.0",
+        "model_info": {
+            "name": "google/copperline-router",
+            "provider": null
+        }
+    },
+    "agent_result": null,
+    "verifier_result": null,
+    "verifier_environment_mode": "shared",
+    "exception_info": {
+        "exception_type": "RuntimeError",
+        "exception_message": "Docker compose command failed for environment harumiweb__exstruct-113. Command: docker compose --project-name harumiweb__exstruct-113__kqkzwgk__env --project-directory /home/rabuma/.cache/harbor/tasks/packages/swe-rebench/harumiweb__exstruct-113/5b5b3324c7f9a19af17a7b98dc258a59537bc877014a87d935cdea52bc6c7e3c/environment -f /tmp/tmp3kdsdpda/harumiweb__exstruct-113__KQkzwgk__env-docker-compose-resources.json -f /home/rabuma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /tmp/tmp1va03ujr/docker-compose-environment.json -f /tmp/tmpokdfduxx/docker-compose-mounts.json build. Return code: 1. Stdout:  Image harumiweb__exstruct-113__kqkzwgk__env-main Building \n#1 [internal] load local bake definitions\n#1 reading from stdin 812B done\n#1 DONE 0.0s\n\n#2 [internal] load build definition from Dockerfile\n#2 transferring dockerfile: 287B done\n#2 DONE 0.0s\n\n#3 [internal] load metadata for docker.io/swerebench/sweb.eval.x86_64.harumiweb_1776_exstruct-113:latest\n#3 DONE 0.0s\n\n#4 [internal] load .dockerignore\n#4 transferring context: 2B done\n#4 DONE 0.0s\n\n#5 [1/3] FROM docker.io/swerebench/sweb.eval.x86_64.harumiweb_1776_exstruct-113:latest@sha256:a3234ba6d5ca57a07137b6e70c870111a00d4ca638329745ef65bde1a75c865e\n#5 resolve docker.io/swerebench/sweb.eval.x86_64.harumiweb_1776_exstruct-113:latest@sha256:a3234ba6d5ca57a07137b6e70c870111a00d4ca638329745ef65bde1a75c865e 0.0s done\n#5 DONE 0.1s\n\n#6 [2/3] RUN (curl -fsSL \"https://astral.sh/uv/0.7.13/install.sh\" 2>/dev/null || wget -qO- \"https://astral.sh/uv/0.7.13/install.sh\") | UV_INSTALL_DIR=/usr/local/bin sh\n#6 3.577 downloading uv 0.7.13 x86_64-unknown-linux-gnu\n#6 946.5 curl: (56) Recv failure: Connection timed out\n#6 946.5 failed to download https://github.com/astral-sh/uv/releases/download/0.7.13/uv-x86_64-unknown-linux-gnu.tar.gz\n#6 946.5 this may be a standard network error, but it may also indicate\n#6 946.5 that uv's release process is not working. When in doubt\n#6 946.5 please feel free to open an issue!\n#6 ERROR: process \"/bin/sh -c (curl -fsSL \\\"$UV_URL\\\" 2>/dev/null || wget -qO- \\\"$UV_URL\\\") | UV_INSTALL_DIR=/usr/local/bin sh\" did not complete successfully: exit code: 1\n------\n > [2/3] RUN (curl -fsSL \"https://astral.sh/uv/0.7.13/install.sh\" 2>/dev/null || wget -qO- \"https://astral.sh/uv/0.7.13/install.sh\") | UV_INSTALL_DIR=/usr/local/bin sh:\n3.577 downloading uv 0.7.13 x86_64-unknown-linux-gnu\n946.5 curl: (56) Recv failure: Connection timed out\n946.5 failed to download https://github.com/astral-sh/uv/releases/download/0.7.13/uv-x86_64-unknown-linux-gnu.tar.gz\n946.5 this may be a standard network error, but it may also indicate\n946.5 that uv's release process is not working. When in doubt\n946.5 please feel free to open an issue!\n------\nDockerfile:6\n\n--------------------\n\n   4 |     \n\n   5 |     ARG UV_URL=https://astral.sh/uv/0.7.13/install.sh\n\n   6 | >>> RUN (curl -fsSL \"$UV_URL\" 2>/dev/null || wget -qO- \"$UV_URL\") | UV_INSTALL_DIR=/usr/local/bin sh\n\n   7 |     RUN mkdir -p /logs\n\n   8 |     \n\n--------------------\n\nfailed to solve: process \"/bin/sh -c (curl -fsSL \\\"$UV_URL\\\" 2>/dev/null || wget -qO- \\\"$UV_URL\\\") | UV_INSTALL_DIR=/usr/local/bin sh\" did not complete successfully: exit code: 1\n\n. Stderr: None. ",
+        "exception_traceback": "Traceback (most recent call last):\n  File \"/home/rabuma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/trial/trial.py\", line 614, in run\n    await self._prepare()\n  File \"/home/rabuma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/trial/trial.py\", line 657, in _prepare\n    await self._setup_agent_environment()\n  File \"/home/rabuma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/trial/trial.py\", line 1895, in _setup_agent_environment\n    await self._start_agent_environment()\n  File \"/home/rabuma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/trial/trial.py\", line 1901, in _start_agent_environment\n    await asyncio.wait_for(\n  File \"/home/rabuma/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/asyncio/tasks.py\", line 520, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"/home/rabuma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker.py\", line 1108, in start\n    await self._run_docker_compose_command([\"build\"])\n  File \"/home/rabuma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker.py\", line 808, in _run_docker_compose_command\n    raise RuntimeError(\nRuntimeError: Docker compose command failed for environment harumiweb__exstruct-113. Command: docker compose --project-name harumiweb__exstruct-113__kqkzwgk__env --project-directory /home/rabuma/.cache/harbor/tasks/packages/swe-rebench/harumiweb__exstruct-113/5b5b3324c7f9a19af17a7b98dc258a59537bc877014a87d935cdea52bc6c7e3c/environment -f /tmp/tmp3kdsdpda/harumiweb__exstruct-113__KQkzwgk__env-docker-compose-resources.json -f /home/rabuma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /tmp/tmp1va03ujr/docker-compose-environment.json -f /tmp/tmpokdfduxx/docker-compose-mounts.json build. Return code: 1. Stdout:  Image harumiweb__exstruct-113__kqkzwgk__env-main Building \n#1 [internal] load local bake definitions\n#1 reading from stdin 812B done\n#1 DONE 0.0s\n\n#2 [internal] load build definition from Dockerfile\n#2 transferring dockerfile: 287B done\n#2 DONE 0.0s\n\n#3 [internal] load metadata for docker.io/swerebench/sweb.eval.x86_64.harumiweb_1776_exstruct-113:latest\n#3 DONE 0.0s\n\n#4 [internal] load .dockerignore\n#4 transferring context: 2B done\n#4 DONE 0.0s\n\n#5 [1/3] FROM docker.io/swerebench/sweb.eval.x86_64.harumiweb_1776_exstruct-113:latest@sha256:a3234ba6d5ca57a07137b6e70c870111a00d4ca638329745ef65bde1a75c865e\n#5 resolve docker.io/swerebench/sweb.eval.x86_64.harumiweb_1776_exstruct-113:latest@sha256:a3234ba6d5ca57a07137b6e70c870111a00d4ca638329745ef65bde1a75c865e 0.0s done\n#5 DONE 0.1s\n\n#6 [2/3] RUN (curl -fsSL \"https://astral.sh/uv/0.7.13/install.sh\" 2>/dev/null || wget -qO- \"https://astral.sh/uv/0.7.13/install.sh\") | UV_INSTALL_DIR=/usr/local/bin sh\n#6 3.577 downloading uv 0.7.13 x86_64-unknown-linux-gnu\n#6 946.5 curl: (56) Recv failure: Connection timed out\n#6 946.5 failed to download https://github.com/astral-sh/uv/releases/download/0.7.13/uv-x86_64-unknown-linux-gnu.tar.gz\n#6 946.5 this may be a standard network error, but it may also indicate\n#6 946.5 that uv's release process is not working. When in doubt\n#6 946.5 please feel free to open an issue!\n#6 ERROR: process \"/bin/sh -c (curl -fsSL \\\"$UV_URL\\\" 2>/dev/null || wget -qO- \\\"$UV_URL\\\") | UV_INSTALL_DIR=/usr/local/bin sh\" did not complete successfully: exit code: 1\n------\n > [2/3] RUN (curl -fsSL \"https://astral.sh/uv/0.7.13/install.sh\" 2>/dev/null || wget -qO- \"https://astral.sh/uv/0.7.13/install.sh\") | UV_INSTALL_DIR=/usr/local/bin sh:\n3.577 downloading uv 0.7.13 x86_64-unknown-linux-gnu\n946.5 curl: (56) Recv failure: Connection timed out\n946.5 failed to download https://github.com/astral-sh/uv/releases/download/0.7.13/uv-x86_64-unknown-linux-gnu.tar.gz\n946.5 this may be a standard network error, but it may also indicate\n946.5 that uv's release process is not working. When in doubt\n946.5 please feel free to open an issue!\n------\nDockerfile:6\n\n--------------------\n\n   4 |     \n\n   5 |     ARG UV_URL=https://astral.sh/uv/0.7.13/install.sh\n\n   6 | >>> RUN (curl -fsSL \"$UV_URL\" 2>/dev/null || wget -qO- \"$UV_URL\") | UV_INSTALL_DIR=/usr/local/bin sh\n\n   7 |     RUN mkdir -p /logs\n\n   8 |     \n\n--------------------\n\nfailed to solve: process \"/bin/sh -c (curl -fsSL \\\"$UV_URL\\\" 2>/dev/null || wget -qO- \\\"$UV_URL\\\") | UV_INSTALL_DIR=/usr/local/bin sh\" did not complete successfully: exit code: 1\n\n. Stderr: None. \n",
+        "occurred_at": "2026-12-11T17:55:22.321765Z",
+        "policy": {
+            "should_retry": true,
+            "should_grade": true,
+            "has_valid_reward": true
+        }
+    },
+    "started_at": "2026-12-11T17:39:34.768447Z",
+    "finished_at": "2026-12-11T17:55:23.215666Z",
+    "environment_setup": {
+        "started_at": "2026-12-11T17:39:34.823430Z",
+        "finished_at": "2026-12-11T17:55:22.315799Z"
+    },
+    "agent_setup": null,
+    "agent_execution": null,
+    "verifier": null,
+    "step_results": null,
+    "reward_valid": false
+}
