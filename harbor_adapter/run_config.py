@@ -34,6 +34,8 @@ PI_VERSION = "1.8.0"
 DATASETS = {
     "tuning": "swe-rebench/swe-rebench-leaderboard",
     "heldout": "ibragim-badertdinov/swe-rebench-07-2026",
+    # The program's shared held-out list (HELDOUT.md): five tasks from the leaderboard dataset.
+    "shared": "swe-rebench/swe-rebench-leaderboard",
 }
 
 # Values filled in when a configuration lists the variable and it is not set.

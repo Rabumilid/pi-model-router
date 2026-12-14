@@ -155,7 +155,7 @@ def not_counted(tdir: Path) -> str | None:
         exc = (r.get("exception_info") or {}).get("exception_type") or "agent never ran"
         return f"agent never ran ({exc})"
     err = ended_on_error(tdir)
-    if tdir.parent.name.startswith("heldout-"):
+    if tdir.parent.name.startswith(("heldout-", "shared-")):
         # Held-out runs are reported as they ended (rate limits, timeouts and network errors
         # included). Only a refusal for our own credit or spend is rerun, and both are shown.
         return f"refused for our account's credit or spend: {err}" if account_refusal(err) else None
@@ -335,7 +335,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--plan", required=True, help="CONFIG:REPEATS,... e.g. A:3,D:1,E:1,B:1")
     ap.add_argument("--tasks", required=True)
-    ap.add_argument("--split", default="tuning", choices=["tuning", "heldout"])
+    ap.add_argument("--split", default="tuning", choices=["tuning", "heldout", "shared"])
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--parallel", type=int, default=2, help="jobs of one task running at once")
     ap.add_argument("--task-parallel", type=int, default=1, help="tasks in flight at once")
