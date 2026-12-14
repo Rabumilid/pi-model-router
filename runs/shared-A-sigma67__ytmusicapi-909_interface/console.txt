@@ -1,0 +1,66 @@
+LiteLLM could not resolve model 'nvidia/moonshotai/kimi-k3.1-pro'; passing it unchanged to the agent. For an OpenAI-compatible endpoint, use openai/<model-id> with OPENAI_API_KEY and OPENAI_BASE_URL. Use --api-format if supported, or --api-key-name and --base-url to override the connection.
+LiteLLM could not resolve model 'nvidia/moonshotai/kimi-k3.1-pro'; passing it unchanged to the agent. For an OpenAI-compatible endpoint, use openai/<model-id> with OPENAI_API_KEY and OPENAI_BASE_URL. Use --api-format if supported, or --api-key-name and --base-url to override the connection.
+Failed to download logs to /home/rabuma/Projects/pi-model-router/jobs/shared-A-sigma67__ytmusicapi-909_interface/sigma67__ytmusicapi-909_interfac__FUBsuwX/agent: Could not resolve container for compose service 'main' in project 'sigma67__ytmusicapi-909_interfac__fubsuwx__env'.
+Traceback (most recent call last):
+  File "/home/rabuma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/trial/trial.py", line 614, in run
+    await self._prepare()
+  File "/home/rabuma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/trial/trial.py", line 657, in _prepare
+    await self._setup_agent_environment()
+  File "/home/rabuma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/trial/trial.py", line 1895, in _setup_agent_environment
+    await self._start_agent_environment()
+  File "/home/rabuma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/trial/trial.py", line 1901, in _start_agent_environment
+    await asyncio.wait_for(
+  File "/home/rabuma/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/home/rabuma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 1108, in start
+    await self._run_docker_compose_command(["build"])
+  File "/home/rabuma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 808, in _run_docker_compose_command
+    raise RuntimeError(
+RuntimeError: Docker compose command failed for environment sigma67__ytmusicapi-909_interface. Command: docker compose --project-name sigma67__ytmusicapi-909_interfac__fubsuwx__env --project-directory /home/rabuma/.cache/harbor/tasks/packages/swe-rebench/sigma67__ytmusicapi-909_interface/0ae897d34831274cdc8d8d25139898c0ef06074dc5c72982fac63b3123af9988/environment -f /tmp/tmp0pxze9k7/sigma67__ytmusicapi-909_interfac__FUBsuwX__env-docker-compose-resources.json -f /home/rabuma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /tmp/tmp2eb98dsk/docker-compose-environment.json -f /tmp/tmp3chw8ch5/docker-compose-mounts.json build. Return code: 1. Stdout:  Image sigma67__ytmusicapi-909_interfac__fubsuwx__env-main Building 
+failed to get current working directory: getwd: no such file or directory
+
+. Stderr: None. 
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/rabuma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/trial/trial.py", line 855, in _download_role_logs
+    await self.agent_environment.download_dir(
+  File "/home/rabuma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 1352, in download_dir
+    await self._platform.download_dir(source_dir, target_dir)
+  File "/home/rabuma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker_unix.py", line 304, in download_dir
+    await self._download_via_engine_cp(f"{source_dir}/.", target_dir, service)
+  File "/home/rabuma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker_unix.py", line 251, in _download_via_engine_cp
+    container = await self._resolve_service_container(service)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rabuma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker_unix.py", line 230, in _resolve_service_container
+    raise RuntimeError(
+RuntimeError: Could not resolve container for compose service 'main' in project 'sigma67__ytmusicapi-909_interfac__fubsuwx__env'.
+  1/1 Running trials... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:01 0:00:00
+swe-rebench/swe-rebench-leaderboard • pi • nvidia/moonshotai/kimi-k3.1-pro
+┏━━━━━━━━┳━━━━━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃
+┡━━━━━━━━╇━━━━━━━━━━━━┩
+│      0 │          1 │
+└────────┴────────────┘
+
+┏━━━━━━━━━━━━━━┳━━━━━━━┓
+┃ Exception    ┃ Count ┃
+┡━━━━━━━━━━━━━━╇━━━━━━━┩
+│ RuntimeError │     1 │
+└──────────────┴───────┘
+
+Job Info
+Total runtime: 1s
+Results written to 
+/home/rabuma/Projects/pi-model-router/jobs/shared-A-sigma67__ytmusicapi-909_inte
+rface/result.json
+Inspect results by running `harbor view 
+/home/rabuma/Projects/pi-model-router/jobs`
+Share results by running `harbor upload 
+/home/rabuma/Projects/pi-model-router/jobs/shared-A-sigma67__ytmusicapi-909_inte
+rface`
+
+job: shared-A-sigma67__ytmusicapi-909_interface
+/home/rabuma/.local/bin/harbor run -d swe-rebench/swe-rebench-leaderboard -a harbor_adapter.routed_pi:RoutedPi -m nvidia/moonshotai/kimi-k3.1-pro -k 1 -n 1 -o /home/rabuma/Projects/pi-model-router/jobs --job-name shared-A-sigma67__ytmusicapi-909_interface -y --max-retries 1 --retry-include NetworkConnectionError --agent-setup-timeout-multiplier 5 --environment-build-timeout-multiplier 2 -i *sigma67__ytmusicapi-909_interface --ak version=1.8.0 --ae COPPERLINE_ROUTER=off --ae COPPERLINE_CONFIG=A

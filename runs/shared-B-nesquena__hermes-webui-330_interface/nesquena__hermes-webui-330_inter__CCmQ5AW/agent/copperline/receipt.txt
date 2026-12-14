@@ -1,0 +1,10 @@
+Copperline router receipt - nesquena__hermes-webui-330_inter
+  routing off | engine rules | policy v2.4.1
+  66 model calls (1 failed), 0 sub-tasks, 0 decision-model calls, 66 provider attempts (200: 66), 0 model switches, 0 effort changes
+  model mix:
+    nvidia/nvidia/nemotron-3-ultra-550b-a55b   66 calls  $0.5783
+  reference cost (ESTIMATE at reference prices; actual spend on free tiers is $0): $0.5783  (cached input $0.3683, uncached input $0.1763, output $0.0338, decision engine $0.0000)
+  cache hit rate: 91.3%
+  pinned to nvidia/moonshotai/kimi-k3.1-pro: ~$1.1153  [ESTIMATE - the same calls and token counts repriced on the pinned model with its cache warm between calls; a pinned run would have taken a different path.]
+  router decision time: 139 ms | task wall clock 1260 s
+  turn routing off: /route off

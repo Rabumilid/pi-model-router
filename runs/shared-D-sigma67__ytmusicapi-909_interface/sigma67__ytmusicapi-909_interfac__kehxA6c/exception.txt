@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/home/rabuma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/trial/trial.py", line 614, in run
+    await self._prepare()
+  File "/home/rabuma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/trial/trial.py", line 657, in _prepare
+    await self._setup_agent_environment()
+  File "/home/rabuma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/trial/trial.py", line 1895, in _setup_agent_environment
+    await self._start_agent_environment()
+  File "/home/rabuma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/trial/trial.py", line 1901, in _start_agent_environment
+    await asyncio.wait_for(
+  File "/home/rabuma/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/home/rabuma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 1108, in start
+    await self._run_docker_compose_command(["build"])
+  File "/home/rabuma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 808, in _run_docker_compose_command
+    raise RuntimeError(
+RuntimeError: Docker compose command failed for environment sigma67__ytmusicapi-909_interface. Command: docker compose --project-name sigma67__ytmusicapi-909_interfac__kehxa6c__env --project-directory /home/rabuma/.cache/harbor/tasks/packages/swe-rebench/sigma67__ytmusicapi-909_interface/0ae897d34831274cdc8d8d25139898c0ef06074dc5c72982fac63b3123af9988/environment -f /tmp/tmpltkmn5nd/sigma67__ytmusicapi-909_interfac__kehxA6c__env-docker-compose-resources.json -f /home/rabuma/.local/share/uv/tools/harbor/lib/python3.12/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /tmp/tmpxha3wqx4/docker-compose-environment.json -f /tmp/tmpei404416/docker-compose-mounts.json build. Return code: 1. Stdout:  Image sigma67__ytmusicapi-909_interfac__kehxa6c__env-main Building 
+failed to get current working directory: getwd: no such file or directory
+
+. Stderr: None. 

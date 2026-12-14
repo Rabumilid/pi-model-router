@@ -20,10 +20,14 @@ fits. CLAIMS.md scores the predictions against this list.
 | F-08 cost ceiling saw no spend on the free pool | plugin | none (not predicted; nearest is INC-01, estimate and real cost disagree) |
 | F-09 Nemotron estimated as never caching | plugin price/cache table | INC-01 (cache estimate wrong) |
 | F-10 cheap-only Best trials failed with no step-up | plugin policy (signals see failures only) | INC-02 (wrong result looks like progress) |
+| F-11 trials of one task raced on Harbor's task cache (shared runs) | our batch runner, with Harbor | none (not the plugin) |
+| F-12 Kimi's queue 503s undid Best's step-ups (shared runs) | plugin policy, with the provider | INC-03 (retries and overload) |
 
-INC-04 (warm after compaction) and INC-05 (`/route` reports a change that did not happen) did not occur:
-no held-out session compacted, and replaying all 1,172 Best decisions finds the recorded model in Pi's
-transcript every time (REPLAY.md, `fidelity`).
+F-01 to F-10 were seen on the earlier seeded ten-task draw (`docs/seeded-heldout/`) or in tuning; F-11
+and F-12 on the shared held-out tasks in HELDOUT.md. INC-04 (warm after compaction) and INC-05 (`/route`
+reports a change that did not happen) did not occur in either: no held-out session compacted, and
+replaying every Best decision (1,172 seeded, 429 shared) finds the recorded model in Pi's transcript every
+time (REPLAY.md and `docs/seeded-heldout/REPLAY.md`, `fidelity`).
 
 ## F-01: every mid-task step-up to Hydrogen ended the session (plugin 2.0.0)
 
@@ -225,3 +229,44 @@ transcript every time (REPLAY.md, `fidelity`).
 - **Not fixed.** A fix needs a signal that sees correctness before the end, for example running the
   repository's own tests as a gate. It is listed in KNOWN_GAPS.md.
 - **Scenario:** INC-02, predicted 0.90.
+
+## F-11: trials of one task raced on Harbor's task cache (batch runner, Harbor 0.28.0)
+
+- **Seen:** shared batch, 2026-12-14. `shared-D-pyinfra-dev__pyinfra-1679_interface` attempt 1 exited
+  with `OSError: [Errno 39] Directory not empty` under `~/.cache/harbor/tasks/packages/swe-rebench/…`;
+  first attempts of B on copier and fusesoc also exited before writing a result; on ytmusicapi the
+  first two attempts of A, B and D failed, and A's and D's third attempts ended in Harbor with
+  `RuntimeError: Docker compose command failed … getwd: no such file or directory`. Source:
+  `runs/shared-*-sigma67__ytmusicapi-909_interface/*/result.json`; batch log lines "attempt 1 produced
+  no result.json".
+- **Cause:** `run_batch.py` started A, B and D of one task at the same moment. Each Harbor process
+  unpacked the same task package into the shared cache, replacing the directory another was building from.
+- **Effect on results:** none on scoring. The agent never ran in any of these attempts; by the held-out
+  rule a trial whose agent never ran is not counted and is rerun. A and D on ytmusicapi were rerun as
+  `shared-A-…-fill1` and `shared-D-…-fill1`, which are the scored trials. RESULTS.md marks the two
+  unscored folders.
+- **Fixed after the runs:** `run_batch.py --stagger` (default 90 s) starts the first configuration of a
+  task alone, and the others once its package is unpacked.
+
+## F-12: Kimi's queue 503s undid Best's step-ups (policy 2.4.1, shared runs)
+
+- **Seen:** every Best trial on the shared tasks. Best stepped up to Kimi five times
+  (`step_up:calls_without_progress` four times, at call 11 in hermes-webui, fusesoc and copier and at
+  call 23 in copier; `step_up:failed_commands_in_a_row` once, at call 64 in ytmusicapi), and started
+  pyinfra on Kimi. Four of those six stretches on Kimi ended in `provider_error:switch` back to
+  Nemotron after two to fifteen calls (hermes-webui call 15, copier calls 13 and 25, pyinfra call 16),
+  each on NVIDIA's 503 `router policy class "default" queue max_wait_ms limit reached`. 89% of Best's
+  completed calls (231 of 261) ran on Nemotron. A, pinned to Kimi, waited through the same 503s (194
+  refused attempts) and passed three of the five tasks; Best passed none. Source: `traces/shared/D/`,
+  field `policy.provider_error`.
+- **Cause:** policy 2.4.1 allows two same-model retries on a 503 (`same_model_retries: "503": 2`) and
+  then switches tier. On NVIDIA's free API a 503 is a queue limit on a busy model, not an outage, and
+  it came in bursts. So every step-up lasted only until the next burst, and Best ran as a slower B.
+- **What a replay says:** with `"503": 20` (`eval/replay/policies/2.4.1-503stay.yaml`) 43 of 429
+  decisions change in three trials, all keeping calls on Kimi; modelled cost on the recorded tokens
+  rises from $1.80 to $2.09 (REPLAY.md). A replay cannot say whether those trials would have passed.
+- **Not changed.** The same candidate was replayed on the seeded draw before these runs and not adopted;
+  adopting it now would be choosing a policy on the held-out tasks. It is the first change to test on
+  fresh tasks (KNOWN_GAPS).
+- **Scenario:** INC-03 (retries and provider overload decide the outcome), predicted 0.97.
+

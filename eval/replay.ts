@@ -38,7 +38,7 @@ import { RulesEngine } from "../plugin/src/engines/rules.ts";
 import { initialState, type Choice, type EngineAdvice, type Price, type RouterState, type SessionFeatures } from "../plugin/src/types.ts";
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const JOB = /^(tuning|heldout)-([A-Z][0-9]?)-(.+?)(-fill\d+)?$/;
+const JOB = /^(tuning|heldout|shared)-([A-Z][0-9]?)-(.+?)(-fill\d+)?$/;
 
 // ------------------------------------------------------------------ arguments
 const argv = process.argv.slice(2);

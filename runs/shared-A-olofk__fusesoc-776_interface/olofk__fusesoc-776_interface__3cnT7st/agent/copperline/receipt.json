@@ -1,0 +1,45 @@
+{
+  "config": "A",
+  "task_id": "olofk__fusesoc-776_interface",
+  "policy_version": "2.4.1",
+  "engine": "rules",
+  "routing": "off",
+  "calls": 40,
+  "failed_calls": 34,
+  "subtasks": 0,
+  "judge_calls": 0,
+  "provider_attempts": {
+    "total": 25,
+    "by_status": {
+      "200": 6,
+      "429": 8,
+      "503": 11
+    }
+  },
+  "model_switches": 0,
+  "effort_changes": 0,
+  "model_mix": [
+    {
+      "model": "nvidia/moonshotai/kimi-k3.1-pro",
+      "calls": 40,
+      "prompt_tokens": 53075,
+      "output_tokens": 2156,
+      "cost_usd": 0.108817
+    }
+  ],
+  "cost_usd": 0.108817,
+  "cost_split_usd": {
+    "cached_input": 0.002099,
+    "uncached_input": 0.085158,
+    "output": 0.02156,
+    "engine": 0
+  },
+  "cache_hit_rate": 0.1978,
+  "pinned_estimate": {
+    "model": "nvidia/moonshotai/kimi-k3.1-pro",
+    "cost_usd": 0.066389,
+    "label": "ESTIMATE - the same calls and token counts repriced on the pinned model with its cache warm between calls; a pinned run would have taken a different path."
+  },
+  "decide_ms_total": 86,
+  "wall_clock_s": 2202
+}

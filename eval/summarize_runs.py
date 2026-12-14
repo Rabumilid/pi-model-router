@@ -41,7 +41,7 @@ from datetime import datetime
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-JOB = re.compile(r"^(tuning|heldout)-([A-Z][0-9]?)-(.+)$")
+JOB = re.compile(r"^(tuning|heldout|shared)-([A-Z][0-9]?)-(.+)$")
 # Same list as harbor_adapter/run_batch.py ACCOUNT_REFUSAL.
 ACCOUNT_REFUSAL = re.compile(r"enforced_spend_limit_reached|usage limits|credit balance|billing_error|"
                              r"insufficient_balance|insufficient credit|payment required|402", re.I)
@@ -55,7 +55,7 @@ PRICES = {
 }
 # Configuration A's model, for the "cost if pinned" estimate: Hydrogen in the tuning runs (policy
 # 2.2.0/2.3.0), Kimi K3.1 Pro in the held-out runs (policy 2.4.x). Set in main() from --split.
-PINNED_BY_SPLIT = {"tuning": "google/gemini-4-hydrogen", "heldout": "nvidia/moonshotai/kimi-k3.1-pro", None: "nvidia/moonshotai/kimi-k3.1-pro"}
+PINNED_BY_SPLIT = {"tuning": "google/gemini-4-hydrogen", "heldout": "nvidia/moonshotai/kimi-k3.1-pro", "shared": "nvidia/moonshotai/kimi-k3.1-pro", None: "nvidia/moonshotai/kimi-k3.1-pro"}
 PINNED = PRICES[PINNED_BY_SPLIT[None]][0][1]
 # Gemini's implicit cache: best-effort lifetime up to 24 h, no guarantee (Gemini caching docs, read
 # 2026-12-10). Used only as the window for cross-trial reads, an upper bound.
@@ -172,7 +172,7 @@ def trial_row(job: str, cfg: str, tdir: Path) -> dict:
     # Held-out runs are reported as they ended: a session that ended on a provider error counts,
     # with its reward (usually 0). Only a trial whose agent never ran, or one refused for our own
     # account's credit or spend, is rerun; it is still listed, flagged (README.md).
-    if job.startswith("heldout-") and not ACCOUNT_REFUSAL.search(ended_error or ""):
+    if job.startswith(("heldout-", "shared-")) and not ACCOUNT_REFUSAL.search(ended_error or ""):
         ended_error = None
     cross_tokens, cross_extra = cross_trial_reads(records)
 
@@ -242,7 +242,7 @@ def trial_row(job: str, cfg: str, tdir: Path) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--prefix", action="append", help="job-name prefixes to include (default: batch jobs)")
-    ap.add_argument("--split", default=None, choices=["tuning", "heldout"])
+    ap.add_argument("--split", default=None, choices=["tuning", "heldout", "shared"])
     ap.add_argument("--json", default=None, help="also write the rows to this file")
     a = ap.parse_args()
     global PINNED
@@ -269,7 +269,7 @@ def main() -> int:
         flags = "; ".join(x for x in ["NOT COUNTED: agent never ran" if not r["agent_ran"] else "",
                                        f"exception {r['exception']}" if r["exception"] else "",
                                        f"ended on error: {r['ended_on_error']}" if r["ended_on_error"] else
-                                       ("ended on a provider error (held-out: counted as it ended)" if r["last_call_error"] and r["job"].startswith("heldout-")
+                                       ("ended on a provider error (held-out: counted as it ended)" if r["last_call_error"] and r["job"].startswith(("heldout-", "shared-"))
                                         else "stopped by the time limit during a retry (counted)" if r["last_call_error"] else "")] if x)
         print(f"| {r['config']} | {r['task']} | {r['trial'][-7:]} | {r['reward']} | {r['cost_paid_usd']:.4f} | "
               f"{r['cost_standalone_usd_estimate']:.4f} | {r['cost_pinned_usd_estimate']:.4f} | "

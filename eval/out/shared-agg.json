@@ -1,0 +1,163 @@
+{
+ "summary": {
+  "A": {
+   "passed": 3,
+   "of": 5,
+   "cached": 0.7554048,
+   "uncached": 0.934778,
+   "output": 0.3713,
+   "cache_hit": 0.8898813569744509,
+   "lat_p50": 39.653,
+   "wall_median_min": 50.00018805,
+   "switches": 0
+  },
+  "B": {
+   "passed": 1,
+   "of": 5,
+   "cached": 1.4848608,
+   "uncached": 0.564681,
+   "output": 0.1732698,
+   "cache_hit": 0.9293175541073115,
+   "lat_p50": 7.373,
+   "wall_median_min": 50.00018855,
+   "switches": 0
+  },
+  "D": {
+   "passed": 0,
+   "of": 5,
+   "cached": 1.055568,
+   "uncached": 0.8657555,
+   "output": 0.24675840000000002,
+   "cache_hit": 0.897967455538201,
+   "lat_p50": 8.19,
+   "wall_median_min": 43.62519535,
+   "switches": 9
+  }
+ },
+ "agg": {
+  "A": {
+   "scored": 5,
+   "passed": 3,
+   "cost": 2.0614828,
+   "tokens": 4244413,
+   "refused": 194,
+   "tasks_scored": [
+    "nesquena__hermes-webui-330_interface",
+    "pyinfra-dev__pyinfra-1679_interface",
+    "copier-org__copier-2646",
+    "olofk__fusesoc-776_interface",
+    "sigma67__ytmusicapi-909_interface"
+   ],
+   "tasks_passed": [
+    "nesquena__hermes-webui-330_interface",
+    "pyinfra-dev__pyinfra-1679_interface",
+    "copier-org__copier-2646"
+   ]
+  },
+  "B": {
+   "scored": 5,
+   "passed": 1,
+   "cost": 2.2228116,
+   "tokens": 15977970,
+   "refused": 119,
+   "tasks_scored": [
+    "nesquena__hermes-webui-330_interface",
+    "pyinfra-dev__pyinfra-1679_interface",
+    "copier-org__copier-2646",
+    "olofk__fusesoc-776_interface",
+    "sigma67__ytmusicapi-909_interface"
+   ],
+   "tasks_passed": [
+    "olofk__fusesoc-776_interface"
+   ]
+  },
+  "D": {
+   "scored": 5,
+   "passed": 0,
+   "cost": 2.1680819000000002,
+   "tokens": 11250332,
+   "refused": 168,
+   "tasks_scored": [
+    "nesquena__hermes-webui-330_interface",
+    "pyinfra-dev__pyinfra-1679_interface",
+    "copier-org__copier-2646",
+    "olofk__fusesoc-776_interface",
+    "sigma67__ytmusicapi-909_interface"
+   ],
+   "tasks_passed": []
+  }
+ },
+ "paired_tasks": [
+  "nesquena__hermes-webui-330_interface",
+  "pyinfra-dev__pyinfra-1679_interface",
+  "copier-org__copier-2646",
+  "olofk__fusesoc-776_interface",
+  "sigma67__ytmusicapi-909_interface"
+ ],
+ "paired": {
+  "A": {
+   "tasks": [
+    "nesquena__hermes-webui-330_interface",
+    "pyinfra-dev__pyinfra-1679_interface",
+    "copier-org__copier-2646",
+    "olofk__fusesoc-776_interface",
+    "sigma67__ytmusicapi-909_interface"
+   ],
+   "d_pass": -3,
+   "d_cost": 0.10659910000000022,
+   "only_best": [],
+   "only_other": [
+    "nesquena__hermes-webui-330_interface",
+    "pyinfra-dev__pyinfra-1679_interface",
+    "copier-org__copier-2646"
+   ]
+  },
+  "B": {
+   "tasks": [
+    "nesquena__hermes-webui-330_interface",
+    "pyinfra-dev__pyinfra-1679_interface",
+    "copier-org__copier-2646",
+    "olofk__fusesoc-776_interface",
+    "sigma67__ytmusicapi-909_interface"
+   ],
+   "d_pass": -1,
+   "d_cost": -0.05472970000000002,
+   "only_best": [],
+   "only_other": [
+    "olofk__fusesoc-776_interface"
+   ]
+  }
+ },
+ "cache_latency": {
+  "A:nvidia/moonshotai/kimi-k3.1-pro": {
+   "calls": 79,
+   "cache_hit": 0.8898813569744509,
+   "lat_p50": 39.653,
+   "lat_p90": 102.166
+  },
+  "B:nvidia/nvidia/nemotron-3-ultra-550b-a55b": {
+   "calls": 297,
+   "cache_hit": 0.9293175541073115,
+   "lat_p50": 7.373,
+   "lat_p90": 24.976
+  },
+  "D:nvidia/moonshotai/kimi-k3.1-pro": {
+   "calls": 30,
+   "cache_hit": 0.6996889400032418,
+   "lat_p50": 30.061,
+   "lat_p90": 82.181
+  },
+  "D:nvidia/nvidia/nemotron-3-ultra-550b-a55b": {
+   "calls": 231,
+   "cache_hit": 0.9100817001801548,
+   "lat_p50": 7.209,
+   "lat_p90": 26.346
+  },
+  "D:all": {
+   "calls": 261,
+   "cache_hit": 0.897967455538201,
+   "lat_p50": 8.19,
+   "lat_p90": 36.52
+  }
+ }
+}

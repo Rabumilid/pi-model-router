@@ -1,0 +1,14 @@
+{"ts":"2026-12-14T11:34:52.358Z","type":"plugin_loaded","plugin":"copperline-router","plugin_version":"2.3.1","engine_requested":"rules","pi_version":"1.8.0","node":"v22.24.0","policy_version":"2.4.1","policy_sha256_16":"0b646ed7e47606e8","policy_path":"/opt/copperline-router/policy/routing-policy.yaml","engine":"rules","routing":"on","selected_model":"nvidia/copperline-router","config":"D","task_id":"olofk__fusesoc-776_interface","harbor":"harbor-0.28.0/routed-pi","session_reason":"startup","cwd":"/testbed"}
+{"ts":"2026-12-14T11:36:30.520Z","type":"provider_response","attempt":12,"status":503}
+{"ts":"2026-12-14T11:36:52.152Z","type":"provider_response","attempt":13,"status":503}
+{"ts":"2026-12-14T11:37:24.288Z","type":"provider_response","attempt":15,"status":429}
+{"ts":"2026-12-14T11:37:30.350Z","type":"provider_response","attempt":16,"status":429}
+{"ts":"2026-12-14T11:38:29.103Z","type":"provider_response","attempt":18,"status":503}
+{"ts":"2026-12-14T11:39:41.650Z","type":"provider_response","attempt":21,"status":429}
+{"ts":"2026-12-14T11:40:55.175Z","type":"provider_response","attempt":24,"status":503}
+{"ts":"2026-12-14T11:41:01.292Z","type":"provider_response","attempt":25,"status":429}
+{"ts":"2026-12-14T11:41:28.489Z","type":"provider_response","attempt":26,"status":503}
+{"ts":"2026-12-14T11:42:05.854Z","type":"provider_response","attempt":27,"status":503}
+{"ts":"2026-12-14T11:47:51.571Z","type":"provider_response","attempt":28,"status":503}
+{"ts":"2026-12-14T11:49:23.283Z","type":"provider_response","attempt":29,"status":429}
+{"ts":"2026-12-14T11:51:10.914Z","type":"provider_response","attempt":30,"status":503}

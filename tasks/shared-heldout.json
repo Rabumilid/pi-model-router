@@ -1,0 +1,64 @@
+{
+ "source": "HELDOUT.md (program's shared list), dataset swe-rebench/swe-rebench-leaderboard",
+ "tasks": [
+  "nesquena__hermes-webui-330_interface",
+  "pyinfra-dev__pyinfra-1679_interface",
+  "copier-org__copier-2646",
+  "olofk__fusesoc-776_interface",
+  "sigma67__ytmusicapi-909_interface"
+ ],
+ "languages": {
+  "nesquena__hermes-webui-330_interface": "python",
+  "pyinfra-dev__pyinfra-1679_interface": "python",
+  "copier-org__copier-2646": "python",
+  "olofk__fusesoc-776_interface": "python",
+  "sigma67__ytmusicapi-909_interface": "python"
+ },
+ "meta": {
+  "nesquena__hermes-webui-330_interface": {
+   "repo": "nesquena/hermes-webui",
+   "created": "2026-04-12 21:10:36",
+   "difficulty": "medium",
+   "f2p": 4,
+   "p2p": 4,
+   "patch_lines": 92,
+   "interface": true
+  },
+  "pyinfra-dev__pyinfra-1679_interface": {
+   "repo": "pyinfra-dev/pyinfra",
+   "created": "2026-04-20 07:41:05",
+   "difficulty": "medium",
+   "f2p": 3,
+   "p2p": 10,
+   "patch_lines": 111,
+   "interface": true
+  },
+  "copier-org__copier-2646": {
+   "repo": "copier-org/copier",
+   "created": "2026-04-30 11:21:38",
+   "difficulty": "medium",
+   "f2p": 1,
+   "p2p": 6,
+   "patch_lines": 127,
+   "interface": false
+  },
+  "olofk__fusesoc-776_interface": {
+   "repo": "olofk/fusesoc",
+   "created": "2026-05-07 12:05:49",
+   "difficulty": "medium",
+   "f2p": 1,
+   "p2p": 14,
+   "patch_lines": 73,
+   "interface": true
+  },
+  "sigma67__ytmusicapi-909_interface": {
+   "repo": "sigma67/ytmusicapi",
+   "created": "2026-04-23 19:52:13",
+   "difficulty": "medium",
+   "f2p": 25,
+   "p2p": 0,
+   "patch_lines": 100,
+   "interface": true
+  }
+ }
+}

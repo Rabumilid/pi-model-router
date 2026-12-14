@@ -35,6 +35,23 @@ Written by `eval/assemble_traces.py` from `runs/`. One file per trial, one recor
 | heldout | D | marimo-team__marimo-9754 | o7VdPGV | 108 | 2.3.0 | 2.4.1 | 0.0 | yes | traces/heldout/D/marimo-team__marimo-9754/marimo-team__marimo-9754__o7VdPGV.jsonl |
 | heldout | D | nesquena__hermes-webui-3069 | vieDFfe | 153 | 2.3.0 | 2.4.1 | 0.0 | yes | traces/heldout/D/nesquena__hermes-webui-3069/nesquena__hermes-webui-3069__vieDFfe.jsonl |
 | heldout | D | tailscale__tailscale-19847 | uXoUUpX | 149 | 2.3.0 | 2.4.1 | 1.0 | yes | traces/heldout/D/tailscale__tailscale-19847/tailscale__tailscale-19847__uXoUUpX.jsonl |
+| shared | A | copier-org__copier-2646 | Zeg9Vr3 | 49 | 2.3.1 | 2.4.1 | 1.0 | yes | traces/shared/A/copier-org__copier-2646/copier-org__copier-2646__Zeg9Vr3.jsonl |
+| shared | A | nesquena__hermes-webui-330_interface | 3bBb38B | 61 | 2.3.1 | 2.4.1 | 1.0 | yes | traces/shared/A/nesquena__hermes-webui-330_interface/nesquena__hermes-webui-330_inter__3bBb38B.jsonl |
+| shared | A | olofk__fusesoc-776_interface | 3cnT7st | 40 | 2.3.1 | 2.4.1 | 0.0 | yes | traces/shared/A/olofk__fusesoc-776_interface/olofk__fusesoc-776_interface__3cnT7st.jsonl |
+| shared | A | pyinfra-dev__pyinfra-1679_interface | vuC9o7H | 69 | 2.3.1 | 2.4.1 | 1.0 | yes | traces/shared/A/pyinfra-dev__pyinfra-1679_interface/pyinfra-dev__pyinfra-1679_interf__vuC9o7H.jsonl |
+| shared | A | sigma67__ytmusicapi-909_interface | FUBsuwX | 0 | - | - | None | no: agent never ran (RuntimeError) | - |
+| shared | A | sigma67__ytmusicapi-909_interface | V9Sa7fC | 54 | 2.3.1 | 2.4.1 | 0.0 | yes | traces/shared/A/sigma67__ytmusicapi-909_interface/sigma67__ytmusicapi-909_interfac__V9Sa7fC.jsonl |
+| shared | B | copier-org__copier-2646 | sgn9E2X | 66 | 2.3.1 | 2.4.1 | 0.0 | yes | traces/shared/B/copier-org__copier-2646/copier-org__copier-2646__sgn9E2X.jsonl |
+| shared | B | nesquena__hermes-webui-330_interface | CCmQ5AW | 66 | 2.3.1 | 2.4.1 | 0.0 | yes | traces/shared/B/nesquena__hermes-webui-330_interface/nesquena__hermes-webui-330_inter__CCmQ5AW.jsonl |
+| shared | B | olofk__fusesoc-776_interface | J4U5bmf | 83 | 2.3.1 | 2.4.1 | 1.0 | yes | traces/shared/B/olofk__fusesoc-776_interface/olofk__fusesoc-776_interface__J4U5bmf.jsonl |
+| shared | B | pyinfra-dev__pyinfra-1679_interface | 9MtEeae | 51 | 2.3.1 | 2.4.1 | 0.0 | yes | traces/shared/B/pyinfra-dev__pyinfra-1679_interface/pyinfra-dev__pyinfra-1679_interf__9MtEeae.jsonl |
+| shared | B | sigma67__ytmusicapi-909_interface | wmXKoJv | 150 | 2.3.1 | 2.4.1 | 0.0 | yes | traces/shared/B/sigma67__ytmusicapi-909_interface/sigma67__ytmusicapi-909_interfac__wmXKoJv.jsonl |
+| shared | D | copier-org__copier-2646 | DUFvZFa | 126 | 2.3.1 | 2.4.1 | 0.0 | yes | traces/shared/D/copier-org__copier-2646/copier-org__copier-2646__DUFvZFa.jsonl |
+| shared | D | nesquena__hermes-webui-330_interface | pmPsp5o | 61 | 2.3.1 | 2.4.1 | 0.0 | yes | traces/shared/D/nesquena__hermes-webui-330_interface/nesquena__hermes-webui-330_inter__pmPsp5o.jsonl |
+| shared | D | olofk__fusesoc-776_interface | PTvPta3 | 39 | 2.3.1 | 2.4.1 | 0.0 | yes | traces/shared/D/olofk__fusesoc-776_interface/olofk__fusesoc-776_interface__PTvPta3.jsonl |
+| shared | D | pyinfra-dev__pyinfra-1679_interface | XBoPdis | 79 | 2.3.1 | 2.4.1 | 0.0 | yes | traces/shared/D/pyinfra-dev__pyinfra-1679_interface/pyinfra-dev__pyinfra-1679_interf__XBoPdis.jsonl |
+| shared | D | sigma67__ytmusicapi-909_interface | kehxA6c | 0 | - | - | None | no: agent never ran (RuntimeError) | - |
+| shared | D | sigma67__ytmusicapi-909_interface | JeP5SDH | 124 | 2.3.1 | 2.4.1 | 0.0 | yes | traces/shared/D/sigma67__ytmusicapi-909_interface/sigma67__ytmusicapi-909_interfac__JeP5SDH.jsonl |
 | tuning | D | a2aproject__a2a-python-682_interface | 2vfNv6D | 9 | 2.1.0 | 2.2.0 | 1.0 | yes | traces/tuning/D/a2aproject__a2a-python-682_interface/a2aproject__a2a-python-682_inter__2vfNv6D.jsonl |
 | tuning | D | harumiweb__exstruct-113 | KQkzwgk | 0 | - | - | None | no: agent never ran (RuntimeError) | - |
 | tuning | D | harumiweb__exstruct-113 | dX3Mwer | 0 | - | - | None | no: agent never ran (RuntimeError) | - |

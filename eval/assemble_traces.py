@@ -25,7 +25,7 @@ import shutil
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-JOB = re.compile(r"^(tuning|heldout)-([A-Z][0-9]?)-(.+?)(-fill\d+)?$")
+JOB = re.compile(r"^(tuning|heldout|shared)-([A-Z][0-9]?)-(.+?)(-fill\d+)?$")
 
 
 def load(p: Path):
@@ -37,7 +37,7 @@ def load(p: Path):
 
 def main() -> int:
     out_root = REPO / "traces"
-    for sub in ("tuning", "heldout"):
+    for sub in ("tuning", "heldout", "shared"):
         if (out_root / sub).exists():
             shutil.rmtree(out_root / sub)
     index = ["# Decision records", "",

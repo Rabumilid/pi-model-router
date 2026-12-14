@@ -1,0 +1,44 @@
+{
+    "schema_version": 1,
+    "id": "2c1b1643-0859-4cb8-b7f0-cf350f5db47a",
+    "started_at": "2026-12-14T15:14:37.852863",
+    "updated_at": "2026-12-14T16:12:23.827241",
+    "finished_at": "2026-12-14T16:12:23.827241",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 1,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "pi__nvidia/moonshotai/kimi-k3.1-pro__swe-rebench/swe-rebench-leaderboard": {
+                "n_trials": 1,
+                "n_errors": 1,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "sigma67__ytmusicapi-909_interfac__V9Sa7fC"
+                        ]
+                    }
+                },
+                "exception_stats": {
+                    "AgentTimeoutError": [
+                        "sigma67__ytmusicapi-909_interfac__V9Sa7fC"
+                    ]
+                }
+            }
+        },
+        "n_input_tokens": 694282,
+        "n_cache_tokens": 600960,
+        "n_output_tokens": 7603,
+        "cost_usd": null
+    }
+}

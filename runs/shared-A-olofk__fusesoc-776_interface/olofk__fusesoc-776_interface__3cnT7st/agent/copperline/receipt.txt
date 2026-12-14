@@ -1,0 +1,10 @@
+Copperline router receipt - olofk__fusesoc-776_interface
+  routing off | engine rules | policy v2.4.1
+  40 model calls (34 failed), 0 sub-tasks, 0 decision-model calls, 25 provider attempts (200: 6, 429: 8, 503: 11), 0 model switches, 0 effort changes
+  model mix:
+    nvidia/moonshotai/kimi-k3.1-pro      40 calls  $0.1088
+  reference cost (ESTIMATE at reference prices; actual spend on free tiers is $0): $0.1088  (cached input $0.0021, uncached input $0.0852, output $0.0216, decision engine $0.0000)
+  cache hit rate: 19.8%
+  pinned to nvidia/moonshotai/kimi-k3.1-pro: ~$0.0664  [ESTIMATE - the same calls and token counts repriced on the pinned model with its cache warm between calls; a pinned run would have taken a different path.]
+  router decision time: 86 ms | task wall clock 2202 s
+  turn routing off: /route off

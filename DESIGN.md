@@ -1,6 +1,6 @@
 # Design
 
-copperline-router 2.3.1 (the held-out trials ran 2.3.0), policy 2.4.1, Pi 1.8.0. Code paths without a
+copperline-router 2.3.1 (the shared held-out trials ran it; the earlier seeded draw ran 2.3.0), policy 2.4.1, Pi 1.8.0. Code paths without a
 folder are in `plugin/src/`.
 
 ## 1. Engines and the policy
@@ -77,9 +77,12 @@ $2.20 per 1M; P = 60,000, N = 1,000, O = 500; computed with `estimateSwitch`):
 | Kimi actually cold (`worst`) | $0.1575 | $0.0392 | at once |
 
 At this 4× price ratio a warm step-down pays back in about 2 calls, so the 8-call payback rule blocks it
-only near the end of a task. A step-up never pays back in money. During the held-out runs (plugin 2.3.0)
-Nemotron was priced at $0 and modelled as never caching, so every step-down paid back at once (F-08,
-F-09); `eval/estimate_error.py` measures estimate against reported usage.
+only near the end of a task. A step-up never pays back in money. On the shared held-out runs the estimate's
+input side ran low by a median 13% on warm Nemotron calls (4.5% on Kimi): it assumes the whole warm
+prefix is read from cache, and NVIDIA read about 95% of it (`eval/estimate_error.py --provider nvidia
+--split shared`). No shared switch depended on it: all nine were step-ups or 503 failovers, which the
+payback rule does not gate. On the seeded draw (plugin 2.3.0) Nemotron was priced at $0 and modelled as
+never caching (F-08, F-09).
 
 ## 4. What a switch loses
 
@@ -100,7 +103,7 @@ F-09); `eval/estimate_error.py` measures estimate against reported usage.
 A compaction rewrites the prefix, so the next call misses every model's cache. The plugin leaves
 compaction to Pi, logs a `compaction` event (`treated_as: "cache reset"`) and clears K. The next estimate
 is cold, so the engine is asked and the payback rule cannot block a down-switch. No held-out session
-compacted. Limit: P stays the pre-compaction size until the next reported prompt.
+(shared or seeded) compacted. Limit: P stays the pre-compaction size until the next reported prompt.
 
 ## 6. Provider errors and retries
 

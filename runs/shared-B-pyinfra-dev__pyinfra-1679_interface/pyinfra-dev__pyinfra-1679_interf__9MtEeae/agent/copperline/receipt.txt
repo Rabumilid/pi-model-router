@@ -1,0 +1,10 @@
+Copperline router receipt - pyinfra-dev__pyinfra-1679_interf
+  routing off | engine rules | policy v2.4.1
+  51 model calls, 0 sub-tasks, 0 decision-model calls, 51 provider attempts (200: 51), 0 model switches, 0 effort changes
+  model mix:
+    nvidia/nvidia/nemotron-3-ultra-550b-a55b   51 calls  $0.2670
+  reference cost (ESTIMATE at reference prices; actual spend on free tiers is $0): $0.2670  (cached input $0.1583, uncached input $0.0785, output $0.0303, decision engine $0.0000)
+  cache hit rate: 91.0%
+  pinned to nvidia/moonshotai/kimi-k3.1-pro: ~$0.5903  [ESTIMATE - the same calls and token counts repriced on the pinned model with its cache warm between calls; a pinned run would have taken a different path.]
+  router decision time: 120 ms | task wall clock 989 s
+  turn routing off: /route off

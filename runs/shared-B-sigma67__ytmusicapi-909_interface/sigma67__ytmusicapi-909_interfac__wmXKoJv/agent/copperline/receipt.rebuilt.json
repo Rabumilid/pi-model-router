@@ -1,0 +1,45 @@
+{
+  "note": "REBUILT after the run by eval/rebuild_receipts.ts from decisions.jsonl (Harbor stopped Pi at its time limit before the live receipt was written). Prices: plugin 2.3.1.",
+  "config": "B",
+  "task_id": "sigma67__ytmusicapi-909_interface",
+  "policy_version": "2.4.1",
+  "engine": "rules",
+  "routing": "off",
+  "calls": 150,
+  "failed_calls": 58,
+  "subtasks": 0,
+  "judge_calls": 0,
+  "provider_attempts": {
+    "total": 150,
+    "by_status": {
+      "200": 92,
+      "429": 58
+    }
+  },
+  "model_switches": 0,
+  "effort_changes": 0,
+  "model_mix": [
+    {
+      "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+      "calls": 150,
+      "prompt_tokens": 7300550,
+      "output_tokens": 33604,
+      "cost_usd": 0.930719
+    }
+  ],
+  "cost_usd": 0.930719,
+  "cost_split_usd": {
+    "cached_input": 0.698371,
+    "uncached_input": 0.158419,
+    "output": 0.073929,
+    "engine": 0
+  },
+  "cache_hit_rate": 0.9566,
+  "pinned_estimate": {
+    "model": "nvidia/moonshotai/kimi-k3.1-pro",
+    "cost_usd": 2.027144,
+    "label": "ESTIMATE - the same calls and token counts repriced on the pinned model with its cache warm between calls; a pinned run would have taken a different path."
+  },
+  "decide_ms_total": 468,
+  "wall_clock_s": 2990
+}

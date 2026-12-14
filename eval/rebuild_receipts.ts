@@ -25,7 +25,7 @@ import type { DecisionRecord } from "../plugin/src/types.ts";
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const policy = loadPolicy(join(REPO, "policy", "routing-policy.yaml"));
 const price = (k: string) => (POOL_PRICES[k] ? priceFromCatalog(undefined, k) : null);
-const JOB = /^heldout-([A-Z])-(.+?)(-fill\d+)?$/;
+const JOB = /^(?:heldout|shared)-([A-Z])-(.+?)(-fill\d+)?$/;
 
 let written = 0, skipped = 0;
 for (const job of readdirSync(join(REPO, "runs")).sort()) {

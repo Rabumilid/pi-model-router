@@ -1,0 +1,10 @@
+Copperline router receipt - copier-org__copier-2646
+  routing off | engine rules | policy v2.4.1
+  49 model calls (37 failed), 0 sub-tasks, 0 decision-model calls, 38 provider attempts (200: 12, 429: 7, 503: 19), 0 model switches, 0 effort changes
+  model mix:
+    nvidia/moonshotai/kimi-k3.1-pro      49 calls  $0.2624
+  reference cost (ESTIMATE at reference prices; actual spend on free tiers is $0): $0.2624  (cached input $0.0585, uncached input $0.1205, output $0.0834, decision engine $0.0000)
+  cache hit rate: 82.9%
+  pinned to nvidia/moonshotai/kimi-k3.1-pro: ~$0.2383  [ESTIMATE - the same calls and token counts repriced on the pinned model with its cache warm between calls; a pinned run would have taken a different path.]
+  router decision time: 86 ms | task wall clock 2915 s
+  turn routing off: /route off

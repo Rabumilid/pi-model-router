@@ -2,9 +2,9 @@
 at the reference prices in plugin/src/prices.ts (both sides are ESTIMATES; actual spend on the free
 tiers is $0).
 
-    python -I eval/estimate_error.py [--provider google]
+    python -I eval/estimate_error.py [--provider google] [--split shared]
 
-Reads every decision record in runs/tuning-*/ and runs/heldout-*/. For calls that stayed on a
+Reads every decision record in runs/tuning-*/, runs/heldout-*/ and runs/shared-*/ (or one split). For calls that stayed on a
 warm model, it reports the absolute error of `estimate_check.input_side_error_usd`, in dollars
 and relative to the billed input side. For first or cold calls, it reports the median error.
 Model switches and failed calls are left out.
@@ -28,12 +28,15 @@ def q(xs: list[float], p: float) -> float:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--provider", default="google")
+    ap.add_argument("--split", choices=["tuning", "heldout", "shared"], default=None,
+                    help="only this split's runs (default: all)")
     a = ap.parse_args()
+    prefixes = (f"{a.split}-",) if a.split else ("tuning-", "heldout-", "shared-")
     absd: list[float] = []
     rel: list[float] = []
     cold: list[float] = []
     for f in sorted(REPO.glob("runs/*/*/agent/copperline/decisions.jsonl")):
-        if not f.parts[-5].startswith(("tuning-", "heldout-")):
+        if not f.parts[-5].startswith(prefixes):
             continue
         for line in f.read_text(encoding="utf-8").splitlines():
             if not line.strip():

@@ -8,9 +8,9 @@ one command turns routing off.
 It is a **model** router, not a harness router: Pi's tools, prompts, loop and context handling stay
 exactly as they are. The plugin only chooses the model (and effort, where a model supports it).
 
-> **Result in one line:** on ten held-out SWE-rebench tasks, the router (Best) passed **2/10**, the
-> strongest pinned model (A) **4/10** and the cheapest pinned model (B) **5/10**, under heavy throttling
-> on a free API. Routing did not pay off here. The memo's recommendation is **"not yet"**
+> **Result in one line:** on the five shared held-out SWE-rebench tasks, the router (Best) passed
+> **0/5**, the strongest pinned model (A) **3/5** and the cheapest pinned model (B) **1/5**, under heavy
+> throttling on a free API. Routing did not pay off here. The memo's recommendation is **"not yet"**
 > ([MEMO.md](MEMO.md)).
 
 ---
@@ -86,25 +86,28 @@ trial ([FAILURES.md](FAILURES.md) F-06).
 
 ## Results
 
-Ten held-out tasks, each run once per configuration through Harbor. Full table and per-task detail:
-[RESULTS.md](RESULTS.md).
+The five shared held-out tasks in [HELDOUT.md](HELDOUT.md), each run once per configuration through
+Harbor, A, B and Best side by side on 2026-12-14 (plugin 2.3.1, policy 2.4.1). Full table and per-task
+detail: [RESULTS.md](RESULTS.md).
 
 | Configuration | Passed | Reference cost per passed task | Cache hit rate | Median latency per call | Model switches |
 |---|---|---|---|---|---|
-| A: Kimi K3.1 Pro pinned (strongest) | 4 / 10 | $0.82 | 82% | 34.2 s | 0 |
-| B: Nemotron 3 Ultra pinned (cheapest) | 5 / 10 | $1.34 | 95% | 5.2 s | 0 |
-| Best: router, `rules` engine | 2 / 10 | $2.27 | 92% | 5.3 s | 9 |
+| A: Kimi K3.1 Pro pinned (strongest) | 3 / 5 | $0.69 | 89% | 39.7 s | 0 |
+| B: Nemotron 3 Ultra pinned (cheapest) | 1 / 5 | $2.22 | 93% | 7.4 s | 0 |
+| Best: router, `rules` engine | 0 / 5 | none passed | 90% | 8.2 s | 9 |
 
-Why: NVIDIA's free tier refused 1,407 requests across the runs, and most trials hit Harbor's 50-minute
-limit while waiting. Each time the router started on Kimi, overload errors pushed it down to Nemotron,
-as the policy says, so 94% of its calls ran on the cheap model. Ten tasks with one trial each cannot
-separate a two-pass difference from noise ([CLAIMS.md](CLAIMS.md)).
+Why: NVIDIA's free tier refused 481 requests across the 15 trials, and 8 hit Harbor's 50-minute limit
+while waiting. The router stepped up to Kimi five times, but Kimi's "queue full" 503s pushed it back to
+Nemotron after two retries, as policy 2.4.1 says (FAILURES F-12), so 89% of its calls ran on the cheap
+model. Five tasks with one trial each cannot separate small differences from noise
+([CLAIMS.md](CLAIMS.md)).
 
-**Held-out tasks.** No shared id list reached us, so [HELDOUT.md](HELDOUT.md) is the scaffold's file,
-unchanged (empty). The ten ids are a seeded draw (`eval/select_heldout.py`, seed 20261211, fixed before
-any held-out run): two per language (Go, Java, Python, Rust, TypeScript) from
-`ibragim-badertdinov/swe-rebench-07-2026`, none used for tuning. List: [tasks/heldout.txt](tasks/heldout.txt).
-Best is configuration **D** (rules engine), chosen in the tuning pass ([tasks/TUNING.md](tasks/TUNING.md)).
+**Held-out tasks.** [HELDOUT.md](HELDOUT.md) is the program's shared list, committed unchanged
+([tasks/shared-heldout.txt](tasks/shared-heldout.txt) holds the bare ids). These runs were made after the
+2026-12-12 deadline: we first missed the list and ran a seeded ten-task draw of our own, which is kept as
+supplementary evidence in [docs/seeded-heldout/](docs/seeded-heldout/RESULTS.md) (Best 2/10, A 4/10,
+B 5/10) and is not part of RESULTS.md. Best is configuration **D** (rules engine), chosen in the tuning
+pass ([tasks/TUNING.md](tasks/TUNING.md)).
 
 ---
 
@@ -154,7 +157,7 @@ npm --prefix plugin test                 # 50 tests
 Needs Docker running, Harbor 0.28.0 on the host, and `.env`. The task file has one id per line.
 
 ```sh
-python -I harbor_adapter/run_config.py --config D --split heldout --tasks tasks/heldout.txt
+python -I harbor_adapter/run_config.py --config D --split shared --tasks tasks/shared-heldout.txt
 ```
 
 `--config` is `A`, `B`, `D` or `E` (see [Configurations](#configurations)). Add `--dry-run` to print the
@@ -199,17 +202,18 @@ Records go to `COPPERLINE_TRACE_DIR`: by default `~/.pi/agent/copperline-router/
 
 ## Reproduce the evaluation
 
-**Run A, B and Best on the held-out ids** (what we ran):
+**Run A, B and Best on the shared held-out ids** (what we ran):
 
 ```sh
-python -I harbor_adapter/run_batch.py --split heldout --plan B:1   --tasks tasks/heldout.txt       --parallel 1 --max-usd 15
-python -I harbor_adapter/run_batch.py --split heldout --plan A:1,D:1 --tasks tasks/heldout-order.txt --parallel 2 --task-parallel 3 --max-usd 15
+python -I harbor_adapter/run_batch.py --split shared --plan A:1,B:1,D:1 --tasks tasks/shared-heldout.txt --parallel 3 --task-parallel 2 --max-usd 15
 ```
 
-- B ran overnight on 2026-12-11, one task at a time. A and D ran on 2026-12-12 with a task's A and D
-  side by side, so they shared NVIDIA's load at the same moment. (`heldout-order.txt` holds the same ids,
-  with languages interleaved.) A first try with nine agents on one key was voided (FAILURES.md F-07).
-- Each finished job is scanned for keys, then copied to `runs/heldout-<config>-<task>/`.
+- A, B and Best of one task ran side by side, two tasks at a time (six agents on one NVIDIA key), so all
+  three met NVIDIA's load at the same moment. `--stagger` (default 90 s, added after F-11) starts the
+  first configuration of a task alone so the others do not race on Harbor's task cache.
+- The seeded draw ran with `--split heldout --tasks tasks/heldout.txt` (B on 2026-12-11, A and D on
+  2026-12-12; a first try with nine agents on one key was voided, FAILURES.md F-07).
+- Each finished job is scanned for keys, then copied to `runs/<split>-<config>-<task>/`.
 - A held-out trial counts as it ended. Only a trial whose agent never started is rerun, as `-fill<k>`;
   the first try stays listed.
 - `--max-usd` caps the *reference* cost of a batch, not money spent.
@@ -218,16 +222,18 @@ python -I harbor_adapter/run_batch.py --split heldout --plan A:1,D:1 --tasks tas
 **Rebuild every table and trace from `runs/`** (no model calls):
 
 ```sh
-python -I eval/summarize_runs.py --split heldout --json eval/out/heldout-rows.json > eval/out/heldout-summary.md
-python -I eval/make_results.py --best D          # RESULTS.md (held-out ids only)
-python -I eval/assemble_traces.py                # traces/ with outcomes filled in
-node eval/rebuild_receipts.ts                    # receipts for trials Harbor stopped at its time limit
-node eval/replay.ts --policy policy/routing-policy.yaml --split heldout --configs D --out eval/replay/fidelity
-python -I eval/make_replay.py                    # REPLAY.md
+python -I eval/summarize_runs.py --split shared --json eval/out/shared-rows.json > eval/out/shared-summary.md
+python -I eval/make_results.py --split shared --best D   # RESULTS.md (the shared held-out ids only)
+python -I eval/assemble_traces.py                        # traces/<split>/ with outcomes filled in
+node eval/rebuild_receipts.ts                            # receipts for trials Harbor stopped at its time limit
+node eval/replay.ts --policy policy/routing-policy.yaml --split shared --configs D --out eval/replay/shared-fidelity
+python -I eval/make_replay.py                            # REPLAY.md
+python -I eval/estimate_error.py --provider nvidia --split shared   # estimate vs reported usage
 ```
 
 The replay re-decides every logged call with the plugin's own code. Under the policy the trials ran, it
-reproduces all 1,172 of Best's decisions. The other replay variants are in [REPLAY.md](REPLAY.md).
+reproduces all 429 of Best's decisions on the shared tasks. The candidate policies are in
+[REPLAY.md](REPLAY.md). For the seeded draw use `--split heldout` (results go to `docs/seeded-heldout/`).
 
 <details>
 <summary><code>run_config.py</code> and <code>run_batch.py</code> flags</summary>
@@ -277,11 +283,11 @@ and `docs/evidence/kimi-probe-2026-12-12/`.
 
 **The plugin was loaded in Harbor runs.** Every run writes a `plugin_loaded` event with the plugin, Pi
 and policy versions, the policy file's hash, the engine and the adapter. Example, the first line of
-[`runs/heldout-D-intellectronica__ruler-556/intellectronica__ruler-556__FqsuCuz/agent/copperline/events.jsonl`](runs/heldout-D-intellectronica__ruler-556/intellectronica__ruler-556__FqsuCuz/agent/copperline/events.jsonl):
-`"type":"plugin_loaded"`, `"plugin_version":"2.3.0"`, `"pi_version":"1.8.0"`, `"policy_version":"2.4.1"`,
-`"harbor":"harbor-0.28.0/routed-pi"`, `"selected_model":"nvidia/copperline-router"`. All 30 scored
-held-out trials start with one. The one trial folder without it (`runs/heldout-A-tailscale__tailscale-19847/`)
-failed to install Pi during a DNS outage; it was rerun as `heldout-A-tailscale__tailscale-19847-fill1`.
+[`runs/shared-D-copier-org__copier-2646/copier-org__copier-2646__DUFvZFa/agent/copperline/events.jsonl`](runs/shared-D-copier-org__copier-2646/copier-org__copier-2646__DUFvZFa/agent/copperline/events.jsonl):
+`"type":"plugin_loaded"`, `"plugin_version":"2.3.1"`, `"pi_version":"1.8.0"`, `"policy_version":"2.4.1"`,
+`"policy_sha256_16":"0b646ed7e47606e8"`, `"routing":"on"`, `"selected_model":"nvidia/copperline-router"`,
+`"config":"D"`, `"harbor":"harbor-0.28.0/routed-pi"`. All 15 scored shared trials start with one. The two ytmusicapi folders without one
+(A and D, first tries) never started the agent (FAILURES F-11) and were rerun as `-fill1`.
 
 ---
 
@@ -322,7 +328,7 @@ get decision records and receipts.
 | `plugin/src/` | The plugin: `index.ts` (Pi glue, `/route`, `delegate`), `policy.ts`, `engines/rules.ts`, `engines/llm.ts`, `switchcost.ts`, `prices.ts`, `features.ts`, `subtask.ts`, `crossmodel.ts`, `trace.ts`, `receipt.ts`, `types.ts` |
 | `plugin/tests/router.test.ts` | Unit tests |
 | `harbor_adapter/` | `routed_pi.py` (the adapter), `run_config.py`, `run_batch.py`, `scan_keys.py` |
-| `tasks/` | `heldout.txt` (the ten held-out ids), `heldout-order.txt`, `tuning.txt`, `TUNING.md` |
+| `tasks/` | `shared-heldout.txt` (the five shared held-out ids), `heldout.txt` (the seeded draw), `heldout-order.txt`, `tuning.txt`, `TUNING.md` |
 | `runs/` | Harbor output of every trial: `result.json` (test result), Pi's session (provider-reported usage), and `agent/copperline/` (decision records, events, receipt). `_void-*` folders are voided batches, kept for the record |
 | `traces/` | Decision records with outcomes: `traces/<split>/<config>/<task>/<trial>.jsonl` |
 | `eval/` | Results, traces, replay, receipt rebuild, claim checks, estimate error, injection test, task selection |
@@ -338,7 +344,8 @@ get decision records and receipts.
 | File | Read it for |
 |---|---|
 | [MEMO.md](MEMO.md) | One page for Copperline's VP of Engineering: the recommendation first |
-| [RESULTS.md](RESULTS.md) | A, B and Best on the held-out ids: every required figure |
+| [RESULTS.md](RESULTS.md) | A, B and Best on the shared held-out ids: every required figure |
+| [docs/seeded-heldout/](docs/seeded-heldout/RESULTS.md) | The earlier seeded ten-task draw (supplementary, not in RESULTS.md) |
 | [POLICY.md](POLICY.md) | The routing rules in plain words, with the change log |
 | [DESIGN.md](DESIGN.md) | Engines, levels of routing, the switch-cost model, what a switch loses, compaction, the next-call test |
 | [CLAIMS.md](CLAIMS.md) | Each claim with its confidence and evidence; the predictions scored |

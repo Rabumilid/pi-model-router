@@ -323,8 +323,17 @@ class Batch:
         elif not self.pull(img):
             self.log(f"{task}: image not pulled; task skipped (rerun the batch later)")
             return
+        def staggered(k_cr: tuple[int, tuple[str, int]]) -> None:
+            # F-11: configurations of one task started together raced to unpack the same package into
+            # Harbor's task cache (~/.cache/harbor/tasks/packages); the losers failed before the agent ran.
+            # The first configuration unpacks and builds alone; the others start a little later.
+            k, (c, r) = k_cr
+            if k:
+                time.sleep(min(k, 1) * a.stagger)
+            self.run_config(c, r, task)
+
         with ThreadPoolExecutor(max_workers=max(1, a.parallel)) as pool:
-            list(pool.map(lambda cr: self.run_config(cr[0], cr[1], task), todo))
+            list(pool.map(staggered, enumerate(todo)))
         if img and not a.keep_images:
             r = subprocess.run(["docker", "rmi", img], capture_output=True, text=True)
             self.log(f"removed image {img}" if r.returncode == 0 else f"could not remove {img}: {r.stderr.strip()[:200]}")
@@ -339,6 +348,8 @@ def main() -> int:
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--parallel", type=int, default=2, help="jobs of one task running at once")
     ap.add_argument("--task-parallel", type=int, default=1, help="tasks in flight at once")
+    ap.add_argument("--stagger", type=int, default=90,
+                    help="seconds the other configurations of a task wait after the first starts (F-11)")
     ap.add_argument("--max-usd", type=float, default=40.0)
     ap.add_argument("--keep-images", action="store_true")
     ap.add_argument("--dry-run", action="store_true")

@@ -1,0 +1,43 @@
+{
+  "config": "B",
+  "task_id": "pyinfra-dev__pyinfra-1679_interf",
+  "policy_version": "2.4.1",
+  "engine": "rules",
+  "routing": "off",
+  "calls": 51,
+  "failed_calls": 0,
+  "subtasks": 0,
+  "judge_calls": 0,
+  "provider_attempts": {
+    "total": 51,
+    "by_status": {
+      "200": 51
+    }
+  },
+  "model_switches": 0,
+  "effort_changes": 0,
+  "model_mix": [
+    {
+      "model": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+      "calls": 51,
+      "prompt_tokens": 1739594,
+      "output_tokens": 13762,
+      "cost_usd": 0.267024
+    }
+  ],
+  "cost_usd": 0.267024,
+  "cost_split_usd": {
+    "cached_input": 0.158262,
+    "uncached_input": 0.078485,
+    "output": 0.030276,
+    "engine": 0
+  },
+  "cache_hit_rate": 0.9098,
+  "pinned_estimate": {
+    "model": "nvidia/moonshotai/kimi-k3.1-pro",
+    "cost_usd": 0.590347,
+    "label": "ESTIMATE - the same calls and token counts repriced on the pinned model with its cache warm between calls; a pinned run would have taken a different path."
+  },
+  "decide_ms_total": 120,
+  "wall_clock_s": 989
+}

@@ -1,0 +1,6 @@
+{"ts":"2026-12-14T11:14:55.703Z","type":"plugin_loaded","plugin":"copperline-router","plugin_version":"2.3.1","engine_requested":"rules","pi_version":"1.8.0","node":"v22.24.0","policy_version":"2.4.1","policy_sha256_16":"0b646ed7e47606e8","policy_path":"/opt/copperline-router/policy/routing-policy.yaml","engine":"rules","routing":"off","selected_model":"nvidia/nvidia/nemotron-3-ultra-550b-a55b","config":"B","task_id":"copier-org__copier-2646","harbor":"harbor-0.28.0/routed-pi","session_reason":"startup","cwd":"/testbed"}
+{"ts":"2026-12-14T11:36:39.548Z","type":"provider_response","attempt":41,"status":429}
+{"ts":"2026-12-14T11:36:46.049Z","type":"provider_response","attempt":42,"status":429}
+{"ts":"2026-12-14T11:36:57.244Z","type":"provider_response","attempt":43,"status":429}
+{"ts":"2026-12-14T11:37:19.083Z","type":"provider_response","attempt":44,"status":429}
+{"ts":"2026-12-14T11:42:18.241Z","type":"provider_response","attempt":50,"status":429}

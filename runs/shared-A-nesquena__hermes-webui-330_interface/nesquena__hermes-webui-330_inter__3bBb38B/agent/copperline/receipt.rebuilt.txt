@@ -1,0 +1,11 @@
+REBUILT after the run by eval/rebuild_receipts.ts from decisions.jsonl (Harbor stopped Pi at its time limit before the live receipt was written). Prices: plugin 2.3.1.
+Copperline router receipt - nesquena__hermes-webui-330_interface
+  routing off | engine rules | policy v2.4.1
+  61 model calls (37 failed), 0 sub-tasks, 0 decision-model calls, 61 provider attempts (200: 24, 429: 12, 503: 25), 0 model switches, 0 effort changes
+  model mix:
+    nvidia/moonshotai/kimi-k3.1-pro      61 calls  $1.0153
+  reference cost (ESTIMATE at reference prices; actual spend on free tiers is $0): $1.0153  (cached input $0.5338, uncached input $0.3686, output $0.1129, decision engine $0.0000)
+  cache hit rate: 93.5%
+  pinned to nvidia/moonshotai/kimi-k3.1-pro: ~$1.0102  [ESTIMATE - the same calls and token counts repriced on the pinned model with its cache warm between calls; a pinned run would have taken a different path.]
+  router decision time: 98 ms | task wall clock 2991 s
+  turn routing off: /route off

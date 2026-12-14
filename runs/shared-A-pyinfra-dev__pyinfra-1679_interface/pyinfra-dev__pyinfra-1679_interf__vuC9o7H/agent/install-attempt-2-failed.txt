@@ -1,0 +1,21 @@
+Command failed (exit 152): set -euo pipefail; curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.2/install.sh | env -u NODE_VERSION bash && export NVM_DIR="$HOME/.nvm" && \. "$NVM_DIR/nvm.sh" || true && command -v nvm &>/dev/null || { echo 'Error: NVM failed to load' >&2; exit 1; } && nvm install 22 && nvm alias default 22 && npm -v && npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.8.0 && pi --version
+stdout:   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    ... [793 chars truncated] ... s nvm bash_completion
+v22.24.0 is already installed.
+Now using node v22.24.0 (npm v10.9.9)
+default -> 22 (-> v22.24.0 *)
+10.9.9
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+npm error code ECONNRESET
+npm error syscall read
+npm error errno -104
+npm error network read ECONNRESET
+npm error network This is a problem related to network connectivity.
+npm error network In most cases you are behind a proxy or have bad network settings.
+npm error network
+npm error network If you are behind a proxy, please make sure that the
+npm error network 'proxy' config is set properly.  See: 'npm help config'
+npm error A complete log of this run can be found in: /root/.npm/_logs/2026-12-14T10_05_36_520Z-debug-0.log
+
+stderr: None
